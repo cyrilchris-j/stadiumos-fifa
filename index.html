@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StadiumOS — The AI Operating System for FIFA World Cup 2026</title>
+    <meta name="description" content="One intelligent platform connecting fans, security teams, volunteers and venue operations through Generative AI, delivering safer, smarter and faster tournament experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+                        <path d="M8 16L16 8L24 16L16 24L8 16Z" fill="white" opacity="0.9"/>
+                        <path d="M12 16L16 12L20 16L16 20L12 16Z" fill="url(#logoGrad2)" opacity="0.8"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#1A3C8F"/>
+                                <stop offset="1" stop-color="#00B4D8"/>
+                            </linearGradient>
+                            <linearGradient id="logoGrad2" x1="12" y1="12" x2="20" y2="20">
+                                <stop stop-color="#00B4D8"/>
+                                <stop offset="1" stop-color="#10B981"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">StadiumOS</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Platform</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#experience">Solutions</a></li>
+                <li><a href="#security">Security</a></li>
+                <li><a href="#cta">Demo</a></li>
+                <li><a href="#footer">Contact</a></li>
+            </ul>
+            <a href="#cta" class="nav-cta">Request Demo</a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    FIFA World Cup 2026 — AI Platform
+                </div>
+                <h1 class="hero-title">
+                    The AI Operating System for
+                    <span class="gradient-text">FIFA World Cup 2026</span>
+                    Stadiums
+                </h1>
+                <p class="hero-subtitle">
+                    One intelligent platform connecting fans, security teams, volunteers and venue operations through Generative AI, delivering safer, smarter and faster tournament experiences.
+                </p>
+                <div class="hero-actions">
+                    <a href="#cta" class="btn btn-primary">
+                        Request Demo
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#command-center" class="btn btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 6L10.5 8L6.5 10V6Z" fill="currentColor"/></svg>
+                        Watch Live Simulation
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-mockup">
+                    <div class="mockup-header">
+                        <div class="mockup-dots"><span></span><span></span><span></span></div>
+                        <span class="mockup-title">StadiumOS — Command Center</span>
+                    </div>
+                    <div class="mockup-body">
+                        <div class="float-card float-card-1">
+                            <div class="float-card-icon fc-blue">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <div class="float-card-info">
+                                <span class="fc-label">AI Navigation</span>
+                                <span class="fc-value">Active — Gate B4</span>
+                            </div>
+                            <span class="fc-status fc-status-active"></span>
+                        </div>
+                        <div class="float-card float-card-2">
+                            <div class="float-card-icon fc-emerald">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                            </div>
+                            <div class="float-card-info">
+                                <span class="fc-label">Live Crowd Density</span>
+                                <span class="fc-value">72% — Section A</span>
+                            </div>
+                            <span class="fc-badge">Live</span>
+                        </div>
+                        <div class="float-card float-card-3">
+                            <div class="float-card-icon fc-red">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            </div>
+                            <div class="float-card-info">
+                                <span class="fc-label">Emergency Alert</span>
+                                <span class="fc-value">All Clear ✓</span>
+                            </div>
+                            <span class="fc-status fc-status-safe"></span>
+                        </div>
+                        <div class="float-card float-card-4">
+                            <div class="float-card-icon fc-cyan">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                            </div>
+                            <div class="float-card-info">
+                                <span class="fc-label">Multilingual Assistant</span>
+                                <span class="fc-value">18 Languages — Live</span>
+                            </div>
+                        </div>
+                        <div class="float-card float-card-5">
+                            <div class="float-card-icon fc-purple">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8l4-3v14l-4-3V8z"/></svg>
+                            </div>
+                            <div class="float-card-info">
+                                <span class="fc-label">Transport Status</span>
+                                <span class="fc-value">Metro — 4 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ METRICS ═══════════════════════════════ -->
+    <section class="metrics" id="metrics">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-item" data-count="500000" data-suffix="+" data-prefix="">
+                    <span class="metric-value">0</span>
+                    <span class="metric-label">Fans Assisted</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item" data-count="99.8" data-suffix="%" data-decimal="true">
+                    <span class="metric-value">0</span>
+                    <span class="metric-label">Navigation Accuracy</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item" data-count="35" data-suffix="%">
+                    <span class="metric-value">0</span>
+                    <span class="metric-label">Congestion Reduction</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item" data-count="18" data-suffix="">
+                    <span class="metric-value">0</span>
+                    <span class="metric-label">Supported Languages</span>
+                </div>
+                <div class="metric-divider"></div>
+                <div class="metric-item" data-count="2" data-suffix=" sec" data-prefix="<">
+                    <span class="metric-value">0</span>
+                    <span class="metric-label">AI Response Time</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ FEATURES ═══════════════════════════════ -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Platform Capabilities</span>
+                <h2 class="section-title">Intelligent Systems for Every Stadium Challenge</h2>
+                <p class="section-desc">Six interconnected AI modules working in real-time to deliver extraordinary tournament experiences.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon fi-blue">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">AI Voice Copilot</h3>
+                    <p class="feature-desc">Real-time multilingual conversations for every visitor. Natural language understanding across 18 languages with instant translation and cultural context.</p>
+                    <div class="feature-footer">
+                        <span class="feature-tag">Generative AI</span>
+                        <span class="feature-tag">NLP</span>
+                    </div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon fi-cyan">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Indoor Stadium Navigation</h3>
+                    <p class="feature-desc">AI-guided route optimization inside complex multi-level stadiums. Real-time pathfinding to seats, restrooms, food courts, and emergency exits.</p>
+                    <div class="feature-footer">
+                        <span class="feature-tag">Computer Vision</span>
+                        <span class="feature-tag">Maps</span>
+                    </div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon fi-emerald">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Crowd Intelligence</h3>
+                    <p class="feature-desc">Predict congestion before it happens. Machine learning models analyze crowd flow patterns to prevent bottlenecks and optimize stadium throughput.</p>
+                    <div class="feature-footer">
+                        <span class="feature-tag">Predictive AI</span>
+                        <span class="feature-tag">Analytics</span>
+                    </div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon fi-red">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Emergency Response AI</h3>
+                    <p class="feature-desc">Instant evacuation guidance powered by real-time analysis. Automated emergency protocols with intelligent crowd routing to nearest safe exits.</p>
+                    <div class="feature-footer">
+                        <span class="feature-tag">Safety</span>
+                        <span class="feature-tag">Real-time</span>
+                    </div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon fi-purple">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Accessibility Assistant</h3>
+                    <p class="feature-desc">AI-powered support for differently-abled visitors. Wheelchair-accessible routing, audio descriptions, sign language support, and personalized assistance.</p>
+                    <div class="feature-footer">
+                        <span class="feature-tag">Inclusive AI</span>
+                        <span class="feature-tag">A11Y</span>
+                    </div>
+                </div>
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrap">
+                        <div class="feature-icon fi-gold">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8l4-3v14l-4-3V8z"/><circle cx="8" cy="10" r="2"/></svg>
+                        </div>
+                    </div>
+                    <h3 class="feature-title">Smart Transportation</h3>
+                    <p class="feature-desc">Parking, metro, buses and live traffic optimization. AI predicts post-match transport demand and guides fans to the fastest route home.</p>
+                    <div class="feature-footer">
+                        <span class="feature-tag">Logistics</span>
+                        <span class="feature-tag">Real-time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ COMMAND CENTER ═══════════════════════════════ -->
+    <section class="command-center" id="command-center">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">AI Command Center</span>
+                <h2 class="section-title">Complete Operational Intelligence in One View</h2>
+                <p class="section-desc">Real-time monitoring, predictive analytics, and instant response capabilities unified in a single enterprise dashboard.</p>
+            </div>
+            <div class="cc-dashboard">
+                <div class="cc-header">
+                    <div class="cc-header-left">
+                        <div class="cc-dots"><span></span><span></span><span></span></div>
+                        <span class="cc-tab active">Live Overview</span>
+                        <span class="cc-tab">Analytics</span>
+                        <span class="cc-tab">Alerts</span>
+                    </div>
+                    <div class="cc-header-right">
+                        <span class="cc-live-badge"><span class="live-dot"></span> Live — Lusail Stadium</span>
+                    </div>
+                </div>
+                <div class="cc-body">
+                    <div class="cc-main">
+                        <!-- Stadium Map -->
+                        <div class="cc-map">
+                            <div class="cc-map-label">Stadium Heatmap — Real-Time Density</div>
+                            <div class="stadium-visual">
+                                <svg viewBox="0 0 400 220" class="stadium-svg">
+                                    <!-- Stadium outline -->
+                                    <ellipse cx="200" cy="110" rx="180" ry="95" fill="none" stroke="#1A3C8F" stroke-width="2" opacity="0.3"/>
+                                    <ellipse cx="200" cy="110" rx="140" ry="70" fill="none" stroke="#1A3C8F" stroke-width="1.5" opacity="0.2"/>
+                                    <ellipse cx="200" cy="110" rx="100" ry="45" fill="none" stroke="#10B981" stroke-width="1" opacity="0.3"/>
+                                    <!-- Field -->
+                                    <rect x="135" y="80" width="130" height="60" rx="4" fill="#10B981" opacity="0.15" stroke="#10B981" stroke-width="0.5" opacity="0.3"/>
+                                    <line x1="200" y1="80" x2="200" y2="140" stroke="#10B981" stroke-width="0.5" opacity="0.3"/>
+                                    <circle cx="200" cy="110" r="15" fill="none" stroke="#10B981" stroke-width="0.5" opacity="0.3"/>
+                                    <!-- Heatmap zones -->
+                                    <circle cx="120" cy="60" r="25" fill="#EF4444" opacity="0.2" class="heat-pulse"/>
+                                    <circle cx="280" cy="70" r="20" fill="#F59E0B" opacity="0.2" class="heat-pulse"/>
+                                    <circle cx="90" cy="130" r="18" fill="#10B981" opacity="0.2" class="heat-pulse"/>
+                                    <circle cx="310" cy="140" r="22" fill="#F59E0B" opacity="0.15" class="heat-pulse"/>
+                                    <circle cx="200" cy="40" r="15" fill="#EF4444" opacity="0.15" class="heat-pulse"/>
+                                    <!-- Labels -->
+                                    <text x="120" y="63" text-anchor="middle" fill="#EF4444" font-size="8" font-family="Inter" font-weight="600">92%</text>
+                                    <text x="280" y="73" text-anchor="middle" fill="#F59E0B" font-size="8" font-family="Inter" font-weight="600">71%</text>
+                                    <text x="90" y="133" text-anchor="middle" fill="#10B981" font-size="8" font-family="Inter" font-weight="600">45%</text>
+                                    <text x="310" y="143" text-anchor="middle" fill="#F59E0B" font-size="8" font-family="Inter" font-weight="600">68%</text>
+                                    <text x="200" y="43" text-anchor="middle" fill="#EF4444" font-size="8" font-family="Inter" font-weight="600">88%</text>
+                                    <!-- Gate markers -->
+                                    <g class="gate-marker">
+                                        <rect x="192" y="3" width="16" height="8" rx="2" fill="#1A3C8F" opacity="0.8"/>
+                                        <text x="200" y="9" text-anchor="middle" fill="white" font-size="5" font-family="Inter" font-weight="600">A</text>
+                                    </g>
+                                    <g class="gate-marker">
+                                        <rect x="370" y="105" width="16" height="8" rx="2" fill="#1A3C8F" opacity="0.8"/>
+                                        <text x="378" y="111" text-anchor="middle" fill="white" font-size="5" font-family="Inter" font-weight="600">B</text>
+                                    </g>
+                                    <g class="gate-marker">
+                                        <rect x="192" y="207" width="16" height="8" rx="2" fill="#1A3C8F" opacity="0.8"/>
+                                        <text x="200" y="213" text-anchor="middle" fill="white" font-size="5" font-family="Inter" font-weight="600">C</text>
+                                    </g>
+                                    <g class="gate-marker">
+                                        <rect x="14" y="105" width="16" height="8" rx="2" fill="#1A3C8F" opacity="0.8"/>
+                                        <text x="22" y="111" text-anchor="middle" fill="white" font-size="5" font-family="Inter" font-weight="600">D</text>
+                                    </g>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cc-sidebar">
+                        <div class="cc-widget">
+                            <div class="cc-widget-header">
+                                <span class="cc-widget-title">System Status</span>
+                                <span class="cc-widget-badge green">Operational</span>
+                            </div>
+                            <div class="cc-stat-rows">
+                                <div class="cc-stat-row">
+                                    <span>Crowd Density</span>
+                                    <div class="cc-bar"><div class="cc-bar-fill" style="width:72%;background:linear-gradient(90deg,#F59E0B,#EF4444)"></div></div>
+                                    <span class="cc-stat-val">72%</span>
+                                </div>
+                                <div class="cc-stat-row">
+                                    <span>AI Uptime</span>
+                                    <div class="cc-bar"><div class="cc-bar-fill" style="width:99.8%;background:linear-gradient(90deg,#10B981,#059669)"></div></div>
+                                    <span class="cc-stat-val">99.8%</span>
+                                </div>
+                                <div class="cc-stat-row">
+                                    <span>Transport</span>
+                                    <div class="cc-bar"><div class="cc-bar-fill" style="width:85%;background:linear-gradient(90deg,#00B4D8,#1A3C8F)"></div></div>
+                                    <span class="cc-stat-val">85%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cc-widget">
+                            <div class="cc-widget-header">
+                                <span class="cc-widget-title">Live Alerts</span>
+                                <span class="cc-widget-count">3</span>
+                            </div>
+                            <div class="cc-alerts">
+                                <div class="cc-alert cc-alert-warn">
+                                    <span class="cc-alert-dot warn"></span>
+                                    <div>
+                                        <span class="cc-alert-title">Gate A — High Density</span>
+                                        <span class="cc-alert-time">2 min ago</span>
+                                    </div>
+                                </div>
+                                <div class="cc-alert cc-alert-info">
+                                    <span class="cc-alert-dot info"></span>
+                                    <div>
+                                        <span class="cc-alert-title">Medical Unit Deployed — S4</span>
+                                        <span class="cc-alert-time">5 min ago</span>
+                                    </div>
+                                </div>
+                                <div class="cc-alert cc-alert-safe">
+                                    <span class="cc-alert-dot safe"></span>
+                                    <div>
+                                        <span class="cc-alert-title">Energy Grid — Optimal</span>
+                                        <span class="cc-alert-time">12 min ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cc-widget">
+                            <div class="cc-widget-header">
+                                <span class="cc-widget-title">Active Personnel</span>
+                            </div>
+                            <div class="cc-personnel">
+                                <div class="cc-person-row"><span class="cc-person-dot" style="background:#1A3C8F"></span><span>Security</span><span class="cc-person-count">248</span></div>
+                                <div class="cc-person-row"><span class="cc-person-dot" style="background:#10B981"></span><span>Medical</span><span class="cc-person-count">64</span></div>
+                                <div class="cc-person-row"><span class="cc-person-dot" style="background:#00B4D8"></span><span>Volunteers</span><span class="cc-person-count">512</span></div>
+                                <div class="cc-person-row"><span class="cc-person-dot" style="background:#8B5CF6"></span><span>Operations</span><span class="cc-person-count">96</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ TIMELINE ═══════════════════════════════ -->
+    <section class="timeline-section" id="timeline">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Fan Journey</span>
+                <h2 class="section-title">One AI. Every Moment.</h2>
+                <p class="section-desc">From arrival to departure, StadiumOS orchestrates the entire fan experience through a single intelligent assistant.</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-item reveal" data-step="1">
+                    <div class="tl-marker"><span>01</span></div>
+                    <div class="tl-card">
+                        <h4>Fan Enters Stadium</h4>
+                        <p>Seamless check-in with AI-powered ticket verification and biometric authentication.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal" data-step="2">
+                    <div class="tl-marker"><span>02</span></div>
+                    <div class="tl-card">
+                        <h4>AI Detects Location</h4>
+                        <p>Indoor positioning system identifies the fan's precise location within the stadium complex.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal" data-step="3">
+                    <div class="tl-marker"><span>03</span></div>
+                    <div class="tl-card">
+                        <h4>Voice Assistant Activated</h4>
+                        <p>Multilingual AI voice copilot initiates in the fan's preferred language with real-time translation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal" data-step="4">
+                    <div class="tl-marker"><span>04</span></div>
+                    <div class="tl-card">
+                        <h4>Seat Navigation</h4>
+                        <p>Turn-by-turn indoor navigation guides fans to their exact seats through the optimal route.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal" data-step="5">
+                    <div class="tl-marker"><span>05</span></div>
+                    <div class="tl-card">
+                        <h4>Food & Amenity Recommendations</h4>
+                        <p>AI suggests nearby food outlets, restrooms, and amenities with real-time wait time predictions.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal" data-step="6">
+                    <div class="tl-marker"><span>06</span></div>
+                    <div class="tl-card">
+                        <h4>Crowd Prediction</h4>
+                        <p>Proactive alerts about congestion in nearby zones with alternative route suggestions.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal" data-step="7">
+                    <div class="tl-marker"><span>07</span></div>
+                    <div class="tl-card">
+                        <h4>Emergency Assistance</h4>
+                        <p>Instant emergency protocols with AI-guided evacuation routing and medical team dispatch.</p>
+                    </div>
+                </div>
+                <div class="timeline-item reveal" data-step="8">
+                    <div class="tl-marker"><span>08</span></div>
+                    <div class="tl-card">
+                        <h4>Transport After Match</h4>
+                        <p>Smart exit guidance with real-time transport scheduling, parking navigation, and ride-share coordination.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ SECURITY ═══════════════════════════════ -->
+    <section class="security" id="security">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Enterprise Security</span>
+                <h2 class="section-title">Built for Trust at Global Scale</h2>
+                <p class="section-desc">Military-grade security architecture designed for the world's largest sporting event.</p>
+            </div>
+            <div class="security-grid">
+                <div class="security-card reveal">
+                    <div class="sec-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4>AI Privacy</h4>
+                    <p>On-device processing for sensitive data with federated learning protocols.</p>
+                </div>
+                <div class="security-card reveal">
+                    <div class="sec-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    </div>
+                    <h4>Encrypted Communication</h4>
+                    <p>AES-256 encryption across all data channels with rotating keys.</p>
+                </div>
+                <div class="security-card reveal">
+                    <div class="sec-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <h4>Real-time Monitoring</h4>
+                    <p>24/7 AI-powered threat detection with automated incident response.</p>
+                </div>
+                <div class="security-card reveal">
+                    <div class="sec-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <h4>Zero Trust Architecture</h4>
+                    <p>Every request verified. No implicit trust across the entire platform.</p>
+                </div>
+                <div class="security-card reveal">
+                    <div class="sec-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <h4>GDPR Compliance</h4>
+                    <p>Full regulatory compliance with data residency controls.</p>
+                </div>
+                <div class="security-card reveal">
+                    <div class="sec-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    </div>
+                    <h4>SOC 2 Ready</h4>
+                    <p>Infrastructure designed for SOC 2 Type II certification standards.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ TECHNOLOGY ═══════════════════════════════ -->
+    <section class="technology" id="technology">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Technology Stack</span>
+                <h2 class="section-title">Powered by Industry-Leading Technology</h2>
+                <p class="section-desc">Best-in-class infrastructure combining Google AI, modern frameworks, and real-time communication protocols.</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card reveal"><div class="tech-logo">🧠</div><span>Gemini AI</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">⚡</div><span>OpenAI</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">📡</div><span>WebRTC</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">🔮</div><span>Supabase</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">🔥</div><span>Firebase</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">🗺️</div><span>Google Maps</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">💚</div><span>Node.js</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">⚛️</div><span>React</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">▲</div><span>Next.js</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">🎤</div><span>Web Speech API</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">👁️</div><span>Computer Vision</span></div>
+                <div class="tech-card reveal"><div class="tech-logo">📊</div><span>Real-time Analytics</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ EXPERIENCE ═══════════════════════════════ -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">FIFA 2026 Experience</span>
+                <h2 class="section-title">One AI Assistant. Every Stakeholder.</h2>
+                <p class="section-desc">A unified intelligent platform serving every person inside and around the stadium.</p>
+            </div>
+            <div class="experience-grid">
+                <div class="exp-card reveal">
+                    <div class="exp-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <h4>Fans</h4>
+                    <p>Personalized navigation, multilingual assistance, real-time updates, and seamless experiences from entry to exit.</p>
+                </div>
+                <div class="exp-card reveal">
+                    <div class="exp-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h4>Venue Staff</h4>
+                    <p>Operational dashboards, task coordination, resource allocation, and real-time communication tools.</p>
+                </div>
+                <div class="exp-card reveal">
+                    <div class="exp-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h4>Security Teams</h4>
+                    <p>Threat detection, crowd surveillance analytics, incident management, and emergency coordination.</p>
+                </div>
+                <div class="exp-card reveal">
+                    <div class="exp-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h4>Medical Teams</h4>
+                    <p>Emergency dispatch, patient tracking, medical supply logistics, and real-time health analytics.</p>
+                </div>
+                <div class="exp-card reveal">
+                    <div class="exp-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                    </div>
+                    <h4>Volunteers</h4>
+                    <p>Assignment management, multilingual support tools, location tracking, and AI-powered guidance.</p>
+                </div>
+                <div class="exp-card reveal">
+                    <div class="exp-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                    </div>
+                    <h4>Organizers</h4>
+                    <p>Tournament-wide analytics, cross-venue coordination, stakeholder reporting, and AI-driven decision support.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ CTA ═══════════════════════════════ -->
+    <section class="cta-section" id="cta">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-badge">Get Started</div>
+                <h2 class="cta-title">Ready to Transform the Future of <span class="gradient-text">Global Sporting Events?</span></h2>
+                <p class="cta-desc">Empower every stadium with AI that thinks, predicts and assists in real time.</p>
+                <div class="cta-actions">
+                    <a href="#" class="btn btn-primary btn-lg">
+                        Schedule Enterprise Demo
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a href="#features" class="btn btn-secondary btn-lg">Explore Platform</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <div class="logo-icon">
+                            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                                <rect width="32" height="32" rx="8" fill="url(#logoGradF)"/>
+                                <path d="M8 16L16 8L24 16L16 24L8 16Z" fill="white" opacity="0.9"/>
+                                <path d="M12 16L16 12L20 16L16 20L12 16Z" fill="url(#logoGrad2F)" opacity="0.8"/>
+                                <defs>
+                                    <linearGradient id="logoGradF" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#1A3C8F"/><stop offset="1" stop-color="#00B4D8"/></linearGradient>
+                                    <linearGradient id="logoGrad2F" x1="12" y1="12" x2="20" y2="20"><stop stop-color="#00B4D8"/><stop offset="1" stop-color="#10B981"/></linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text">StadiumOS</span>
+                    </a>
+                    <p class="footer-tagline">The AI Operating System for<br>FIFA World Cup 2026</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h5>Product</h5>
+                        <a href="#features">Platform</a>
+                        <a href="#technology">Technology</a>
+                        <a href="#command-center">Command Center</a>
+                        <a href="#timeline">Fan Journey</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Company</h5>
+                        <a href="#">About</a>
+                        <a href="#">Careers</a>
+                        <a href="#security">Security</a>
+                        <a href="#">Privacy</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Resources</h5>
+                        <a href="#">Documentation</a>
+                        <a href="#">API Reference</a>
+                        <a href="#">Case Studies</a>
+                        <a href="#footer">Contact</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 StadiumOS. Built for FIFA World Cup 2026.</span>
+                <div class="footer-social">
+                    <a href="#" aria-label="Twitter">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    </a>
+                    <a href="#" aria-label="GitHub">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
