@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════════
-   StadiumOS — Premium Console Controller
-   Vanila JS Controller Core
+   StadiumOS — Premium Console Controller script
+   Vanila JS Controller Core with Shimmer loaders & Siri Waveform loops
    ══════════════════════════════════════════════════════════════════════ */
 
 // ─── Shared App State ───
@@ -47,7 +47,7 @@ function playAlarmChime() {
             audioCtx.resume();
         }
 
-        // Create oscillator for siren beep
+        // Create oscillator for emergency sweep
         let osc = audioCtx.createOscillator();
         let gainNode = audioCtx.createGain();
 
@@ -56,17 +56,16 @@ function playAlarmChime() {
 
         osc.type = 'sawtooth';
         osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-        // Modulate frequency to sound like emergency beep
-        osc.frequency.linearRampToValueAtTime(1200, audioCtx.currentTime + 0.3);
-        osc.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 0.6);
+        osc.frequency.linearRampToValueAtTime(1200, audioCtx.currentTime + 0.25);
+        osc.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 0.5);
 
-        gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.65);
+        gainNode.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.55);
 
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.7);
+        osc.stop(audioCtx.currentTime + 0.6);
     } catch (e) {
-        console.warn('Web Audio synthesis blocked by user interaction requirements.');
+        console.warn('Audio Synthesis blocked.');
     }
 }
 
@@ -84,9 +83,40 @@ document.addEventListener('DOMContentLoaded', () => {
     initUserProfile();
     initAnalytics();
 
-    // Trigger URL deep link check
+    // Trigger URL tab route deep-links
     initNavigationFromURL();
+
+    // Trigger Boot loading skeleton timers sequence
+    initBootLoaderSequence();
 });
+
+// ─── SHIMMER SKELETON BOOT LOADER TIMEOUTS ───
+function initBootLoaderSequence() {
+    setTimeout(() => {
+        // 1. AI Voice Copilot
+        document.querySelectorAll('.ui-voice-skeleton').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.ui-voice-content').forEach(el => el.style.display = 'block');
+
+        // 2. Command Center KPIs
+        document.querySelectorAll('.ui-kpi-skeleton').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.ui-kpi-content').forEach(el => {
+            el.style.display = 'block';
+            el.style.animation = 'panelFadeIn 0.4s ease forwards';
+        });
+
+        // 3. Command Center Incidents
+        document.querySelectorAll('.ui-cc-incident-skeleton').forEach(el => el.style.display = 'none');
+        resolveIncident(-1); // Populate incident lists
+
+        // 4. Smart Transport departures
+        document.querySelectorAll('.ui-metro-skeleton').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.ui-metro-content').forEach(el => el.style.display = 'block');
+
+        // 5. Enterprise Analytics graph
+        document.querySelectorAll('.ui-analytics-skeleton').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.ui-analytics-content').forEach(el => el.style.display = 'block');
+    }, 850);
+}
 
 // ─── 1. ROUTING & TAB NAVIGATION ───
 const tabTitles = {
@@ -111,7 +141,6 @@ function initAppRouting() {
         });
     });
 
-    // Header Bell & Avatar shortcuts
     document.getElementById('headerBellBtn').addEventListener('click', () => setActiveTab('notifications'));
     document.getElementById('headerAvatarBtn').addEventListener('click', () => setActiveTab('profile'));
 }
@@ -121,7 +150,6 @@ function setActiveTab(tabId) {
 
     appState.activeTab = tabId;
 
-    // Toggle active sidebar item
     document.querySelectorAll('.nav-item').forEach(item => {
         if (item.dataset.tab === tabId) {
             item.classList.add('active');
@@ -130,7 +158,6 @@ function setActiveTab(tabId) {
         }
     });
 
-    // Toggle active panel
     document.querySelectorAll('.tab-panel').forEach(panel => {
         if (panel.id === `panel-${tabId}`) {
             panel.classList.add('active');
@@ -139,14 +166,11 @@ function setActiveTab(tabId) {
         }
     });
 
-    // Update Header title
     document.getElementById('headerTitle').textContent = tabTitles[tabId];
 
-    // Push URL search parameters state
     const cleanUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?tab=${tabId}`;
     window.history.pushState({ path: cleanUrl }, '', cleanUrl);
 
-    // Specific viewport size triggers
     if (tabId === 'voice') {
         resizeVoiceCanvas();
     }
@@ -160,25 +184,16 @@ function initNavigationFromURL() {
     }
 }
 
-// ─── Mobile sidebar menu ───
 function initMobileNav() {
     const sidebar = document.getElementById('appSidebar');
     const toggleBtn = document.getElementById('sidebarToggleBtn');
     const closeBtn = document.getElementById('sidebarCloseBtn');
 
-    toggleBtn.addEventListener('click', () => {
-        sidebar.classList.add('mobile-open');
-    });
+    toggleBtn.addEventListener('click', () => sidebar.classList.add('mobile-open'));
+    closeBtn.addEventListener('click', () => sidebar.classList.remove('mobile-open'));
 
-    closeBtn.addEventListener('click', () => {
-        sidebar.classList.remove('mobile-open');
-    });
-
-    // Close on nav click (mobile viewport helper)
     document.querySelectorAll('.nav-item').forEach(item => {
-        item.addEventListener('click', () => {
-            sidebar.classList.remove('mobile-open');
-        });
+        item.addEventListener('click', () => sidebar.classList.remove('mobile-open'));
     });
 }
 
@@ -199,7 +214,13 @@ function initNotificationsFeed() {
         renderNotifications('all');
     });
 
-    renderNotifications('all');
+    // Boot Delay notification load
+    setTimeout(() => {
+        document.querySelectorAll('.ui-notif-skeleton').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.ui-notif-content').forEach(el => el.style.display = 'block');
+        renderNotifications('all');
+    }, 850);
+
     updateNotificationBadges();
 }
 
@@ -228,14 +249,16 @@ function renderNotifications(filter = 'all') {
 
     if (filtered.length === 0) {
         container.innerHTML = `
-            <div class="empty-state" style="padding: 40px; text-align: center; color: var(--text-tertiary);">
-                <p>📭 All clear. No new notifications.</p>
+            <div class="empty-state-visual">
+                <div class="empty-state-icon">📭</div>
+                <div class="empty-state-title">All Cleared</div>
+                <div class="empty-state-desc">You don't have any incoming alerts or updates at this time.</div>
             </div>
         `;
         return;
     }
 
-    container.innerHTML = filtered.map((notif, index) => `
+    container.innerHTML = filtered.map((notif) => `
         <div class="notif-feed-item ${notif.read ? '' : 'unread'}" data-id="${notif.id}">
             <div class="icon">${notif.icon}</div>
             <div class="content-body">
@@ -282,19 +305,12 @@ function initVoiceAssistant() {
     const inputField = document.getElementById('chatTextInput');
     const sendBtn = document.getElementById('chatSendBtn');
 
-    micBtn.addEventListener('click', () => {
-        toggleMicListening();
-    });
-
-    sendBtn.addEventListener('click', () => {
-        handleUserTextInput();
-    });
-
+    micBtn.addEventListener('click', toggleMicListening);
+    sendBtn.addEventListener('click', handleUserTextInput);
     inputField.addEventListener('keypress', (e) => {
         if (e.key === 'Enter') handleUserTextInput();
     });
 
-    // Suggested Chips handlers
     document.querySelectorAll('.prompt-chip').forEach(chip => {
         chip.addEventListener('click', () => {
             const query = chip.dataset.prompt;
@@ -303,21 +319,21 @@ function initVoiceAssistant() {
         });
     });
 
-    // Voice Output slider
     document.getElementById('voiceOutputToggle').addEventListener('change', (e) => {
         appState.voiceOutputActive = e.target.checked;
     });
 
-    // Emergency direct buttons
     document.getElementById('quickEmergencySOS').addEventListener('click', () => {
         setActiveTab('emergency');
-        startSOSCountdown();
+        triggerSOSCountdown();
     });
+    
     document.getElementById('quickMedicalAssist').addEventListener('click', () => {
         postUserMessage("Requesting medical assistance.");
         simulateAIResponse("Emergency Medical alert sent. Responders are dispatching to Section 104 Corridor 12.");
         pushIncident('Medical', 'Emergency assistance request from spectator.', 'high');
     });
+
     document.getElementById('quickSecurityAlert').addEventListener('click', () => {
         postUserMessage("Security incident report.");
         simulateAIResponse("Venue Marshals alerted. A security officer is navigating to Section 104.");
@@ -346,15 +362,13 @@ function toggleMicListening() {
         statusText.textContent = "Listening...";
         startWaveformAnimation();
         
-        // Auto resolve speech after 3 seconds of simulated talking
         setTimeout(() => {
             if (micListening) {
                 toggleMicListening();
-                // Speak a random query
                 const queries = [
-                    "How to get to restroom from Seat B23?",
-                    "When is the next Red Line metro?",
-                    "Is there elevator access to Level 2?"
+                    "Find fastest route to Seat B23 from Entrance B",
+                    "When is the next Metro train heading back to Doha center?",
+                    "What is the current crowd congestion alert level for Exit Gate B?"
                 ];
                 const randomQ = queries[Math.floor(Math.random() * queries.length)];
                 postUserMessage(randomQ);
@@ -368,6 +382,7 @@ function toggleMicListening() {
     }
 }
 
+// Draw beautiful multi-color overlapping Bezier waves (Siri/Gemini style)
 function startWaveformAnimation() {
     const canvas = document.getElementById('waveformCanvas');
     const ctx = canvas.getContext('2d');
@@ -375,32 +390,38 @@ function startWaveformAnimation() {
 
     function draw() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = 'rgba(26, 60, 143, 0.4)';
-        ctx.lineWidth = 1.5;
+        
+        const waves = [
+            { color: 'rgba(26, 60, 143, 0.45)', speed: 0.08, freq: 0.04, amp: 26 }, // Royal Blue
+            { color: 'rgba(0, 180, 216, 0.5)', speed: 0.12, freq: 0.05, amp: 32 },  // Electric Cyan
+            { color: 'rgba(16, 185, 129, 0.4)', speed: 0.06, freq: 0.03, amp: 20 }   // Emerald
+        ];
 
-        // Draw multiple overlapping sine waves
-        for (let j = 0; j < 3; j++) {
+        waves.forEach((w) => {
+            ctx.strokeStyle = w.color;
+            ctx.lineWidth = 2.5;
             ctx.beginPath();
-            const amplitude = (canvas.height / 3) * (1 - j * 0.2);
+            
             for (let i = 0; i < canvas.width; i++) {
                 const x = i;
-                const y = canvas.height / 2 + Math.sin(phase + i * 0.05 + j * 0.5) * amplitude;
+                // Form a self-contained capsule wave using a dampening multiplier envelope
+                const dampening = Math.sin(i * Math.PI / canvas.width);
+                const y = canvas.height / 2 + Math.sin(phase * w.speed + i * w.freq) * w.amp * dampening;
+                
                 if (i === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             }
             ctx.stroke();
-        }
+        });
 
-        phase += 0.15;
+        phase += 1;
         waveAnimationId = requestAnimationFrame(draw);
     }
     draw();
 }
 
 function stopWaveformAnimation() {
-    if (waveAnimationId) {
-        cancelAnimationFrame(waveAnimationId);
-    }
+    if (waveAnimationId) cancelAnimationFrame(waveAnimationId);
     const canvas = document.getElementById('waveformCanvas');
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -454,7 +475,6 @@ function simulateAIResponse(userPrompt) {
         chatContainer.appendChild(aiMsg);
         chatContainer.scrollTop = chatContainer.scrollHeight;
 
-        // Sound text synthesis
         if (appState.voiceOutputActive) {
             speakVoiceReply(responseText);
         }
@@ -463,8 +483,6 @@ function simulateAIResponse(userPrompt) {
 
 function speakVoiceReply(phrase) {
     if (!('speechSynthesis' in window)) return;
-    
-    // Stop any ongoing speech
     window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(phrase);
@@ -491,10 +509,8 @@ function initNavigationMap() {
 
     a11yFormToggle.addEventListener('change', (e) => {
         appState.a11y.wheelchairPaths = e.target.checked;
-        // Sync accessibility assistant page toggler as well
         document.getElementById('a11yWheelchairDefaultToggle').checked = e.target.checked;
         
-        // Re-calculate route dynamically if path is drawn
         if (document.getElementById('navRouteStats').style.display === 'flex') {
             calculateMapRoute();
         }
@@ -524,7 +540,6 @@ function calculateMapRoute() {
     stepsContainer.style.display = 'block';
 
     if (appState.a11y.wheelchairPaths) {
-        // Accessible Path
         document.getElementById('navRouteDist').textContent = "480 meters";
         document.getElementById('navRouteTime').textContent = "~ 6 minutes";
         stepsList.innerHTML = `
@@ -533,13 +548,10 @@ function calculateMapRoute() {
             <li>Take elevator L2 to level 2</li>
             <li>Take exit corridor B-2 ramp, Seat B23 is on your right</li>
         `;
-        
-        // Draw green SVG line path
         pathLineStandard.style.display = 'none';
         pathLineA11y.style.display = 'block';
         pathLineA11y.setAttribute('d', 'M 250,328 L 130,110 L 250,80 L 370,110 L 380,230');
     } else {
-        // Standard Stairs Path
         document.getElementById('navRouteDist').textContent = "340 meters";
         document.getElementById('navRouteTime').textContent = "~ 4 minutes";
         stepsList.innerHTML = `
@@ -548,14 +560,11 @@ function calculateMapRoute() {
             <li>Ascend escalator E4 to Level 2 (100m)</li>
             <li>Turn left at Corridor B, Seat B23 is 40m along aisle</li>
         `;
-        
-        // Draw blue SVG line path
         pathLineA11y.style.display = 'none';
         pathLineStandard.style.display = 'block';
         pathLineStandard.setAttribute('d', 'M 250,328 L 130,240 L 130,110 L 380,230');
     }
 
-    // Play chime feedback
     playAlarmChime();
 }
 
@@ -565,15 +574,18 @@ let ccTickerInterval = null;
 function initCommandCenter() {
     ccTickerInterval = setInterval(() => {
         if (appState.activeTab === 'command') {
-            // Increment attendance metric by small increments
             if (appState.kpi.attendance < appState.kpi.maxCapacity - 500) {
                 appState.kpi.attendance += Math.floor(Math.random() * 8) + 1;
-                document.getElementById('kpiAttendance').textContent = appState.kpi.attendance.toLocaleString();
+                const attElement = document.getElementById('kpiAttendance');
+                if (attElement && attElement.style.display !== 'none') {
+                    attElement.textContent = appState.kpi.attendance.toLocaleString();
+                }
             }
-
-            // Fluctuate energy usage
             appState.kpi.energy = (85.0 + Math.random() * 1.5).toFixed(1);
-            document.getElementById('kpiEnergy').textContent = `${appState.kpi.energy} MW/h`;
+            const energyEl = document.getElementById('kpiEnergy');
+            if (energyEl && energyEl.style.display !== 'none') {
+                energyEl.textContent = `${appState.kpi.energy} MW/h`;
+            }
         }
     }, 4000);
 
@@ -587,12 +599,15 @@ function resolveIncident(id) {
     appState.incidents = appState.incidents.filter(inc => inc.id !== id);
     appState.kpi.alerts = appState.incidents.length;
     
-    // Update badge in CC widget
-    document.getElementById('incidentBadgeCount').textContent = appState.kpi.alerts;
-    document.getElementById('kpiAlertCount').textContent = appState.kpi.alerts;
+    const countBadge = document.getElementById('incidentBadgeCount');
+    if (countBadge) countBadge.textContent = appState.kpi.alerts;
+    
+    const alertCountEl = document.getElementById('kpiAlertCount');
+    if (alertCountEl) alertCountEl.textContent = appState.kpi.alerts;
 
-    // Repopulate Incident Log
     const incidentContainer = document.getElementById('ccIncidentListContainer');
+    if (!incidentContainer) return;
+
     incidentContainer.innerHTML = appState.incidents.map(inc => `
         <div class="incident-item priority-${inc.priority} glass-card">
             <div class="incident-meta">
@@ -609,13 +624,17 @@ function resolveIncident(id) {
 
     if (appState.incidents.length === 0) {
         incidentContainer.innerHTML = `
-            <div class="empty-state" style="padding: 20px; text-align: center; color: var(--text-tertiary);">
-                <p>✓ All logged operational incidents resolved.</p>
+            <div class="empty-state-visual" style="padding: 20px;">
+                <div class="empty-state-icon" style="font-size: 24px;">✓</div>
+                <div class="empty-state-title" style="font-size:14px;">All Logs Resolved</div>
+                <div class="empty-state-desc" style="font-size:12px;">No active dispatch reports in sector fields.</div>
             </div>
         `;
     }
 
-    pushNotification('security', `Incident Cleared`, `Incident ID EV-${id} resolved by operator. Dispatch stood down.`, '✓');
+    if (id !== -1) {
+        pushNotification('security', `Incident Cleared`, `Incident ID EV-${id} resolved by operator. Dispatch stood down.`, '✓');
+    }
 }
 
 function pushIncident(type, desc, priority) {
@@ -630,14 +649,14 @@ function pushIncident(type, desc, priority) {
     appState.incidents.push(newInc);
     appState.kpi.alerts = appState.incidents.length;
 
-    // Update KPIs
-    document.getElementById('kpiAlertCount').textContent = appState.kpi.alerts;
+    const alertCountEl = document.getElementById('kpiAlertCount');
+    if (alertCountEl) alertCountEl.textContent = appState.kpi.alerts;
     
-    // If command page is active, reload list
     const incidentContainer = document.getElementById('ccIncidentListContainer');
     if (incidentContainer) {
-        document.getElementById('incidentBadgeCount').textContent = appState.kpi.alerts;
-        resolveIncident(-1); // Cheat reload by calling with dummy id
+        const countBadge = document.getElementById('incidentBadgeCount');
+        if (countBadge) countBadge.textContent = appState.kpi.alerts;
+        resolveIncident(-1); // Reload list
     }
 }
 
@@ -645,17 +664,12 @@ function pushIncident(type, desc, priority) {
 function initSOSSystem() {
     const sosBtn = document.getElementById('mainSOSButton');
     const cancelBtn = document.getElementById('sosCancelBtn');
-    const statusFeedback = document.getElementById('sosStatusFeedback');
 
     sosBtn.addEventListener('click', () => {
-        if (!appState.sosActive) {
-            triggerSOSCountdown();
-        }
+        if (!appState.sosActive) triggerSOSCountdown();
     });
 
-    cancelBtn.addEventListener('click', () => {
-        resetSOSSystem();
-    });
+    cancelBtn.addEventListener('click', resetSOSSystem);
 }
 
 function triggerSOSCountdown() {
@@ -683,14 +697,13 @@ function triggerSOSCountdown() {
             countdownLabel.textContent = "ACTIVE";
             statusFeedback.innerHTML = `
                 <div class="status-active-alert">
-                    <h4>🚨 EMERGENCY DISPATCH COMMENCED</h4>
+                    <h4>🚨 EMERGENCY SOS DISPATCHED</h4>
                     <p><b>Triangulation Coordinates:</b> Lat 25.42118 / Lon 51.48831 (Lusail Section 104)</p>
                     <p><b>Responder Dispatch:</b> Officer Sarah Connor (Stadium Security Unit B) dispatched. ETA is ~30 seconds.</p>
                 </div>
             `;
             pushNotification('security', 'EMERGENCY SOS TRANSMITTED', 'Spectator triggered SOS from Sector 104. Dispatch coordinates sent to security center.', '🚨');
             
-            // Loop alarm bleeps 3 times
             setTimeout(playAlarmChime, 500);
             setTimeout(playAlarmChime, 1000);
             setTimeout(playAlarmChime, 1500);
@@ -699,9 +712,7 @@ function triggerSOSCountdown() {
 }
 
 function resetSOSSystem() {
-    if (appState.sosTimerId) {
-        clearInterval(appState.sosTimerId);
-    }
+    if (appState.sosTimerId) clearInterval(appState.sosTimerId);
     appState.sosActive = false;
     
     const sosBtn = document.getElementById('mainSOSButton');
@@ -716,8 +727,6 @@ function resetSOSSystem() {
 }
 
 // ─── 7. ACCESSIBILITY ASSISTANT ───
-let signCanvasIntervalId = null;
-
 function initAccessibility() {
     const textToggle = document.getElementById('a11yLargeTextToggle');
     const contrastToggle = document.getElementById('a11yContrastToggle');
@@ -725,25 +734,18 @@ function initAccessibility() {
 
     textToggle.addEventListener('change', (e) => {
         appState.a11y.largeText = e.target.checked;
-        if (e.target.checked) {
-            document.body.classList.add('large-text-active');
-        } else {
-            document.body.classList.remove('large-text-active');
-        }
+        if (e.target.checked) document.body.classList.add('large-text-active');
+        else document.body.classList.remove('large-text-active');
     });
 
     contrastToggle.addEventListener('change', (e) => {
         appState.a11y.highContrast = e.target.checked;
-        if (e.target.checked) {
-            document.body.classList.add('high-contrast-active');
-        } else {
-            document.body.classList.remove('high-contrast-active');
-        }
+        if (e.target.checked) document.body.classList.add('high-contrast-active');
+        else document.body.classList.remove('high-contrast-active');
     });
 
     wheelchairToggle.addEventListener('change', (e) => {
         appState.a11y.wheelchairPaths = e.target.checked;
-        // Sync with primary Navigation tab form toggler
         document.getElementById('navA11yToggle').checked = e.target.checked;
     });
 
@@ -755,6 +757,7 @@ function initAccessibility() {
     startSignLanguageAnimation();
 }
 
+// Refine skeletal ASL translation avatar moves
 function startSignLanguageAnimation() {
     const canvas = document.getElementById('signLanguageCanvas');
     if (!canvas) return;
@@ -767,56 +770,75 @@ function startSignLanguageAnimation() {
     function renderSign() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
-        // Base dark background
-        ctx.fillStyle = '#0F172A';
+        ctx.fillStyle = '#090E1A'; // Rich deep slate fill
         ctx.fillRect(0,0, canvas.width, canvas.height);
 
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#F1F5F9';
+        ctx.lineWidth = 2.5;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
-        // Draw stick skeleton avatar translating ASL
-        // Head
+        // Head face profile details
         ctx.beginPath();
-        ctx.arc(150, 60, 14, 0, Math.PI * 2);
+        ctx.arc(150, 50, 16, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Spine
+        // Face details
+        ctx.fillStyle = 'rgba(255,255,255,0.15)';
         ctx.beginPath();
-        ctx.moveTo(150, 74);
-        ctx.lineTo(150, 130);
+        ctx.arc(150, 50, 10, 0, Math.PI, false);
+        ctx.fill();
+
+        // Shoulder base spine
+        ctx.beginPath();
+        ctx.moveTo(150, 66);
+        ctx.lineTo(150, 125);
         ctx.stroke();
 
-        // Shoulders
+        // Shoulders (broader, modern alignment)
         ctx.beginPath();
-        ctx.moveTo(125, 85);
-        ctx.lineTo(175, 85);
+        ctx.moveTo(115, 80);
+        ctx.lineTo(185, 80);
         ctx.stroke();
 
-        // Hands translating (wavy motion lines)
-        const leftHandWaveY = 80 + Math.sin(time * 0.15) * 20;
-        const leftHandWaveX = 110 + Math.cos(time * 0.1) * 12;
+        // Translating hands calculations (wavy natural movements loops)
+        const leftHandX = 100 + Math.cos(time * 0.08) * 16;
+        const leftHandY = 90 + Math.sin(time * 0.12) * 22;
+        
+        const rightHandX = 200 + Math.sin(time * 0.1) * 20;
+        const rightHandY = 95 + Math.cos(time * 0.15) * 24;
 
-        const rightHandWaveY = 85 + Math.cos(time * 0.2) * 22;
-        const rightHandWaveX = 190 + Math.sin(time * 0.15) * 10;
+        // Left arm joints bending coordinates
+        const leftElbowX = 110 + Math.sin(time * 0.05) * 8;
+        const leftElbowY = 110 + Math.cos(time * 0.08) * 8;
 
-        // Left arm
         ctx.beginPath();
-        ctx.moveTo(125, 85);
-        ctx.lineTo(leftHandWaveX, leftHandWaveY);
+        ctx.moveTo(115, 80);
+        ctx.lineTo(leftElbowX, leftElbowY);
+        ctx.lineTo(leftHandX, leftHandY);
         ctx.stroke();
 
-        // Right arm
+        // Right arm joints bending coordinates
+        const rightElbowX = 190 + Math.cos(time * 0.06) * 8;
+        const rightElbowY = 115 + Math.sin(time * 0.07) * 8;
+
         ctx.beginPath();
-        ctx.moveTo(175, 85);
-        ctx.lineTo(rightHandWaveX, rightHandWaveY);
+        ctx.moveTo(185, 80);
+        ctx.lineTo(rightElbowX, rightElbowY);
+        ctx.lineTo(rightHandX, rightHandY);
         ctx.stroke();
 
-        // Little dynamic indicator circle over hands to show sign motion paths
+        // Draw multiple tracker joints rings
         ctx.fillStyle = 'var(--electric-cyan)';
         ctx.beginPath();
-        ctx.arc(leftHandWaveX, leftHandWaveY, 4, 0, Math.PI*2);
-        ctx.arc(rightHandWaveX, rightHandWaveY, 4, 0, Math.PI*2);
+        ctx.arc(leftHandX, leftHandY, 4.5, 0, Math.PI*2);
+        ctx.arc(rightHandX, rightHandY, 4.5, 0, Math.PI*2);
+        ctx.fill();
+
+        ctx.fillStyle = 'var(--emerald)';
+        ctx.beginPath();
+        ctx.arc(leftElbowX, leftElbowY, 3, 0, Math.PI*2);
+        ctx.arc(rightElbowX, rightElbowY, 3, 0, Math.PI*2);
         ctx.fill();
 
         time++;
@@ -829,7 +851,6 @@ function startSignLanguageAnimation() {
 let transportTimerInterval = null;
 
 function initSmartTransport() {
-    // Metro counters timer decrementing loops
     transportTimerInterval = setInterval(() => {
         if (appState.activeTab === 'transport') {
             document.querySelectorAll('.countdown-timers').forEach(group => {
@@ -838,7 +859,7 @@ function initSmartTransport() {
                 if (curVal > 1) {
                     primaryTimer.textContent = `${curVal - 1} min`;
                 } else {
-                    primaryTimer.textContent = `2 min`; // Reset Metro interval
+                    primaryTimer.textContent = `2 min`;
                 }
             });
         }
@@ -848,8 +869,6 @@ function initSmartTransport() {
 // ─── 9. USER PROFILE ───
 function initUserProfile() {
     const card = document.getElementById('digitalTicketCard');
-    
-    // Apple ticket 3D mouse parallax hover interaction
     if (card) {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
@@ -857,10 +876,9 @@ function initUserProfile() {
             const y = e.clientY - rect.top;
             const centerX = rect.width / 2;
             const centerY = rect.height / 2;
-            const rotateX = (y - centerY) / centerY * -15; // Max 15 degrees tilt
+            const rotateX = (y - centerY) / centerY * -15;
             const rotateY = (x - centerX) / centerX * 15;
-
-            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.025)`;
         });
 
         card.addEventListener('mouseleave', () => {
@@ -896,7 +914,6 @@ function exportTableToCSV(filename) {
         const cols = row.querySelectorAll('td, th');
         const rowData = [];
         cols.forEach(col => {
-            // Remove comma tags inside content
             rowData.push(`"${col.textContent.trim().replace(/"/g, '""')}"`);
         });
         csvRows.push(rowData.join(','));
@@ -918,7 +935,6 @@ function triggerPDFReportPrint() {
     const printFrame = document.getElementById('printReportFrame');
     const tableHtml = document.getElementById('analyticsDataTableElement').outerHTML;
     
-    // Set content in hidden print container frame
     printFrame.innerHTML = `
         <div style="padding:40px; font-family:'Poppins', sans-serif;">
             <div style="display:flex; justify-content:space-between; border-bottom:3px solid #1A3C8F; padding-bottom:10px; margin-bottom:30px;">
@@ -936,8 +952,6 @@ function triggerPDFReportPrint() {
         </div>
     `;
 
-    // Trigger Print
     window.print();
-    
     pushNotification('profile', 'PDF Export Printed', `Operations Log sent to browser print preview.`, '📊');
 }
