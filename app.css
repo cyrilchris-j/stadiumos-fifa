@@ -2154,6 +2154,10 @@
 }
 
 @media (max-width: 768px) {
+    body:has(.app-sidebar.mobile-open) {
+        overflow: hidden;
+    }
+
     .app-sidebar {
         position: fixed;
         left: 0;
@@ -2173,6 +2177,7 @@
     
     .sidebar-toggle {
         display: flex;
+        padding: 8px; /* accessibility touch target improvement */
     }
     
     .app-header {
