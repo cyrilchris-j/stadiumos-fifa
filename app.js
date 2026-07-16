@@ -4,8 +4,9 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 // ─── Shared App State ───
+// ─── Shared App State ───
 let appState = {
-    activeTab: 'voice',
+    activeTab: 'cities',
     notifications: [
         { id: 1, type: 'match', title: 'GOAL! Argentina 1 - 0 France', desc: 'Lionel Messi scores on a penalty kick in the 34th minute!', time: '4m ago', read: false, icon: '⚽' },
         { id: 2, type: 'security', title: 'Gate B4 Congestion Alert', desc: 'Egress bottleneck detected at Portal B4. Exit gates redirection active.', time: '7m ago', read: false, icon: '⚠️' },
@@ -33,7 +34,472 @@ let appState = {
     },
     sosActive: false,
     sosCountdown: 3,
-    sosTimerId: null
+    sosTimerId: null,
+    
+    // ─── 16 Official Host Cities & Stadiums (FIFA World Cup 2026) ───
+    stadiums: [
+        {
+            id: 'atlanta',
+            name: 'Mercedes-Benz Stadium',
+            city: 'Atlanta',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '71,000',
+            matches: '8 Matches',
+            weather: '26°C, Clear',
+            parking: 'Red Lot & Blue Lot (12,000 spaces)',
+            metro: 'GWCC/CNN Center MARTA Station',
+            hotels: 'Omni CNN Center, Signia by Hilton',
+            accessibility: 'Assisted listening, sensory pods, step-free access',
+            restaurants: 'Molly B\'s, Gamechanger concessions',
+            security: 'High (Level 2)',
+            medical: 'Section 102 First Aid Hub',
+            emergency: '+1 (404) 223-8000',
+            address: '1 AMB Dr NW, Atlanta, GA 30313',
+            description: 'Mercedes-Benz Stadium is a world-class sports venue in Atlanta, featuring a signature retractable roof and a halo video board. It represents the pinnacle of modern sustainable engineering.',
+            upcomingMatches: [
+                { date: 'June 15, 2026', teams: 'Group Stage Match', time: '17:00 EST' },
+                { date: 'June 23, 2026', teams: 'Group Stage Match', time: '20:00 EST' },
+                { date: 'July 05, 2026', teams: 'Round of 32 Match', time: '18:00 EST' }
+            ],
+            layoutData: {
+                nodes: [
+                    { id: 'gate_a', label: 'VIP Gate A', x: 250, y: 25, type: 'entrance' },
+                    { id: 'elevator_east', label: 'Elevator East', x: 370, y: 110, type: 'facility' },
+                    { id: 'restroom_l2', label: 'Restroom Level 2', x: 400, y: 80, type: 'facility' },
+                    { id: 'food_court', label: 'Food Court B', x: 250, y: 80, type: 'facility' }
+                ]
+            }
+        },
+        {
+            id: 'boston',
+            name: 'Gillette Stadium',
+            city: 'Boston',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '65,878',
+            matches: '7 Matches',
+            weather: '22°C, Overcast',
+            parking: 'Patriot Place Parking (15,000 spaces)',
+            metro: 'Gillette Stadium MBTA Commuter Rail Station',
+            hotels: 'Hilton Garden Inn, Renaissance Boston',
+            accessibility: 'Sensory spaces, step-free pathways, visual aids',
+            restaurants: 'Patriot Place food options, Gillette Concessions',
+            security: 'High (Level 2)',
+            medical: 'East Gate Medical Hub',
+            emergency: '+1 (508) 543-8200',
+            address: '1 Patriot Pl, Foxborough, MA 02035',
+            description: 'Gillette Stadium is a premier sports venue located in Foxborough, serving as the home stadium for NFL and MLS teams. It features a newly renovated lighthouse monument.',
+            upcomingMatches: [
+                { date: 'June 16, 2026', teams: 'Group Stage Match', time: '18:00 EST' },
+                { date: 'June 26, 2026', teams: 'Group Stage Match', time: '20:00 EST' }
+            ],
+            layoutData: {
+                nodes: [
+                    { id: 'gate_b', label: 'Entrance Gate B', x: 250, y: 328, type: 'entrance' },
+                    { id: 'stairs_left', label: 'Stairs Section 104', x: 130, y: 240, type: 'facility' },
+                    { id: 'restroom_l1', label: 'Restroom Section 104', x: 100, y: 270, type: 'facility' }
+                ]
+            }
+        },
+        {
+            id: 'dallas',
+            name: 'AT&T Stadium',
+            city: 'Dallas',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '80,000',
+            matches: '9 Matches',
+            weather: '32°C, Sunny',
+            parking: 'Lot 1 to 15 (20,000 spaces)',
+            metro: 'TRE Arlington Stadium Shuttle Link',
+            hotels: 'Live! by Loews, Sheraton Arlington',
+            accessibility: 'Comprehensive wheelchair access, 10+ passenger elevators',
+            restaurants: 'Stadium Club, H-E-B Plaza Food Hub',
+            security: 'Maximum (Level 1)',
+            medical: 'Sections 105 & 302 Medical Stations',
+            emergency: '+1 (817) 892-4000',
+            address: '1 AT&T Way, Arlington, TX 76011',
+            description: 'AT&T Stadium, also known as "Jerry World," is a massive domed stadium in Arlington. It is famous for its record-breaking HD giant screens and luxury box suites.',
+            upcomingMatches: [
+                { date: 'June 14, 2026', teams: 'Opening Group Match', time: '16:00 CST' },
+                { date: 'June 24, 2026', teams: 'Group Stage Match', time: '19:00 CST' },
+                { date: 'July 19, 2026', teams: 'World Cup Semifinal', time: '20:00 CST' }
+            ],
+            layoutData: {
+                nodes: [
+                    { id: 'gate_a', label: 'Entrance Gate A', x: 250, y: 25, type: 'entrance' },
+                    { id: 'gate_b', label: 'Entrance Gate B', x: 250, y: 328, type: 'entrance' },
+                    { id: 'elevator_left', label: 'Elevator West', x: 130, y: 110, type: 'facility' }
+                ]
+            }
+        },
+        {
+            id: 'houston',
+            name: 'NRG Stadium',
+            city: 'Houston',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '72,220',
+            matches: '7 Matches',
+            weather: '30°C, Humid',
+            parking: 'NRG Park Lots (18,000 spaces)',
+            metro: 'METRORail Stadium Station',
+            hotels: 'Wyndham Houston, Holiday Inn Express',
+            accessibility: 'Step-free ramps, closed-captioning, sensory kits',
+            restaurants: 'Texas BBQ concessions, NRG Plaza Grill',
+            security: 'High (Level 2)',
+            medical: 'NRG Main Concourse Clinic',
+            emergency: '+1 (832) 667-1400',
+            address: 'NRG Pkwy, Houston, TX 77054',
+            description: 'NRG Stadium features the first retractable fabric roof in NFL history. It provides an energetic and climate-controlled environment tailored for peak tournament play.',
+            upcomingMatches: [
+                { date: 'June 17, 2026', teams: 'Group Stage Match', time: '18:30 CST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'kansascity',
+            name: 'Arrowhead Stadium',
+            city: 'Kansas City',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '76,416',
+            matches: '6 Matches',
+            weather: '28°C, Breezy',
+            parking: 'Truman Sports Complex Lots (19,000 spaces)',
+            metro: 'RideKC Stadium Express Shuttle Bus',
+            hotels: 'Sheraton Kansas City, Westin Crown Center',
+            accessibility: 'Ramps, accessible elevators, visual aid guides',
+            restaurants: 'KC BBQ pits, Arrowhead Grills',
+            security: 'High (Level 2)',
+            medical: 'Section 119 First Aid Station',
+            emergency: '+1 (816) 920-9300',
+            address: '1 Arrowhead Dr, Kansas City, MO 64129',
+            description: 'Arrowhead Stadium is officially documented as the loudest open-air stadium in the world. It provides a thrilling football atmosphere with top-tier concessions.',
+            upcomingMatches: [
+                { date: 'June 19, 2026', teams: 'Group Stage Match', time: '19:00 CST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'losangeles',
+            name: 'SoFi Stadium',
+            city: 'Los Angeles',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '70,240',
+            matches: '8 Matches',
+            weather: '24°C, Sunny',
+            parking: 'SoFi Park Precinct (11,000 spaces)',
+            metro: 'Metro C Line (Hawthorne/Lennox Station + Shuttle)',
+            hotels: 'Lum Hotel Inglewood, Ritz-Carlton Marina del Rey',
+            accessibility: 'Open captioning, step-free access portals, sensory room',
+            restaurants: 'LA Eats concessions, Olvera Street grill',
+            security: 'Maximum (Level 1)',
+            medical: 'Level 1 Operational Hospital',
+            emergency: '+1 (424) 306-8000',
+            address: '1001 Stadium Dr, Inglewood, CA 90301',
+            description: 'SoFi Stadium is a state-of-the-art indoor-outdoor architectural marvel in Inglewood, featuring an open-sided roof canopy and a double-sided 4K Oculus ring display.',
+            upcomingMatches: [
+                { date: 'June 12, 2026', teams: 'USA Opening Match', time: '17:00 PST' },
+                { date: 'June 25, 2026', teams: 'Group Stage Match', time: '20:00 PST' },
+                { date: 'July 10, 2026', teams: 'Quarterfinal Match', time: '18:00 PST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'miami',
+            name: 'Hard Rock Stadium',
+            city: 'Miami',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '64,767',
+            matches: '7 Matches',
+            weather: '29°C, Tropical',
+            parking: 'Hard Rock Lots (14,000 spaces)',
+            metro: 'Tri-Rail Station Express Shuttle',
+            hotels: 'Stadium Hotel, Seminole Hard Rock',
+            accessibility: 'Sensory rooms, wheelchair accessibility routes, priority queues',
+            restaurants: 'Shula\'s Burgers, local Cuban concessions',
+            security: 'High (Level 2)',
+            medical: 'Clinic Zone West (Section 114)',
+            emergency: '+1 (305) 943-8000',
+            address: '347 Don Shula Dr, Miami Gardens, FL 33056',
+            description: 'Hard Rock Stadium is a multi-purpose facility designed with an open-air canopy to shield spectators from rain while maintaining a high-energy outdoor feel.',
+            upcomingMatches: [
+                { date: 'June 20, 2026', teams: 'Group Stage Match', time: '20:00 EST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'newyork',
+            name: 'MetLife Stadium',
+            city: 'New York/New Jersey',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '82,500',
+            matches: '8 Matches',
+            weather: '27°C, Humid',
+            parking: 'Meadowlands Sports Complex Parking (28,000 spaces)',
+            metro: 'NJ Transit Meadowlands Rail Station',
+            hotels: 'Hilton Meadowlands, Sheraton Lincoln Harbor',
+            accessibility: 'Sensory bags, designated step-free gates, auditory loops',
+            restaurants: 'MetLife concessions, NY Deli hubs',
+            security: 'Maximum (Level 1)',
+            medical: 'HQ Medical Center Level 1',
+            emergency: '+1 (201) 559-1500',
+            address: '1 MetLife Stadium Dr, East Rutherford, NJ 07073',
+            description: 'MetLife Stadium is located in East Rutherford, New Jersey. It is one of the largest stadium complexes in the United States, hosting major global sporting events.',
+            upcomingMatches: [
+                { date: 'June 13, 2026', teams: 'Group Stage Match', time: '15:00 EST' },
+                { date: 'July 19, 2026', teams: 'FIFA World Cup Final', time: '19:00 EST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'philadelphia',
+            name: 'Lincoln Financial Field',
+            city: 'Philadelphia',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '69,796',
+            matches: '6 Matches',
+            weather: '25°C, Breezy',
+            parking: 'Sports Complex Parking Lots (22,000 spaces)',
+            metro: 'SEPTA Broad Street Line (NRG Station)',
+            hotels: 'Courtyard Philadelphia South, Live! Casino Hotel',
+            accessibility: 'Descriptive audio services, elevators, priority paths',
+            restaurants: 'Philly Cheesesteak concessions, Campo\'s Grills',
+            security: 'High (Level 2)',
+            medical: 'Section 109 Medical Hub',
+            emergency: '+1 (215) 463-5500',
+            address: 'One Lincoln Financial Field Way, Philadelphia, PA 19148',
+            description: 'Lincoln Financial Field, also known as "The Linc," is a state-of-the-art open-air stadium featuring extensive solar panels and wind turbine power networks.',
+            upcomingMatches: [
+                { date: 'June 18, 2026', teams: 'Group Stage Match', time: '18:00 EST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'sanfrancisco',
+            name: 'Levi\'s Stadium',
+            city: 'San Francisco Bay Area',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '68,500',
+            matches: '6 Matches',
+            weather: '23°C, Cool',
+            parking: 'Red Lot & Yellow Lot (13,000 spaces)',
+            metro: 'VTA Light Rail Great America Station',
+            hotels: 'Hyatt Regency Santa Clara, Hilton Santa Clara',
+            accessibility: 'Open captioning, sensory safety kits, adaptive paths',
+            restaurants: 'Bourbon Steak, local organic California griles',
+            security: 'High (Level 2)',
+            medical: 'North Gate Urgent Medical Station',
+            emergency: '+1 (408) 562-4949',
+            address: '4900 Marie P DeBartolo Way, Santa Clara, CA 95054',
+            description: 'Levi\'s Stadium is located in Santa Clara, California. It was the first professional football stadium in the United States to receive LEED Gold green certification.',
+            upcomingMatches: [
+                { date: 'June 16, 2026', teams: 'Group Stage Match', time: '17:00 PST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'seattle',
+            name: 'Lumen Field',
+            city: 'Seattle',
+            country: 'USA',
+            flag: '🇺🇸',
+            capacity: '69,000',
+            matches: '6 Matches',
+            weather: '19°C, Drizzle',
+            parking: 'North Lot & Lumen Field Garage (7,000 spaces)',
+            metro: 'Link Light Rail (Stadium & International District Stations)',
+            hotels: 'Silver Cloud Hotel, Embassy Suites Pioneer Square',
+            accessibility: 'Sensory inclusive spaces, wheelchair assistance desks',
+            restaurants: 'Seattle Seafood concessions, Ivar\'s Clam Chowder',
+            security: 'High (Level 2)',
+            medical: 'Section 104 Command Medical Hub',
+            emergency: '+1 (206) 381-7555',
+            address: '800 Occidental Ave S, Seattle, WA 98134',
+            description: 'Lumen Field, formerly CenturyLink Field, is a stadium situated in Seattle. It features a unique U-shaped design providing panoramic views of the city skyline.',
+            upcomingMatches: [
+                { date: 'June 15, 2026', teams: 'Group Stage Match', time: '16:00 PST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'toronto',
+            name: 'BMO Field',
+            city: 'Toronto',
+            country: 'Canada',
+            flag: '🇨🇦',
+            capacity: '45,736',
+            matches: '6 Matches',
+            weather: '21°C, Clear',
+            parking: 'Exhibition Place Parking Lots (6,000 spaces)',
+            metro: 'GO Transit Exhibition Station',
+            hotels: 'Hotel X Toronto, Drake Hotel',
+            accessibility: 'Wheelchair lifts, hearing assistance, priority corridors',
+            restaurants: 'Real Sports Grill concessions, local Canadian poutine',
+            security: 'High (Level 2)',
+            medical: 'Gate 1 Medical Checkpoint',
+            emergency: '+1 (416) 815-5982',
+            address: '170 Princes\' Blvd, Toronto, ON M6K 3C3',
+            description: 'BMO Field is Canada\'s premier soccer-specific stadium, located at Exhibition Place in Toronto. It features an open-air natural grass field with beautiful skyline views.',
+            upcomingMatches: [
+                { date: 'June 12, 2026', teams: 'Canada Opening Match', time: '19:00 EST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'vancouver',
+            name: 'BC Place',
+            city: 'Vancouver',
+            country: 'Canada',
+            flag: '🇨🇦',
+            capacity: '54,500',
+            matches: '7 Matches',
+            weather: '18°C, Rain',
+            parking: 'Downtown Parkades (8,000 spaces)',
+            metro: 'TransLink SkyTrain (Stadium-Chinatown Station)',
+            hotels: 'Georgian Court Hotel, Sandman Signature',
+            accessibility: 'Accessibility concierge, wheelchair platforms, hearing loop',
+            restaurants: 'Vancouver Street Eats concessions, Salmon Grill',
+            security: 'High (Level 2)',
+            medical: 'First Aid Clinic Level 2',
+            emergency: '+1 (604) 669-2300',
+            address: '777 Pacific Blvd, Vancouver, BC V6B 4Y8',
+            description: 'BC Place is a premier stadium in Vancouver featuring a state-of-the-art retractable roof and a massive center-hung high-definition scoreboard screen.',
+            upcomingMatches: [
+                { date: 'June 13, 2026', teams: 'Group Stage Match', time: '17:00 PST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'mexicocity',
+            name: 'Estadio Azteca',
+            city: 'Mexico City',
+            country: 'Mexico',
+            flag: '🇲🇽',
+            capacity: '87,523',
+            matches: '5 Matches',
+            weather: '22°C, Cloudy',
+            parking: 'Azteca Stadium Lots (10,000 spaces)',
+            metro: 'Estadio Azteca Light Rail Station (Tren Ligero)',
+            hotels: 'Camino Real Pedregal, Hotel Royal Pedregal',
+            accessibility: 'Priority elevators, step-free access gates, visual indicators',
+            restaurants: 'Tacos Azteca concessions, Corona Plaza grill',
+            security: 'Maximum (Level 1)',
+            medical: 'HQ Medical Center Section 1, Corridor 4',
+            emergency: '+52 (55) 5487-3100',
+            address: 'Calz. de Tlalpan 3465, Santa Ursula Coapa, Coyoacán, 04650 CDMX',
+            description: 'Estadio Azteca is the legendary cathedral of Mexican football. Sitting at an altitude of 2,200 meters, it has hosted two World Cup Finals (1970 and 1986).',
+            upcomingMatches: [
+                { date: 'June 11, 2026', teams: 'Mexico Opening Match', time: '19:00 CST' },
+                { date: 'June 24, 2026', teams: 'Group Stage Match', time: '18:00 CST' },
+                { date: 'July 04, 2026', teams: 'Round of 32 Match', time: '20:00 CST' }
+            ],
+            layoutData: {
+                nodes: [
+                    { id: 'gate_a', label: 'Entrance Gate A', x: 250, y: 25, type: 'entrance', icon: '🚪' },
+                    { id: 'gate_b', label: 'Entrance Gate B', x: 250, y: 328, type: 'entrance', icon: '🚪' },
+                    { id: 'vip_gate', label: 'VIP Gate West', x: 24, y: 175, type: 'entrance', icon: '⭐' },
+                    { id: 'restroom_l1', label: 'Restroom Section 104', x: 100, y: 270, type: 'facility', icon: '🚻' },
+                    { id: 'restroom_l2', label: 'Restroom Section 120', x: 400, y: 80, type: 'facility', icon: '🚻' },
+                    { id: 'food_court_l1', label: 'Food Court North', x: 250, y: 80, type: 'facility', icon: '🍔' },
+                    { id: 'food_court_l2', label: 'Food Court South', x: 250, y: 270, type: 'facility', icon: '🍔' },
+                    { id: 'elevator_left', label: 'Elevator West', x: 130, y: 110, type: 'facility', icon: '🛗' },
+                    { id: 'elevator_right', label: 'Elevator East', x: 370, y: 110, type: 'facility', icon: '🛗' },
+                    { id: 'stairs_left', label: 'Escalator Corridor B', x: 130, y: 240, type: 'facility', icon: '🪜' },
+                    { id: 'water_station', label: 'Water Refill Sec 112', x: 75, y: 180, type: 'facility', icon: '💧' },
+                    { id: 'family_zone', label: 'Family Zone Section 130', x: 425, y: 180, type: 'facility', icon: '👶' },
+                    { id: 'medical_center', label: 'First Aid HQ', x: 130, y: 175, type: 'security', icon: '🚑' },
+                    { id: 'security_office', label: 'Security HQ Room 12', x: 370, y: 175, type: 'security', icon: '👮' },
+                    { id: 'info_desk', label: 'Information Center Gate B', x: 300, y: 270, type: 'facility', icon: 'ℹ️' },
+                    { id: 'prayer_room', label: 'Prayer Room Gate A', x: 200, y: 80, type: 'facility', icon: '🕌' },
+                    { id: 'merch_shop', label: 'Official FIFA Store', x: 300, y: 80, type: 'facility', icon: '🛍️' },
+                    { id: 'charging_station', label: 'Charging Hub Sec 108', x: 100, y: 80, type: 'facility', icon: '⚡' },
+                    { id: 'wheelchair_ramp', label: 'Wheelchair Portal B', x: 200, y: 270, type: 'facility', icon: '♿' },
+                    { id: 'emergency_exit', label: 'Emergency Exit Route C', x: 380, y: 270, type: 'security', icon: '🚨' },
+                    { id: 'player_tunnel', label: 'Player tunnel central', x: 250, y: 175, type: 'security', icon: '⚽' }
+                ]
+            }
+        },
+        {
+            id: 'guadalajara',
+            name: 'Estadio Akron',
+            city: 'Guadalajara',
+            country: 'Mexico',
+            flag: '🇲🇽',
+            capacity: '48,071',
+            matches: '4 Matches',
+            weather: '27°C, Sunny',
+            parking: 'Akron Lots (7,500 spaces)',
+            metro: 'Mi Macro Periférico Estadio Akron Bus Rapid Transit',
+            hotels: 'Hyatt Regency Andares, Westin Guadalajara',
+            accessibility: 'Designated step-free rows, accessibility lift paths',
+            restaurants: 'Lonches Akron, Mexican street food concessions',
+            security: 'High (Level 2)',
+            medical: 'North Concourse Urgent Clinic',
+            emergency: '+52 (33) 3777-5700',
+            address: 'Circuito J.V. 8500, Zapopan, Jalisco 45019',
+            description: 'Estadio Akron features a beautiful circular volcano design concept with a grass-covered outer slope, fitting seamlessly into the surrounding natural valley.',
+            upcomingMatches: [
+                { date: 'June 18, 2026', teams: 'Group Stage Match', time: '17:30 CST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        },
+        {
+            id: 'monterrey',
+            name: 'Estadio BBVA',
+            city: 'Monterrey',
+            country: 'Mexico',
+            flag: '🇲🇽',
+            capacity: '53,500',
+            matches: '4 Matches',
+            weather: '31°C, Dry',
+            parking: 'BBVA Parking Precinct (8,000 spaces)',
+            metro: 'Metrorrey Line 1 (Exposicion Station + Shuttle)',
+            hotels: 'Fiesta Americana Monterrey, Camino Real Fashion Drive',
+            accessibility: 'Step-free entrance portals, accessible toilets, priority desks',
+            restaurants: 'Cabrito BBVA grill concessions, local taco stands',
+            security: 'High (Level 2)',
+            medical: 'Section 112 First Aid Station',
+            emergency: '+52 (81) 8127-1500',
+            address: 'Av. Pablo Livas 2011, Guadalupe, Nuevo León 67190',
+            description: 'Estadio BBVA is nicknamed "El Gigante de Acero" due to its steel structure design. It features breathtaking views of the Cerro de la Silla mountain.',
+            upcomingMatches: [
+                { date: 'June 14, 2026', teams: 'Group Stage Match', time: '19:30 CST' }
+            ],
+            layoutData: {
+                nodes: []
+            }
+        }
+    ]
 };
 
 // ─── Sound System (Synthesizer via Web Audio API) ───
@@ -83,6 +549,17 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmartTransport();
     initUserProfile();
     initAnalytics();
+    
+    // Initialize New Modules
+    initHostCities();
+    initStadiumDetails();
+    initDigitalMap();
+    initBrainConnectome();
+    initMatchCompanion();
+    initIncidentReporter();
+    initSustainability();
+    initThemeToggle();
+    initCommandPalette();
 
     // Trigger URL deep link check
     initNavigationFromURL();
@@ -90,16 +567,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ─── 1. ROUTING & TAB NAVIGATION ───
 const tabTitles = {
+    'cities': 'Host Cities Hub',
+    'stadium': 'Venue Details Console',
+    'map': 'Digital Stadium Twin Map',
     'voice': 'AI Voice Copilot',
-    'navigation': 'Smart Navigation',
-    'command': 'Command Center',
-    'crowd': 'Crowd Intelligence',
+    'navigation': 'AI Indoor Navigation',
+    'crowd': 'Live Crowd AI Forecast',
+    'command': 'AI Command Center',
+    'brain': 'AI Stadium Brain Connectome',
+    'family': 'Family Guardian Hub',
     'emergency': 'Emergency Response Center',
-    'accessibility': 'Accessibility Assistant',
-    'transport': 'Smart Transportation',
-    'profile': 'User Profile & Ticket',
-    'notifications': 'Notification Center',
-    'analytics': 'Enterprise Analytics'
+    'transport': 'Smart Transport Console',
+    'match': 'AI Match Companion',
+    'accessibility': 'Accessibility Dashboard',
+    'reporter': 'Surveillance Incident Reporter',
+    'sustainability': 'AI Sustainability Dashboard',
+    'profile': 'Spectator Profile & Digital Ticket',
+    'notifications': 'Live Notifications Feed',
+    'analytics': 'AI Enterprise Analytics'
 };
 
 function initAppRouting() {
@@ -111,9 +596,10 @@ function initAppRouting() {
         });
     });
 
-    // Header Bell & Avatar shortcuts
+    // Header Bell, Avatar & Search shortcuts
     document.getElementById('headerBellBtn').addEventListener('click', () => setActiveTab('notifications'));
     document.getElementById('headerAvatarBtn').addEventListener('click', () => setActiveTab('profile'));
+    document.getElementById('headerSearchBoxTrigger').addEventListener('click', () => toggleCommandPalette(true));
 }
 
 function setActiveTab(tabId) {
@@ -146,9 +632,44 @@ function setActiveTab(tabId) {
     const cleanUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}?tab=${tabId}`;
     window.history.pushState({ path: cleanUrl }, '', cleanUrl);
 
-    // Specific viewport size triggers
-    if (tabId === 'voice') {
-        resizeVoiceCanvas();
+    // Apple-level Loading Skeleton simulation for dashboards
+    const panel = document.getElementById(`panel-${tabId}`);
+    const complexTabs = ['command', 'analytics', 'map', 'stadium', 'brain', 'sustainability', 'cities', 'family'];
+    if (panel && complexTabs.includes(tabId)) {
+        if (!panel.dataset.originalHtml) {
+            panel.dataset.originalHtml = panel.innerHTML;
+        }
+        panel.innerHTML = `
+            <div class="loading-skeleton-container" style="padding:20px; display:flex; flex-direction:column; gap:20px;">
+                <div class="loading-skeleton" style="height: 60px; width: 100%;"></div>
+                <div class="loading-skeleton" style="height: 220px; width: 100%;"></div>
+                <div class="loading-skeleton" style="height: 140px; width: 100%;"></div>
+            </div>
+        `;
+        setTimeout(() => {
+            panel.innerHTML = panel.dataset.originalHtml;
+            // Re-run specific module updates
+            if (tabId === 'cities') {
+                renderHostCitiesList();
+            } else if (tabId === 'stadium') {
+                populateStadiumSelector();
+                init3DStadium();
+            } else if (tabId === 'map') {
+                renderMapMarkers();
+            } else if (tabId === 'brain') {
+                initBrainSVG();
+            } else if (tabId === 'family') {
+                startRadarSweep();
+            } else if (tabId === 'match') {
+                initPitchHeatmap();
+            } else if (tabId === 'reporter') {
+                initSurveillanceCamera();
+            }
+        }, 400);
+    } else {
+        if (tabId === 'voice') {
+            resizeVoiceCanvas();
+        }
     }
 }
 
@@ -432,31 +953,110 @@ function simulateAIResponse(userPrompt) {
     setTimeout(() => {
         indicator.style.display = 'none';
         
-        let responseText = "I did not understand the request. You can ask about parking, metro details, routes to Seat B23, or trigger emergency controls.";
+        const lang = document.getElementById('appLanguageSelect').value;
         const normalized = userPrompt.toLowerCase();
+        
+        // Dynamic Response Data in 6 languages
+        const translations = {
+            en: {
+                default: "I am your StadiumOS Copilot. You can ask about parking, seats, metro schedules, gates, food concessions, or request emergency aid.",
+                route: "Route generated to Seat B23: Enter through Gate B, walk straight to the lobby, ascend escalator E4 to Level 2. Seat B23 is 40 meters along Corridor B. Est: 4 minutes.",
+                metro: "Metro service is normal. The next Red Line train towards Doha Downtown departs in 3 minutes from Lusail Station. Commuter loops are running every 2 minutes.",
+                restroom: "The nearest restroom is located 20 meters to the left of Concourse Corridor 12 (adjacent to Section 104). It is wheelchair accessible.",
+                food: "The nearest food courts are Concession Stand 4 (Tacos Azteca) and Burger Plaza, located straight ahead in Corridor 8.",
+                parking: "General parking is open at Lot Yellow (Section 4) with 60% occupancy. Lot Blue is 85% full. We suggest Lot Yellow for direct entry via Gate A.",
+                emergency: "⚠️ EMERGENCY PROTOCOL INITIATED: A security unit has been dispatched to your location. Medical personnel are on standby. Stand by for status updates.",
+                translate: "Translation Service: 'Welcome to the FIFA World Cup 2026! Please follow the green lights for accessible routes.'",
+                shortcut: "Shortcut action launched: Interactive Map opened and path to nearest elevator mapped."
+            },
+            es: {
+                default: "Soy su copiloto de StadiumOS. Puede preguntar sobre estacionamiento, asientos, horarios de metro, puertas de acceso, puestos de comida o solicitar asistencia de emergencia.",
+                route: "Ruta generada al Asiento B23: Ingrese por la Puerta B, camine recto hacia el vestíbulo, suba la escalera mecánica E4 al Nivel 2. El asiento B23 está a 40 metros del pasillo B. Est: 4 minutos.",
+                metro: "El servicio de metro es normal. El próximo tren de la Línea Roja hacia Doha Downtown sale en 3 minutos de la estación de Lusail. Intervalos de 2 minutos.",
+                restroom: "El baño más cercano está ubicado a 20 metros a la izquierda del pasillo del concourse 12 (junto a la Sección 104). Cuenta con acceso para sillas de ruedas.",
+                food: "Los puestos de comida más cercanos son el Puesto 4 (Tacos Azteca) y Burger Plaza, ubicados recto en el pasillo 8.",
+                parking: "El estacionamiento general está abierto en el Lote Amarillo (Sección 4) con 60% de ocupación. Sugerimos el Lote Amarillo para ingresar directo por la Puerta A.",
+                emergency: "⚠️ PROTOCOLO DE EMERGENCIA: Una patrulla de seguridad ha sido enviada a su ubicación. El personal médico está en camino. Manténgase a la espera.",
+                translate: "Servicio de traducción: '¡Bienvenidos a la Copa Mundial de la FIFA 2026! Siga las luces verdes para rutas accesibles.'",
+                shortcut: "Acceso rápido activado: Mapa interactivo abierto y ruta al elevador más cercano trazada."
+            },
+            fr: {
+                default: "Je suis votre copilote StadiumOS. Vous pouvez poser des questions sur le parking, les sièges, le métro, les concessions alimentaires ou demander de l'aide d'urgence.",
+                route: "Itinéraire généré vers le Siège B23 : Entrez par la Porte B, marchez tout droit jusqu'au hall, montez l'escalateur E4 jusqu'au Niveau 2. Le siège B23 est à 40 mètres. Est : 4 minutes.",
+                metro: "Le service de métro est normal. Le prochain train de la Ligne Rouge vers le centre de Doha part dans 3 minutes de la station Lusail.",
+                restroom: "Les toilettes les plus proches sont situées à 20 mètres à gauche du couloir 12 (à côté de la Section 104). Accessible aux personnes en fauteuil roulant.",
+                food: "Les stands de nourriture les plus proches sont le Stand 4 (Tacos Azteca) et Burger Plaza, situés dans le couloir 8.",
+                parking: "Le parking général est ouvert au Lot Jaune (Section 4) avec 60% d'occupation. Nous vous conseillons le Lot Jaune pour un accès par la Porte A.",
+                emergency: "⚠️ PROTOCOLE D'URGENCE INITIÉ : Une unité de sécurité a été envoyée à votre emplacement. Restez en ligne pour de plus amples informations.",
+                translate: "Service de traduction: 'Bienvenue à la Coupe du Monde de la FIFA 2026! Veuillez suivre les balises vertes pour les chemins accessibles.'",
+                shortcut: "Raccourci activé: Carte interactive ouverte et itinéraire vers l'ascenseur le plus proche tracé."
+            },
+            ta: {
+                default: "நான் உங்கள் StadiumOS உதவியாளர். வாகன நிறுத்துமிடம், இருக்கைகள், மெட்ரோ நேரங்கள், நுழைவாயில்கள், உணவகங்கள் அல்லது அவசர உதவி பற்றி நீங்கள் கேட்கலாம்.",
+                route: "இருக்கை B23 க்கான வழி: நுழைவாயில் B வழியாக உள்ளே நுழையவும், நேராக மண்டபத்திற்குச் சென்று, மின்படிக்கட்டு E4 மூலம் நிலை 2 க்குச் செல்லவும். இருக்கை B23 தாழ்வாரம் B இல் 40 மீட்டர் தொலைவில் உள்ளது. தோராய நேரம்: 4 நிமிடங்கள்.",
+                metro: "மெطقة சேவை சாதாரணமாக உள்ளது. தோஹா டவுன்டவுன் செல்லும் அடுத்த ரெட் லைன் ரயில் 3 நிமிடங்களில் லுசைல் நிலையத்திலிருந்து புறப்படும்.",
+                restroom: "அருகிலுள்ள கழிப்பறை கான்ஹவுஸ் தாழ்வாரம் 12 இன் இடதுபுறத்தில் 20 மீட்டர் தொலைவில் உள்ளது (பிரிவு 104 க்கு அருகில்). இது சக்கர நாற்காலி அணுகல் கொண்டது.",
+                food: "அருகிலுள்ள உணவகங்கள் கான்செஷன் ஸ்டாண்ட் 4 (டகோஸ் அஸ்டெகா) மற்றும் பர்கர் பிளாசா, தாழ்வாரம் 8 இல் நேராக உள்ளன.",
+                parking: "மஞ்சள் வாகன நிறுத்துமிடம் (பிரிவு 4) 60% இடங்களுடன் திறக்கப்பட்டுள்ளது. நுழைவாயில் A வழியாக நேரடியாக நுழைய மஞ்சள் தளத்தை பரிந்துரைக்கிறோம்.",
+                emergency: "⚠️ அவசர கால நெறிமுறை தொடங்கப்பட்டது: பாதுகாப்புப் பிரிவு உங்கள் இருப்பிடத்திற்கு அனுப்பப்பட்டுள்ளது. தயவுசெய்து அதே இடத்தில் காத்திருக்கவும்.",
+                translate: "மொழிபெயர்ப்பு சேவை: 'ஃபிஃபா உலகக் கோப்பை 2026 க்கு உங்களை வரவேற்கிறோம்! சக்கர நாற்காலி வழிகளுக்கு பச்சை விளக்குகளைப் பின்பற்றவும்.'",
+                shortcut: "வழி குறுக்குவழி தொடங்கப்பட்டது: வரைபடம் திறக்கப்பட்டு அருகிலுள்ள லிஃப்ட் பாதை வரையப்பட்டது."
+            },
+            hi: {
+                default: "मैं आपका StadiumOS सहायक हूँ। आप पार्किंग, सीटों, मेट्रो शेड्यूल, गेट, फूड कोर्ट या आपातकालीन सहायता के बारे में पूछ सकते हैं।",
+                route: "सीट B23 के लिए मार्ग: गेट B से प्रवेश करें, सीधे लॉबी में जाएं, एस्केलेटर E4 से स्तर 2 पर जाएं। सीट B23 कॉरिडोर B में 40 मीटर की दूरी पर है। अनु. समय: 4 मिनट.",
+                metro: "मेट्रो सेवा सामान्य है। दोहा डाउनटाउन के लिए अगली रेड लाइन ट्रेन 3 मिनट में लुसैल स्टेशन से प्रस्थान करेगी।",
+                restroom: "निकटतम शौचालय कॉनकोर्स कॉरिडोर 12 के बाईं ओर 20 मीटर (धारा 104 के बगल में) पर स्थित है। यह व्हीलचेयर अनुकूल है।",
+                food: "निकटतम फूड कोर्ट कंसेशन स्टैंड 4 (टैकोस अज़्टेका) और बर्गर प्लाज़ा हैं, जो कॉरिडोर 8 में सीधे आगे हैं।",
+                parking: "सामान्य पार्किंग पीली लॉट (धारा 4) में 60% अधिभोग के साथ खुली है। हम गेट A के माध्यम से सीधे प्रवेश के लिए पीली लॉट की सलाह देते हैं।",
+                emergency: "⚠️ आपातकालीन प्रोटोकॉल शुरू: सुरक्षा दल आपके स्थान पर भेज दिया गया है। चिकित्सा कर्मी अलर्ट पर हैं। कृपया प्रतीक्षा करें।",
+                translate: "अनुवाद सेवा: 'फीफा विश्व कप 2026 में आपका स्वागत है! सुलभ मार्गों के लिए हरी बत्तियों का पालन करें।'",
+                shortcut: "शॉर्टकट सक्रिय: इंटरैक्टिव मानचित्र खोला गया और निकटतम लिफ्ट का मार्ग दिखाया गया।"
+            },
+            ar: {
+                default: "أنا مساعدك الذكي لـ StadiumOS. يمكنك الاستفسار عن مواقف السيارات، المقاعد، مواعيد المترو، البوابات، منافذ الطعام أو طلب المساعدة الطارئة.",
+                route: "تم تحديد المسار إلى المقعد B23: ادخل عبر البوابة B، ثم اذهب مباشرة نحو البهو الصعود عبر السلم الكهربائي E4 للطابق 2. المقعد على بعد 40 متر في الممر B. الوقت المقدر: 4 دقائق.",
+                metro: "خدمة المترو تعمل بشكل طبيعي. القطار القادم للخط الأحمر المتجه لوسط الدوحة يغادر بعد 3 دقائق من محطة لوسيل. تردد الرحلات دقيقتين.",
+                restroom: "أقرب دورة مياه تقع على بعد 20 مترًا يسار ممر الصالة 12 (بجوار القسم 104). وهي مهيأة للكراسي المتحركة.",
+                food: "أقرب منطقة مطاعم هي المنفذ 4 (تاكوز أزتيكا) وبلازا البرجر، وتقع في الممر 8 أمامك مباشرة.",
+                parking: "المواقف العامة مفتوحة في الموقف الأصفر (القسم 4) بنسبة إشغال 60%. نقترح الموقف الأصفر لسهولة الدخول مباشرة عبر البوابات A.",
+                emergency: "⚠️ تم تفعيل بروتوكول الطوارئ: تم إرسال دورية أمنية إلى موقعك فورًا، طاقم طبي في حالة تأهب. يرجى الانتظار في مكان آمن.",
+                translate: "خدمة الترجمة: 'مرحبًا بكم في كأس العالم فيفا 2026! يرجى اتباع المصابيح الخضراء للممرات المخصصة لذوي الاحتياجات الخاصة.'",
+                shortcut: "تم تفعيل اختصار الملاحة: فتح الخريطة التفاعلية وتحديد المسار إلى أقرب مصعد."
+            }
+        };
 
-        if (normalized.includes('seat') || normalized.includes('route') || normalized.includes('guidance')) {
-            responseText = "Navigating to Seat B23: Take Entrance B, ascend Elevator East to Floor level 2, turn left along corridor B. Total distance is 340m, estimated walk is 4 minutes.";
+        const activeTrans = translations[lang] || translations.en;
+        let reply = activeTrans.default;
+
+        if (normalized.includes('seat') || normalized.includes('route') || normalized.includes('guidance') || normalized.includes('find my seat')) {
+            reply = activeTrans.route;
         } else if (normalized.includes('metro') || normalized.includes('train')) {
-            responseText = "Lusail Metro Station is normal. The next Red Line train departs in 3 minutes heading back to Doha Central. Frequency is 2-minute loops.";
+            reply = activeTrans.metro;
         } else if (normalized.includes('toilet') || normalized.includes('restroom')) {
-            responseText = "Wheelchair accessible restrooms are located right of elevator checkpoint East, Level 2 Corridor 12.";
-        } else if (normalized.includes('congestion') || normalized.includes('traffic')) {
-            responseText = "Egress forecast shows Gate B is heavily loaded (18m wait). We recommend exiting via Gate C, which has a shuttle connector and minimal waiting (2m).";
-        } else if (normalized.includes('emergency') || normalized.includes('medical') || normalized.includes('sos')) {
-            responseText = "Emergency response activated. Rapid safety teams are monitoring Section 104.";
+            reply = activeTrans.restroom;
+        } else if (normalized.includes('food') || normalized.includes('restaurant') || normalized.includes('eat') || normalized.includes('court')) {
+            reply = activeTrans.food;
+        } else if (normalized.includes('parking') || normalized.includes('car')) {
+            reply = activeTrans.parking;
+        } else if (normalized.includes('emergency') || normalized.includes('medical') || normalized.includes('sos') || normalized.includes('help')) {
+            reply = activeTrans.emergency;
+            pushIncident('SOS Voice Alert', 'Voice assistance emergency flagged by user.', 'high');
+        } else if (normalized.includes('translate') || normalized.includes('language')) {
+            reply = activeTrans.translate;
+        } else if (normalized.includes('shortcut') || normalized.includes('map')) {
+            reply = activeTrans.shortcut;
         }
 
         const chatContainer = document.getElementById('voiceChatMessages');
         const aiMsg = document.createElement('div');
         aiMsg.className = 'message ai-msg glass-card';
-        aiMsg.innerHTML = `<p>${responseText}</p>`;
+        aiMsg.innerHTML = `<p>${reply}</p>`;
         chatContainer.appendChild(aiMsg);
         chatContainer.scrollTop = chatContainer.scrollHeight;
 
-        // Sound text synthesis
         if (appState.voiceOutputActive) {
-            speakVoiceReply(responseText);
+            speakVoiceReply(reply);
         }
     }, 1500);
 }
@@ -464,7 +1064,6 @@ function simulateAIResponse(userPrompt) {
 function speakVoiceReply(phrase) {
     if (!('speechSynthesis' in window)) return;
     
-    // Stop any ongoing speech
     window.speechSynthesis.cancel();
     
     const utterance = new SpeechSynthesisUtterance(phrase);
@@ -473,7 +1072,8 @@ function speakVoiceReply(phrase) {
     if (lang === 'es') utterance.lang = 'es-ES';
     else if (lang === 'ar') utterance.lang = 'ar-QA';
     else if (lang === 'fr') utterance.lang = 'fr-FR';
-    else if (lang === 'pt') utterance.lang = 'pt-BR';
+    else if (lang === 'ta') utterance.lang = 'ta-IN';
+    else if (lang === 'hi') utterance.lang = 'hi-IN';
     else utterance.lang = 'en-US';
 
     window.speechSynthesis.speak(utterance);
@@ -940,4 +1540,836 @@ function triggerPDFReportPrint() {
     window.print();
     
     pushNotification('profile', 'PDF Export Printed', `Operations Log sent to browser print preview.`, '📊');
+}
+
+// ─── 11. HOST CITIES MODULE ───
+function initHostCities() {
+    // Add chip listeners
+    document.querySelectorAll('#panel-cities .filter-chip').forEach(chip => {
+        chip.addEventListener('click', (e) => {
+            document.querySelectorAll('#panel-cities .filter-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            renderHostCitiesList(chip.dataset.country);
+        });
+    });
+    renderHostCitiesList('all');
+}
+
+function renderHostCitiesList(filter = 'all') {
+    const grid = document.getElementById('citiesCardsGrid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    const filtered = appState.stadiums.filter(s => {
+        if (filter === 'all') return true;
+        return s.country.toLowerCase() === filter.toLowerCase();
+    });
+
+    filtered.forEach(stadium => {
+        const card = document.createElement('div');
+        card.className = 'host-city-card glass-card';
+        
+        // Generate abstract SVG illustration representing each stadium structure
+        let stadiumIllustration = `
+            <svg viewBox="0 0 300 160">
+                <defs>
+                    <linearGradient id="grad-${stadium.id}" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#1A3C8F"/>
+                        <stop offset="100%" stop-color="#00B4D8"/>
+                    </linearGradient>
+                </defs>
+                <rect width="300" height="160" fill="#0A0F1C"/>
+                <ellipse cx="150" cy="80" rx="110" ry="55" fill="none" stroke="url(#grad-${stadium.id})" stroke-width="2.5" opacity="0.6"/>
+                <ellipse cx="150" cy="80" rx="90" ry="40" fill="none" stroke="#00B4D8" stroke-width="1" stroke-dasharray="4 4"/>
+                <ellipse cx="150" cy="80" rx="60" ry="25" fill="#0A0F1C" stroke="rgba(255,255,255,0.1)"/>
+                <text x="150" y="85" font-family="'Poppins', sans-serif" font-size="10" font-weight="700" fill="white" text-anchor="middle">STADIUM OS</text>
+            </svg>
+        `;
+
+        card.innerHTML = `
+            <div class="city-card-header">
+                ${stadiumIllustration}
+                <div class="city-country-badge">${stadium.flag} ${stadium.country}</div>
+            </div>
+            <div class="city-card-body">
+                <div class="city-title-row">
+                    <div>
+                        <h3>${stadium.city}</h3>
+                        <span class="stadium-name">${stadium.name}</span>
+                    </div>
+                </div>
+                <div class="city-metrics">
+                    <div class="city-metric">
+                        <span>Capacity</span>
+                        <strong>${stadium.capacity}</strong>
+                    </div>
+                    <div class="city-metric">
+                        <span>Schedule</span>
+                        <strong>${stadium.matches}</strong>
+                    </div>
+                </div>
+                <div class="city-actions">
+                    <button class="btn btn-primary" onclick="selectAndManageStadium('${stadium.id}')">
+                        ⚙️ Manage Venue
+                    </button>
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+}
+
+function selectAndManageStadium(stadiumId) {
+    setActiveTab('stadium');
+    setTimeout(() => {
+        const selector = document.getElementById('stadiumVenueSelector');
+        if (selector) {
+            selector.value = stadiumId;
+            changeActiveStadium(stadiumId);
+        }
+    }, 450); // After skeleton finishes
+}
+
+// ─── 12. VENUE DETAILS MODULE ───
+function initStadiumDetails() {
+    const selector = document.getElementById('stadiumVenueSelector');
+    if (selector) {
+        selector.addEventListener('change', (e) => {
+            changeActiveStadium(e.target.value);
+        });
+    }
+
+    const tktBtn = document.getElementById('generateMockTicketBtn');
+    if (tktBtn) {
+        tktBtn.addEventListener('click', () => {
+            const selector = document.getElementById('stadiumVenueSelector');
+            const venue = appState.stadiums.find(s => s.id === selector.value) || appState.stadiums[0];
+            
+            // Populate digital ticket
+            document.getElementById('ticketMatchTitle').textContent = "FIFA WORLD CUP 2026";
+            document.getElementById('ticketStadiumName').textContent = venue.name;
+            document.getElementById('ticketCityName').textContent = `${venue.city}, ${venue.country}`;
+            document.getElementById('ticketSeat').textContent = "Gate B - Sec 104 - Row 12 - Seat 23";
+            document.getElementById('ticketDate').textContent = "MATCH DAY LIVE";
+            
+            setActiveTab('profile');
+            pushNotification('profile', 'Ticket Sync Complete', `Digital Ticket loaded for ${venue.name} in user profile.`, '🎫');
+        });
+    }
+}
+
+function populateStadiumSelector() {
+    const selector = document.getElementById('stadiumVenueSelector');
+    if (!selector) return;
+    selector.innerHTML = '';
+    appState.stadiums.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.id;
+        opt.textContent = `${s.flag} ${s.name} (${s.city})`;
+        selector.appendChild(opt);
+    });
+    // Set matching selection
+    selector.value = 'mexicocity'; // Default Azteca
+}
+
+function changeActiveStadium(stadiumId) {
+    const venue = appState.stadiums.find(s => s.id === stadiumId);
+    if (!venue) return;
+
+    // Set textual details
+    document.getElementById('specCapacity').textContent = venue.capacity;
+    document.getElementById('specWeather').textContent = venue.weather;
+    document.getElementById('specParking').textContent = venue.parking;
+    document.getElementById('specMetro').textContent = venue.metro;
+    document.getElementById('specHotels').textContent = venue.hotels;
+    document.getElementById('specAccessibility').textContent = venue.accessibility;
+    document.getElementById('specRestaurants').textContent = venue.restaurants;
+    document.getElementById('specSecurity').textContent = venue.security;
+    document.getElementById('specMedical').textContent = venue.medical;
+    document.getElementById('specEmergency').textContent = venue.emergency;
+    document.getElementById('specAddress').textContent = venue.address;
+    document.getElementById('stadiumOverviewText').textContent = venue.description;
+
+    // Set matches
+    const tableBody = document.getElementById('upcomingMatchesTableRows');
+    if (tableBody) {
+        tableBody.innerHTML = '';
+        venue.upcomingMatches.forEach(m => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong>${m.date}</strong></td>
+                <td><span class="badge badge-success" style="font-size:10px;">${m.teams}</span></td>
+                <td>${m.time}</td>
+            `;
+            tableBody.appendChild(tr);
+        });
+    }
+
+    // Re-init 3D canvas render
+    init3DStadium();
+}
+
+// ─── 3D STADIUM WIREFRAME MATHEMATICS ENGINE ───
+let stadium3DInterval = null;
+function init3DStadium() {
+    const canvas = document.getElementById('stadium3DCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    
+    // Set dynamic size
+    canvas.width = canvas.parentElement.clientWidth || 360;
+    canvas.height = canvas.parentElement.clientHeight || 280;
+
+    let points = [];
+    let angleX = 0.5;
+    let angleY = 0.5;
+    let isDragging = false;
+    let prevMouseX = 0;
+    let prevMouseY = 0;
+
+    // Generate coordinates representing a layered stadium structure (elliptic ring)
+    function generateStadiumPoints() {
+        points = [];
+        // Draw 3 tiers/levels of stadium structure
+        for (let ring = 0; ring < 3; ring++) {
+            const radiusX = 80 + ring * 25;
+            const radiusZ = 50 + ring * 15;
+            const y = -25 + ring * 20;
+
+            for (let segment = 0; segment < 24; segment++) {
+                const angle = (segment / 24) * Math.PI * 2;
+                const x = radiusX * Math.cos(angle);
+                const z = radiusZ * Math.sin(angle);
+                points.push({ x, y, z, ring, segment });
+            }
+        }
+    }
+    generateStadiumPoints();
+
+    // Project 3D points to 2D screen coordinate projection math
+    function project(x, y, z) {
+        // Rotate around Y
+        const cosY = Math.cos(angleY);
+        const sinY = Math.sin(angleY);
+        let x1 = x * cosY - z * sinY;
+        let z1 = x * sinY + z * cosY;
+
+        // Rotate around X
+        const cosX = Math.cos(angleX);
+        const sinX = Math.sin(angleX);
+        let y2 = y * cosX - z1 * sinX;
+        let z2 = y * sinX + z1 * cosX;
+
+        // Perspective scaling
+        const dist = 280;
+        const scale = dist / (dist + z2);
+        const screenX = canvas.width / 2 + x1 * scale;
+        const screenY = canvas.height / 2 + y2 * scale;
+        
+        return { x: screenX, y: screenY };
+    }
+
+    function renderFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Dynamic color styles
+        ctx.strokeStyle = document.body.classList.contains('dark-mode-active') ? 'rgba(0, 180, 216, 0.45)' : 'rgba(26, 60, 143, 0.35)';
+        ctx.lineWidth = 1;
+
+        // Project all vertices
+        const projected = points.map(pt => project(pt.x, pt.y, pt.z));
+
+        // Connect rings (circular connections)
+        for (let ring = 0; ring < 3; ring++) {
+            const startIdx = ring * 24;
+            ctx.beginPath();
+            ctx.moveTo(projected[startIdx].x, projected[startIdx].y);
+            for (let s = 1; s < 24; s++) {
+                ctx.lineTo(projected[startIdx + s].x, projected[startIdx + s].y);
+            }
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        // Connect columns (vertical struts)
+        ctx.strokeStyle = 'rgba(0, 180, 216, 0.2)';
+        for (let s = 0; s < 24; s++) {
+            ctx.beginPath();
+            ctx.moveTo(projected[s].x, projected[s].y);
+            ctx.lineTo(projected[s + 24].x, projected[s + 24].y);
+            ctx.lineTo(projected[s + 48].x, projected[s + 48].y);
+            ctx.stroke();
+        }
+
+        // Draw pitch outline on bottom layer center area
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.6)';
+        ctx.lineWidth = 1.5;
+        const pitchCorners = [
+            project(-40, 15, -20),
+            project(40, 15, -20),
+            project(40, 15, 20),
+            project(-40, 15, 20)
+        ];
+        ctx.beginPath();
+        ctx.moveTo(pitchCorners[0].x, pitchCorners[0].y);
+        pitchCorners.forEach(c => ctx.lineTo(c.x, c.y));
+        ctx.closePath();
+        ctx.stroke();
+
+        // Draw HUD angle metrics overlay text
+        ctx.fillStyle = document.body.classList.contains('dark-mode-active') ? '#64748B' : '#94A3B8';
+        ctx.font = '9px monospace';
+        ctx.fillText(`ROT_X: ${angleX.toFixed(2)} rad | ROT_Y: ${angleY.toFixed(2)} rad`, 16, 20);
+        ctx.fillText('STADIUM WIREFRAME CORE PROJECTOR (Drag to Rotate)', 16, canvas.height - 12);
+    }
+
+    // Drag-rotation mouse binds
+    canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        prevMouseX = e.clientX;
+        prevMouseY = e.clientY;
+        canvas.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const deltaX = e.clientX - prevMouseX;
+        const deltaY = e.clientY - prevMouseY;
+        
+        angleY += deltaX * 0.007;
+        angleX += deltaY * 0.007;
+
+        prevMouseX = e.clientX;
+        prevMouseY = e.clientY;
+        renderFrame();
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDragging = false;
+        canvas.style.cursor = 'grab';
+    });
+
+    // Auto rotate loop if not user dragging
+    if (stadium3DInterval) clearInterval(stadium3DInterval);
+    stadium3DInterval = setInterval(() => {
+        if (!isDragging && appState.activeTab === 'stadium') {
+            angleY += 0.004;
+            renderFrame();
+        }
+    }, 30);
+
+    renderFrame();
+}
+
+// ─── 13. DIGITAL VENUE TWIN MAP ───
+function initDigitalMap() {
+    // Setup filter chip links
+    document.querySelectorAll('#legendFilterAll, #legendFilterEntrances, #legendFilterFacilities, #legendFilterSecurity').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.legend-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMapMarkers(btn.dataset.filter);
+        });
+    });
+    renderMapMarkers('all');
+}
+
+function renderMapMarkers(filter = 'all') {
+    const svgOverlay = document.getElementById('mapVectorOverlay');
+    if (!svgOverlay) return;
+    
+    // Clear dynamic circles
+    svgOverlay.querySelectorAll('.map-node').forEach(node => node.remove());
+
+    const venue = appState.stadiums.find(s => s.id === 'mexicocity'); // Default to Estadio Azteca maps
+    if (!venue || !venue.layoutData || !venue.layoutData.nodes) return;
+
+    venue.layoutData.nodes.forEach(node => {
+        if (filter !== 'all' && node.type !== filter) return;
+
+        // Create SVG element node group
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.setAttribute('class', 'map-node');
+        group.setAttribute('data-id', node.id);
+
+        let circleColor = 'var(--fifa-blue)';
+        if (node.type === 'entrance') circleColor = 'var(--emerald)';
+        if (node.type === 'security') circleColor = '#EF4444';
+        if (node.type === 'facility') circleColor = 'var(--electric-cyan)';
+
+        // Inner circle
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', node.x);
+        circle.setAttribute('cy', node.y);
+        circle.setAttribute('r', 8);
+        circle.setAttribute('fill', circleColor);
+        circle.setAttribute('stroke', '#FFFFFF');
+        circle.setAttribute('stroke-width', 2);
+        
+        // Pulse ring
+        const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        pulse.setAttribute('cx', node.x);
+        pulse.setAttribute('cy', node.y);
+        pulse.setAttribute('r', 14);
+        pulse.setAttribute('fill', 'none');
+        pulse.setAttribute('stroke', circleColor);
+        pulse.setAttribute('stroke-width', 1);
+        pulse.setAttribute('opacity', 0.4);
+
+        // Icon text
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', node.x);
+        text.setAttribute('y', node.y - 12);
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('font-family', 'sans-serif');
+        text.setAttribute('font-size', '8px');
+        text.setAttribute('fill', document.body.classList.contains('dark-mode-active') ? '#F8FAFC' : '#1E293B');
+        text.textContent = node.label;
+
+        group.appendChild(pulse);
+        group.appendChild(circle);
+        group.appendChild(text);
+
+        // Add inspector click listener
+        group.addEventListener('click', () => {
+            displayMapNodeInspector(node);
+        });
+
+        svgOverlay.appendChild(group);
+    });
+}
+
+function displayMapNodeInspector(node) {
+    const card = document.getElementById('mapDetailInspectorCard');
+    if (!card) return;
+
+    card.innerHTML = `
+        <h4 style="margin:0 0 6px; font-family:var(--font-primary); font-size:14px; display:flex; align-items:center; gap:6px;">
+            <span>${node.icon || '📍'}</span> ${node.label}
+        </h4>
+        <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">
+            Type: <span class="badge" style="background:rgba(15,23,42,0.05); text-transform:capitalize;">${node.type}</span>
+        </div>
+        <p style="font-size:12px; margin:0 0 12px; line-height:1.4;">Coordinates locked at X:${node.x}, Y:${node.y}. Sensor telemetry reporting 100% signal strength. Normal operational density status.</p>
+        <button class="btn btn-primary" style="width:100%; font-size:12px; padding:6px 12px; justify-content:center;" onclick="setActiveTab('navigation')">
+            🧭 Navigate to Seat
+        </button>
+    `;
+}
+
+// ─── 14. NEURAL BRAIN CONNECTOME ───
+function initBrainConnectome() {
+    // Attach connectome listener triggers
+    initBrainSVG();
+}
+
+function initBrainSVG() {
+    const svg = document.getElementById('brainConnectomeSVG');
+    if (!svg) return;
+
+    // Clear dynamic entries
+    svg.querySelectorAll('.brain-node, .brain-connection-line').forEach(n => n.remove());
+
+    const nodes = [
+        { id: 'telemetry', label: 'Live Telemetry', x: 80, y: 70, capacity: '99%', pipe: 'Active' },
+        { id: 'cctv', label: 'CCTV AI Analytics', x: 80, y: 170, capacity: '60 FPS', pipe: 'Scanning' },
+        { id: 'emergency', label: 'Emergency dispatch', x: 80, y: 270, capacity: '0.4s lat', pipe: 'Standby' },
+        { id: 'crowd', label: 'Crowd Sensors', x: 420, y: 70, capacity: '120 nodes', pipe: 'Polling' },
+        { id: 'tickets', label: 'Ticket Turnstiles', x: 420, y: 170, capacity: '42,100/hr', pipe: 'Streaming' },
+        { id: 'grid', label: 'Smart Grid Output', x: 420, y: 270, capacity: '94% eco', pipe: 'Optimized' },
+        { id: 'center', label: 'COMMAND CORE', x: 250, y: 170, capacity: 'Master AI', pipe: 'ONLINE', isCore: true }
+    ];
+
+    // Draw connection lines
+    nodes.forEach(node => {
+        if (node.isCore) return;
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('class', 'brain-connection-line');
+        line.setAttribute('x1', node.x);
+        line.setAttribute('y1', node.y);
+        line.setAttribute('x2', 250);
+        line.setAttribute('y2', 170);
+        line.setAttribute('stroke', 'rgba(0, 180, 216, 0.4)');
+        line.setAttribute('stroke-width', '1.5');
+        svg.appendChild(line);
+    });
+
+    // Draw nodes
+    nodes.forEach(node => {
+        const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        group.setAttribute('class', `brain-node ${node.isCore ? 'center-node' : ''}`);
+
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', node.x);
+        circle.setAttribute('cy', node.y);
+        circle.setAttribute('r', node.isCore ? 28 : 14);
+        circle.setAttribute('fill', node.isCore ? 'var(--fifa-blue)' : 'rgba(255,255,255,0.9)');
+        circle.setAttribute('stroke', node.isCore ? 'var(--electric-cyan)' : 'var(--fifa-blue)');
+        circle.setAttribute('stroke-width', 2);
+
+        // Core glow
+        if (node.isCore) {
+            const glow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            glow.setAttribute('cx', node.x);
+            glow.setAttribute('cy', node.y);
+            glow.setAttribute('r', 36);
+            glow.setAttribute('fill', 'none');
+            glow.setAttribute('stroke', 'var(--electric-cyan)');
+            glow.setAttribute('stroke-width', 1);
+            glow.setAttribute('opacity', 0.5);
+            group.appendChild(glow);
+        }
+
+        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        text.setAttribute('x', node.x);
+        text.setAttribute('y', node.y + (node.isCore ? 6 : 4));
+        text.setAttribute('text-anchor', 'middle');
+        text.setAttribute('font-family', 'sans-serif');
+        text.setAttribute('font-weight', '700');
+        text.setAttribute('font-size', node.isCore ? '8px' : '9px');
+        text.setAttribute('fill', node.isCore ? '#FFFFFF' : 'var(--text-primary)');
+        text.textContent = node.isCore ? 'CORE' : node.label.substring(0, 1);
+
+        group.appendChild(circle);
+        group.appendChild(text);
+
+        group.addEventListener('click', () => {
+            document.getElementById('brainInspectorTitle').textContent = node.label;
+            document.getElementById('brainInspectorCapacity').textContent = node.capacity;
+            document.getElementById('brainInspectorPipe').textContent = node.pipe;
+        });
+
+        svg.appendChild(group);
+    });
+}
+
+// ─── 15. DYNAMIC SOCCER PITCH HEATMAP ───
+let heatmapInterval = null;
+function initMatchCompanion() {
+    initPitchHeatmap();
+}
+
+function initPitchHeatmap() {
+    const canvas = document.getElementById('pitchHeatmapCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    
+    canvas.width = canvas.parentElement.clientWidth || 300;
+    canvas.height = canvas.parentElement.clientHeight || 180;
+
+    let spots = [
+        { x: 70, y: 90, val: 0.8 },
+        { x: 150, y: 70, val: 0.95 },
+        { x: 230, y: 120, val: 0.6 },
+        { x: 210, y: 60, val: 0.75 }
+    ];
+
+    function drawHeatmap() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        // Draw soccer pitch lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+        ctx.lineWidth = 1;
+        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+        ctx.strokeRect(10, canvas.height / 2 - 35, 20, 70);
+        ctx.strokeRect(canvas.width - 30, canvas.height / 2 - 35, 20, 70);
+        ctx.beginPath();
+        ctx.arc(canvas.width / 2, canvas.height / 2, 25, 0, Math.PI * 2);
+        ctx.moveTo(canvas.width / 2, 10);
+        ctx.lineTo(canvas.width / 2, canvas.height - 10);
+        ctx.stroke();
+
+        // Ripple overlay spots using radial gradients
+        spots.forEach(spot => {
+            const radGrad = ctx.createRadialGradient(spot.x, spot.y, 2, spot.x, spot.y, 35);
+            radGrad.addColorStop(0, `rgba(239, 68, 68, ${spot.val})`);
+            radGrad.addColorStop(0.3, `rgba(239, 68, 68, ${spot.val * 0.4})`);
+            radGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            
+            ctx.fillStyle = radGrad;
+            ctx.beginPath();
+            ctx.arc(spot.x, spot.y, 35, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ripple motion math
+            spot.val += Math.sin(Date.now() * 0.005 + spot.x) * 0.006;
+            spot.val = Math.max(0.3, Math.min(1.0, spot.val));
+        });
+
+        heatmapInterval = requestAnimationFrame(drawHeatmap);
+    }
+    
+    if (heatmapInterval) cancelAnimationFrame(heatmapInterval);
+    drawHeatmap();
+}
+
+// ─── 16. SURVEILLANCE COMPUTER VISION INCIDENT SCANNER ───
+function initIncidentReporter() {
+    const uploadDrag = document.getElementById('incidentUploadDragZone');
+    const fileInput = document.getElementById('incidentFileInput');
+    const visualCard = document.getElementById('reporterVisualCard');
+
+    uploadDrag.addEventListener('click', () => fileInput.click());
+    
+    uploadDrag.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadDrag.style.background = 'rgba(26,60,143,0.05)';
+    });
+
+    uploadDrag.addEventListener('dragleave', () => {
+        uploadDrag.style.background = 'rgba(15,23,42,0.01)';
+    });
+
+    uploadDrag.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadDrag.style.background = 'rgba(15,23,42,0.01)';
+        if (e.dataTransfer.files.length > 0) {
+            triggerSurveillanceScanner('water');
+        }
+    });
+
+    // Pattern buttons
+    document.querySelectorAll('#panel-reporter .pattern-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            triggerSurveillanceScanner(btn.dataset.pattern);
+        });
+    });
+
+    // Dispatch button
+    document.getElementById('reporterSubmitAlertBtn').addEventListener('click', () => {
+        const clsName = document.getElementById('detectClass').textContent;
+        const score = document.getElementById('detectPriority').textContent;
+        pushIncident('Surveillance Alert', `AI flagged ${clsName} anomaly in camera feeds.`, 'high');
+        pushNotification('security', 'Incident Log Dispatch', `AI Surveillance Ticket for ${clsName} dispatched to operators.`, '👮');
+        alert('✓ Command Center Dispatched: Incident logged into real-time queue.');
+    });
+}
+
+function triggerSurveillanceScanner(patternId) {
+    const visualCard = document.getElementById('reporterVisualCard');
+    visualCard.style.display = 'block';
+
+    const canvas = document.getElementById('incidentDetectionCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = canvas.parentElement.clientWidth || 320;
+    canvas.height = canvas.parentElement.clientHeight || 240;
+
+    let detectData = {
+        water: { cls: 'Water Leakage', priority: '8.4 / 10', action: 'Dispatched Plumber', x: 80, y: 70, w: 90, h: 80 },
+        medical: { cls: 'Spectator Fainting', priority: '9.2 / 10', action: 'Dispatched Emergency EMT', x: 120, y: 90, w: 80, h: 100 },
+        broken: { cls: 'Broken Barrier', priority: '7.1 / 10', action: 'Dispatched Maintenence crew', x: 50, y: 60, w: 140, h: 110 }
+    };
+
+    const target = detectData[patternId] || detectData.water;
+
+    document.getElementById('detectClass').textContent = target.cls;
+    document.getElementById('detectPriority').textContent = target.priority;
+    document.getElementById('detectAction').textContent = target.action;
+
+    // Simulate scanning draw on surveillance frame
+    let frame = 0;
+    function animateScan() {
+        if (frame > 25) {
+            // Draw finalized box
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            // Draw camera HUD grid
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(10, 10, canvas.width-20, canvas.height-20);
+            
+            // Draw Bounding Anomaly Box
+            ctx.strokeStyle = '#EF4444';
+            ctx.lineWidth = 2.5;
+            ctx.strokeRect(target.x, target.y, target.w, target.h);
+            
+            ctx.fillStyle = '#EF4444';
+            ctx.font = '10px monospace';
+            ctx.fillText(`AI: ${target.cls} (${target.priority})`, target.x, target.y - 6);
+            return;
+        }
+
+        ctx.clearRect(0,0, canvas.width, canvas.height);
+        
+        // Draw HUD lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.beginPath();
+        ctx.moveTo(0, (canvas.height / 25) * frame);
+        ctx.lineTo(canvas.width, (canvas.height / 25) * frame);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'var(--electric-cyan)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(20, 20, canvas.width-40, canvas.height-40);
+
+        frame++;
+        requestAnimationFrame(animateScan);
+    }
+    animateScan();
+}
+
+// ─── 17. AI SUSTAINABILITY ───
+function initSustainability() {
+    const reportBtn = document.getElementById('generateEcoReportBtn');
+    const reportOut = document.getElementById('ecoReportOutput');
+
+    reportBtn.addEventListener('click', () => {
+        reportOut.style.display = 'block';
+        reportOut.innerHTML = `
+            <strong>Stadium Sustainability Report:</strong><br>
+            • Peak solar power production reached <b>1,420 kW</b>.<br>
+            • HVAC grid automated cycling resulted in a <b>14% energy load reduction</b>.<br>
+            • Carbon Offsets saved: <b>14.2 Tons CO₂</b>.<br>
+            • Reclaimed rain water volume: <b>72,500 Liters</b>.<br>
+            <span style="color:var(--emerald)">✓ Eco-A Class Certification Standard met.</span>
+        `;
+        pushNotification('sustainability', 'Sustainability Report', 'System generated eco sustainability telemetry diagnostic log.', '🍃');
+    });
+}
+
+// ─── 18. PREMIUM THEME SWITCHER (DARK MODE) ───
+function initThemeToggle() {
+    const toggleBtn = document.getElementById('themeToggleBtn');
+    if (!toggleBtn) return;
+
+    toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode-active');
+        const isActive = document.body.classList.contains('dark-mode-active');
+        
+        // Update SVG icon representation
+        if (isActive) {
+            toggleBtn.innerHTML = `
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            `;
+            pushNotification('profile', 'Dark Console Enabled', 'Premium dark interface activated.', '🌙');
+        } else {
+            toggleBtn.innerHTML = `
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            `;
+            pushNotification('profile', 'Light Console Enabled', 'Premium light interface activated.', '☀️');
+        }
+
+        // Re-render components to match colors
+        if (appState.activeTab === 'stadium') init3DStadium();
+        if (appState.activeTab === 'map') renderMapMarkers();
+        if (appState.activeTab === 'brain') initBrainSVG();
+    });
+}
+
+// ─── 19. GLOBAL COMMAND PALETTE (⌘K / Ctrl+K) ───
+function initCommandPalette() {
+    const modal = document.getElementById('commandPaletteModal');
+    const input = document.getElementById('paletteSearchInput');
+    const list = document.getElementById('paletteResultsList');
+
+    if (!modal) return;
+
+    // Trigger keybind overlay listener
+    window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            toggleCommandPalette(true);
+        }
+        if (e.key === 'Escape') {
+            toggleCommandPalette(false);
+        }
+    });
+
+    // Close when clicking backdrop
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) toggleCommandPalette(false);
+    });
+
+    input.addEventListener('input', () => {
+        filterCommandPaletteItems(input.value);
+    });
+}
+
+function toggleCommandPalette(show) {
+    const modal = document.getElementById('commandPaletteModal');
+    const input = document.getElementById('paletteSearchInput');
+    if (!modal) return;
+
+    if (show) {
+        modal.style.display = 'flex';
+        input.value = '';
+        filterCommandPaletteItems('');
+        setTimeout(() => input.focus(), 50);
+    } else {
+        modal.style.display = 'none';
+    }
+}
+
+function filterCommandPaletteItems(query) {
+    const list = document.getElementById('paletteResultsList');
+    if (!list) return;
+    list.innerHTML = '';
+
+    const items = [
+        { label: 'Go to Host Cities Hub', desc: 'Overview of 16 Host Venues', tab: 'cities', icon: '🏙️' },
+        { label: 'View 3D Stadium Projector', desc: 'Interact with mathematical canvas model', tab: 'stadium', icon: '🏟️' },
+        { label: 'Show Live Telemetry Map', desc: 'Twin blueprint markers and indicators', tab: 'map', icon: '🗺️' },
+        { label: 'Activate Voice Copilot', desc: 'Speech assistant listening terminal', tab: 'voice', icon: '🎙️' },
+        { label: 'Indoor Seat Navigation route', desc: 'Calculated directions steps breakdown', tab: 'navigation', icon: '🧭' },
+        { label: 'Evacuate Stadium (SOS Control)', desc: 'Smart emergency countdown trigger', tab: 'emergency', icon: '🚨' },
+        { label: 'Enable Dark Mode / Console', desc: 'Switch variable styling layers', action: 'toggle-theme', icon: '🌙' },
+        { label: 'Open Accessibility Assist', desc: 'Large font filters & screen readers', tab: 'accessibility', icon: '♿' },
+        { label: 'Check Metro Train Times', desc: 'Smart transportation countdown logs', tab: 'transport', icon: '🚇' },
+        { label: 'AI Incident Surveillance', desc: 'Run computer vision scanner patterns', tab: 'reporter', icon: '📸' }
+    ];
+
+    const filtered = items.filter(item => {
+        return item.label.toLowerCase().includes(query.toLowerCase()) || 
+               item.desc.toLowerCase().includes(query.toLowerCase());
+    });
+
+    if (filtered.length === 0) {
+        list.innerHTML = `<div style="padding:16px 20px; font-size:13px; color:var(--text-secondary); text-align:center;">No operations matches found.</div>`;
+        return;
+    }
+
+    filtered.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'palette-result-item';
+        if (index === 0) div.classList.add('selected');
+
+        div.innerHTML = `
+            <span style="font-size:16px;">${item.icon}</span>
+            <div>
+                <strong>${item.label}</strong>
+                <div style="font-size:11px; color:var(--text-tertiary); margin-top:2px;">${item.desc}</div>
+            </div>
+            <span class="shortcut-badge">⏎ Go</span>
+        `;
+
+        div.addEventListener('click', () => {
+            toggleCommandPalette(false);
+            if (item.tab) {
+                setActiveTab(item.tab);
+            } else if (item.action === 'toggle-theme') {
+                const themeBtn = document.getElementById('themeToggleBtn');
+                if (themeBtn) themeBtn.click();
+            }
+        });
+
+        list.appendChild(div);
+    });
+}
+
+function startRadarSweep() {
+    const sweep = document.getElementById('radarSweepLine');
+    if (sweep) {
+        sweep.style.animation = 'radarSweep 4s linear infinite';
+    }
 }
