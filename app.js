@@ -35,7 +35,7 @@ let appState = {
     sosActive: false,
     sosCountdown: 3,
     sosTimerId: null,
-    
+
     // ─── 16 Official Host Cities & Stadiums (FIFA World Cup 2026) ───
     stadiums: [
         {
@@ -549,7 +549,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSmartTransport();
     initUserProfile();
     initAnalytics();
-    
+
     // Initialize New Modules
     initHostCities();
     initStadiumDetails();
@@ -560,9 +560,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initSustainability();
     initThemeToggle();
     initCommandPalette();
-    initFamilyGuardian();
-    initCrowdAI();
-    enhanceTransportTimers();
 
     // Trigger URL deep link check
     initNavigationFromURL();
@@ -654,7 +651,7 @@ function setActiveTab(tabId) {
             skeletonOverlay.classList.remove('fade-out');
             skeletonOverlay.style.display = 'flex';
         }
-        
+
         const otherChildren = Array.from(panel.children).filter(child => child !== skeletonOverlay);
         otherChildren.forEach(child => {
             child.style.filter = 'blur(10px)';
@@ -888,7 +885,7 @@ function toggleMicListening() {
         micBtn.classList.add('active');
         statusText.textContent = "Listening...";
         startWaveformAnimation();
-        
+
         // Auto resolve speech after 3 seconds of simulated talking
         setTimeout(() => {
             if (micListening) {
@@ -974,10 +971,10 @@ function simulateAIResponse(userPrompt) {
 
     setTimeout(() => {
         indicator.style.display = 'none';
-        
+
         const lang = document.getElementById('appLanguageSelect').value;
         const normalized = userPrompt.toLowerCase();
-        
+
         // Dynamic Response Data in 6 languages
         const translations = {
             en: {
@@ -1085,12 +1082,12 @@ function simulateAIResponse(userPrompt) {
 
 function speakVoiceReply(phrase) {
     if (!('speechSynthesis' in window)) return;
-    
+
     window.speechSynthesis.cancel();
-    
+
     const utterance = new SpeechSynthesisUtterance(phrase);
     const lang = document.getElementById('appLanguageSelect').value;
-    
+
     if (lang === 'es') utterance.lang = 'es-ES';
     else if (lang === 'ar') utterance.lang = 'ar-QA';
     else if (lang === 'fr') utterance.lang = 'fr-FR';
@@ -1150,13 +1147,13 @@ function changeActiveNavStadium(stadiumId) {
         changeActiveStadium(stadiumId);
     }
     renderMapMarkers();
-    
+
     // Clear route lines on stadium change
     document.getElementById('mapActivePath').setAttribute('d', '');
     document.getElementById('mapActiveA11yPath').setAttribute('d', '');
     document.getElementById('navRouteStats').style.display = 'none';
     document.getElementById('navDirectionsList').style.display = 'none';
-    
+
     pushNotification('transport', 'Venue Map Updated', `Loaded navigation layout coordinates for the active stadium.`, '🗺️');
 }
 
@@ -1226,14 +1223,14 @@ function calculateMapRoute() {
         distance = 460;
         time = 7;
         traffic = 'Step-Free Priority (Optimal)';
-        
+
         // Route path segments wrapping around inner ring elevators
         pathD = `M ${startNode.x},${startNode.y} L 130,110 L 250,80 L 370,110 L ${endNode.x},${endNode.y}`;
-        
+
         pathLineStandard.style.display = 'none';
         pathLineA11y.style.display = 'block';
         pathLineA11y.setAttribute('d', pathD);
-        
+
         stepsList.innerHTML = `
             <li>🛫 Start: Depart from <b>${startNode.name}</b></li>
             <li>♿ <b>Accessibility Mode</b>: Head left along the priority step-free corridor (60m)</li>
@@ -1245,10 +1242,10 @@ function calculateMapRoute() {
         distance = 310;
         time = 4;
         traffic = 'Medium Congestion (Concourse)';
-        
+
         // Standard route segments using escalators and corridors
         pathD = `M ${startNode.x},${startNode.y} L 130,240 L 130,110 L ${endNode.x},${endNode.y}`;
-        
+
         pathLineA11y.style.display = 'none';
         pathLineStandard.style.display = 'block';
         pathLineStandard.setAttribute('d', pathD);
@@ -1295,7 +1292,7 @@ function initCommandCenter() {
 function resolveIncident(id) {
     appState.incidents = appState.incidents.filter(inc => inc.id !== id);
     appState.kpi.alerts = appState.incidents.length;
-    
+
     // Update badge in CC widget
     document.getElementById('incidentBadgeCount').textContent = appState.kpi.alerts;
     document.getElementById('kpiAlertCount').textContent = appState.kpi.alerts;
@@ -1341,7 +1338,7 @@ function pushIncident(type, desc, priority) {
 
     // Update KPIs
     document.getElementById('kpiAlertCount').textContent = appState.kpi.alerts;
-    
+
     // If command page is active, reload list
     const incidentContainer = document.getElementById('ccIncidentListContainer');
     if (incidentContainer) {
@@ -1370,7 +1367,7 @@ function initSOSSystem() {
 function triggerSOSCountdown() {
     appState.sosActive = true;
     appState.sosCountdown = 3;
-    
+
     const sosBtn = document.getElementById('mainSOSButton');
     const cancelBtn = document.getElementById('sosCancelBtn');
     const countdownLabel = document.getElementById('sosCountdownLabel');
@@ -1398,7 +1395,7 @@ function triggerSOSCountdown() {
                 </div>
             `;
             pushNotification('security', 'EMERGENCY SOS TRANSMITTED', 'Spectator triggered SOS from Sector 104. Dispatch coordinates sent to security center.', '🚨');
-            
+
             // Loop alarm bleeps 3 times
             setTimeout(playAlarmChime, 500);
             setTimeout(playAlarmChime, 1000);
@@ -1412,7 +1409,7 @@ function resetSOSSystem() {
         clearInterval(appState.sosTimerId);
     }
     appState.sosActive = false;
-    
+
     const sosBtn = document.getElementById('mainSOSButton');
     const cancelBtn = document.getElementById('sosCancelBtn');
     const countdownLabel = document.getElementById('sosCountdownLabel');
@@ -1475,10 +1472,10 @@ function startSignLanguageAnimation() {
 
     function renderSign() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
+
         // Base dark background
         ctx.fillStyle = '#0F172A';
-        ctx.fillRect(0,0, canvas.width, canvas.height);
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         ctx.strokeStyle = '#FFFFFF';
         ctx.lineWidth = 3;
@@ -1524,8 +1521,8 @@ function startSignLanguageAnimation() {
         // Little dynamic indicator circle over hands to show sign motion paths
         ctx.fillStyle = 'var(--electric-cyan)';
         ctx.beginPath();
-        ctx.arc(leftHandWaveX, leftHandWaveY, 4, 0, Math.PI*2);
-        ctx.arc(rightHandWaveX, rightHandWaveY, 4, 0, Math.PI*2);
+        ctx.arc(leftHandWaveX, leftHandWaveY, 4, 0, Math.PI * 2);
+        ctx.arc(rightHandWaveX, rightHandWaveY, 4, 0, Math.PI * 2);
         ctx.fill();
 
         time++;
@@ -1557,7 +1554,7 @@ function initSmartTransport() {
 // ─── 9. USER PROFILE ───
 function initUserProfile() {
     const card = document.getElementById('digitalTicketCard');
-    
+
     // Apple ticket 3D mouse parallax hover interaction
     if (card) {
         card.addEventListener('mousemove', (e) => {
@@ -1626,7 +1623,7 @@ function exportTableToCSV(filename) {
 function triggerPDFReportPrint() {
     const printFrame = document.getElementById('printReportFrame');
     const tableHtml = document.getElementById('analyticsDataTableElement').outerHTML;
-    
+
     // Set content in hidden print container frame
     printFrame.innerHTML = `
         <div style="padding:40px; font-family:'Poppins', sans-serif;">
@@ -1647,7 +1644,7 @@ function triggerPDFReportPrint() {
 
     // Trigger Print
     window.print();
-    
+
     pushNotification('profile', 'PDF Export Printed', `Operations Log sent to browser print preview.`, '📊');
 }
 
@@ -1676,7 +1673,7 @@ function renderHostCitiesList(filter = 'all') {
     filtered.forEach(stadium => {
         const card = document.createElement('div');
         card.className = 'host-city-card glass-card';
-        
+
         let stadiumIllustration = `
             <svg viewBox="0 0 300 160">
                 <defs>
@@ -1774,13 +1771,13 @@ function initStadiumDetails() {
         tktBtn.addEventListener('click', () => {
             const currentSelector = document.getElementById('stadiumDetailsSelector');
             const venue = appState.stadiums.find(s => s.id === currentSelector.value) || appState.stadiums[0];
-            
+
             document.getElementById('ticketMatchTitle').textContent = "FIFA WORLD CUP 2026";
             document.getElementById('ticketStadiumName').textContent = venue.name;
             document.getElementById('ticketCityName').textContent = `${venue.city}, ${venue.country}`;
             document.getElementById('ticketSeat').textContent = "Gate B - Sec 104 - Row 12 - Seat 23";
             document.getElementById('ticketDate').textContent = "MATCH DAY LIVE";
-            
+
             setActiveTab('profile');
             pushNotification('profile', 'Ticket Sync Complete', `Digital Ticket loaded for ${venue.name} in user profile.`, '🎫');
         });
@@ -1790,7 +1787,7 @@ function initStadiumDetails() {
 function populateStadiumSelector() {
     const detailsSelector = document.getElementById('stadiumDetailsSelector');
     const navSelector = document.getElementById('navStadiumSelector');
-    
+
     const optionsHtml = appState.stadiums.map(s => `
         <option value="${s.id}">${s.flag} ${s.name} (${s.city})</option>
     `).join('');
@@ -1825,7 +1822,7 @@ function changeActiveStadium(stadiumId) {
     document.getElementById('detailsMatches').textContent = venue.matches;
     document.getElementById('detailsSecurity').textContent = venue.security;
     document.getElementById('detailsDesc').textContent = venue.description;
-    
+
     document.getElementById('detailsAddress').textContent = venue.address;
     document.getElementById('detailsMetro').textContent = venue.metro;
     document.getElementById('detailsParking').textContent = venue.parking;
@@ -1867,7 +1864,7 @@ function init3DStadium() {
     const canvas = document.getElementById('stadium3DCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    
+
     // Set dynamic size
     canvas.width = canvas.parentElement.clientWidth || 360;
     canvas.height = canvas.parentElement.clientHeight || 280;
@@ -1917,13 +1914,13 @@ function init3DStadium() {
         const scale = dist / (dist + z2);
         const screenX = canvas.width / 2 + x1 * scale;
         const screenY = canvas.height / 2 + y2 * scale;
-        
+
         return { x: screenX, y: screenY };
     }
 
     function renderFrame() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
+
         // Dynamic color styles
         ctx.strokeStyle = document.body.classList.contains('dark-mode-active') ? 'rgba(0, 180, 216, 0.45)' : 'rgba(26, 60, 143, 0.35)';
         ctx.lineWidth = 1;
@@ -1987,7 +1984,7 @@ function init3DStadium() {
         if (!isDragging) return;
         const deltaX = e.clientX - prevMouseX;
         const deltaY = e.clientY - prevMouseY;
-        
+
         angleY += deltaX * 0.007;
         angleX += deltaY * 0.007;
 
@@ -2019,7 +2016,7 @@ function initDigitalMap() {
     buttons.forEach(btn => {
         btn.addEventListener('click', () => {
             btn.classList.toggle('active');
-            
+
             // Adjust styling to reflect toggled state
             if (btn.classList.contains('active')) {
                 btn.style.background = 'rgba(26,60,143,0.08)';
@@ -2028,18 +2025,18 @@ function initDigitalMap() {
                 btn.style.background = 'rgba(15,23,42,0.01)';
                 btn.style.opacity = '0.5';
             }
-            
+
             const activeFilters = [];
             buttons.forEach(b => {
                 if (b.classList.contains('active')) {
                     activeFilters.push(b.dataset.mapFilter);
                 }
             });
-            
+
             renderMapMarkers(activeFilters);
         });
     });
-    
+
     // Initial render with all filters active
     renderMapMarkers(['transit', 'facility', 'security']);
 }
@@ -2047,13 +2044,13 @@ function initDigitalMap() {
 function renderMapMarkers(activeFilters = ['transit', 'facility', 'security']) {
     const svgOverlay = document.getElementById('digitalMapMarkersGroup');
     if (!svgOverlay) return;
-    
+
     svgOverlay.innerHTML = '';
 
     const currentSelector = document.getElementById('stadiumDetailsSelector');
     const venueId = currentSelector ? currentSelector.value : 'mexicocity';
     const venue = appState.stadiums.find(s => s.id === venueId) || appState.stadiums[0];
-    
+
     // Fallback nodes if not defined for stadium
     let nodes = venue.layoutData && venue.layoutData.nodes ? venue.layoutData.nodes : [];
     if (nodes.length === 0) {
@@ -2064,7 +2061,7 @@ function renderMapMarkers(activeFilters = ['transit', 'facility', 'security']) {
     nodes.forEach(node => {
         let filterType = node.type;
         if (filterType === 'entrance') filterType = 'transit';
-        
+
         if (!activeFilters.includes(filterType)) return;
 
         const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -2085,7 +2082,7 @@ function renderMapMarkers(activeFilters = ['transit', 'facility', 'security']) {
         pulse.setAttribute('stroke', circleColor);
         pulse.setAttribute('stroke-width', 1.5);
         pulse.setAttribute('opacity', 0.5);
-        
+
         const animR = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
         animR.setAttribute('attributeName', 'r');
         animR.setAttribute('values', '8;18;8');
@@ -2148,12 +2145,12 @@ function displayMapNodeInspector(node) {
 
     document.getElementById('inspectIcon').textContent = node.icon || '📍';
     document.getElementById('inspectTitle').textContent = node.label;
-    
+
     const statusChip = document.getElementById('inspectStatus');
     let randStatus = 'Optimal';
     let randColor = 'var(--emerald)';
     let randBg = 'rgba(16,185,129,0.1)';
-    
+
     if (node.type === 'security') {
         randStatus = 'Maximum Alert';
         randColor = '#EF4444';
@@ -2173,7 +2170,7 @@ function displayMapNodeInspector(node) {
     statusChip.style.background = randBg;
 
     document.getElementById('inspectDesc').textContent = `Operating inside stadium coordinates (X: ${node.x}, Y: ${node.y}). Monitored by real-time telemetry sensors and connected to central Command Intelligence.`;
-    
+
     const routeBtn = document.getElementById('inspectRouteBtn');
     if (routeBtn) {
         routeBtn.onclick = null;
@@ -2236,14 +2233,14 @@ function initBrainSVG() {
         line.setAttribute('stroke', 'rgba(26, 60, 143, 0.4)');
         line.setAttribute('stroke-width', '1.5');
         line.setAttribute('stroke-dasharray', '5 5');
-        
+
         const animate = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
         animate.setAttribute('attributeName', 'stroke-dashoffset');
         animate.setAttribute('values', '0;-20');
         animate.setAttribute('dur', '1.5s');
         animate.setAttribute('repeatCount', 'indefinite');
         line.appendChild(animate);
-        
+
         connectionsGroup.appendChild(line);
     });
 
@@ -2258,10 +2255,10 @@ function initBrainSVG() {
         circle.setAttribute('fill', node.isCore ? 'var(--fifa-blue)' : 'var(--bg-white)');
         circle.setAttribute('stroke', node.isCore ? 'var(--electric-cyan)' : 'var(--border-subtle)');
         circle.setAttribute('stroke-width', 2);
-        
+
         if (node.isCore) {
             circle.setAttribute('filter', 'url(#brainGlow)');
-            
+
             const animateGlow = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
             animateGlow.setAttribute('attributeName', 'stroke-width');
             animateGlow.setAttribute('values', '2;4;2');
@@ -2278,7 +2275,7 @@ function initBrainSVG() {
         text.setAttribute('font-weight', '700');
         text.setAttribute('font-size', node.isCore ? '9px' : '9px');
         text.setAttribute('fill', node.isCore ? '#FFFFFF' : 'var(--text-primary)');
-        
+
         // Simple label representing the module (first letter or initials)
         text.textContent = node.isCore ? 'BRAIN' : node.label.split(' ')[0][0];
 
@@ -2363,7 +2360,7 @@ function initPitchHeatmap() {
     const canvas = document.getElementById('pitchHeatmapCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    
+
     canvas.width = canvas.parentElement.clientWidth || 300;
     canvas.height = canvas.parentElement.clientHeight || 180;
 
@@ -2391,7 +2388,7 @@ function initPitchHeatmap() {
 
     function drawHeatmap() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        
+
         // Draw soccer pitch lines
         ctx.strokeStyle = 'rgba(255,255,255,0.15)';
         ctx.lineWidth = 1;
@@ -2410,7 +2407,7 @@ function initPitchHeatmap() {
             radGrad.addColorStop(0, `rgba(${teamColor}, ${spot.val})`);
             radGrad.addColorStop(0.3, `rgba(${teamColor}, ${spot.val * 0.4})`);
             radGrad.addColorStop(1, `rgba(${teamColor}, 0)`);
-            
+
             ctx.fillStyle = radGrad;
             ctx.beginPath();
             ctx.arc(spot.x, spot.y, 35, 0, Math.PI * 2);
@@ -2423,7 +2420,7 @@ function initPitchHeatmap() {
 
         heatmapInterval = requestAnimationFrame(drawHeatmap);
     }
-    
+
     if (heatmapInterval) cancelAnimationFrame(heatmapInterval);
     drawHeatmap();
 }
@@ -2455,7 +2452,7 @@ function startLiveCommentary() {
         div.style.cssText = 'background:rgba(26,60,143,0.03); border-left:3px solid var(--fifa-blue); padding:8px 12px; border-radius:0 6px 6px 0; opacity:0; transition:opacity 0.4s ease;';
         div.innerHTML = `🎙️ <b>[${entry.min}']</b> ${entry.text}`;
         stream.appendChild(div);
-        
+
         requestAnimationFrame(() => div.style.opacity = '1');
         stream.scrollTop = stream.scrollHeight;
 
@@ -2483,7 +2480,7 @@ function initIncidentReporter() {
     const visualCard = document.getElementById('reporterVisualCard');
 
     uploadDrag.addEventListener('click', () => fileInput.click());
-    
+
     uploadDrag.addEventListener('dragover', (e) => {
         e.preventDefault();
         uploadDrag.style.background = 'rgba(26,60,143,0.05)';
@@ -2544,25 +2541,25 @@ function triggerSurveillanceScanner(patternId) {
     function animateScan() {
         if (frame > 25) {
             // Draw finalized box
-            ctx.clearRect(0,0, canvas.width, canvas.height);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             // Draw camera HUD grid
             ctx.strokeStyle = 'rgba(255,255,255,0.1)';
             ctx.lineWidth = 1;
-            ctx.strokeRect(10, 10, canvas.width-20, canvas.height-20);
-            
+            ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
             // Draw Bounding Anomaly Box
             ctx.strokeStyle = '#EF4444';
             ctx.lineWidth = 2.5;
             ctx.strokeRect(target.x, target.y, target.w, target.h);
-            
+
             ctx.fillStyle = '#EF4444';
             ctx.font = '10px monospace';
             ctx.fillText(`AI: ${target.cls} (${target.priority})`, target.x, target.y - 6);
             return;
         }
 
-        ctx.clearRect(0,0, canvas.width, canvas.height);
-        
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
         // Draw HUD lines
         ctx.strokeStyle = 'rgba(255,255,255,0.08)';
         ctx.beginPath();
@@ -2572,7 +2569,7 @@ function triggerSurveillanceScanner(patternId) {
 
         ctx.strokeStyle = 'var(--electric-cyan)';
         ctx.lineWidth = 1.5;
-        ctx.strokeRect(20, 20, canvas.width-40, canvas.height-40);
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
 
         frame++;
         requestAnimationFrame(animateScan);
@@ -2607,7 +2604,7 @@ function initThemeToggle() {
     toggleBtn.addEventListener('click', () => {
         document.body.classList.toggle('dark-mode-active');
         const isActive = document.body.classList.contains('dark-mode-active');
-        
+
         // Update SVG icon representation
         if (isActive) {
             toggleBtn.innerHTML = `
@@ -2703,8 +2700,8 @@ function filterCommandPaletteItems(query) {
     ];
 
     const filtered = items.filter(item => {
-        return item.label.toLowerCase().includes(query.toLowerCase()) || 
-               item.desc.toLowerCase().includes(query.toLowerCase());
+        return item.label.toLowerCase().includes(query.toLowerCase()) ||
+            item.desc.toLowerCase().includes(query.toLowerCase());
     });
 
     if (filtered.length === 0) {
@@ -2889,16 +2886,16 @@ function animateGateLoads() {
 function enhanceTransportTimers() {
     // Replace the 60-second interval with a faster-ticking countdown
     if (transportTimerInterval) clearInterval(transportTimerInterval);
-    
+
     transportTimerInterval = setInterval(() => {
         if (appState.activeTab !== 'transport') return;
-        
+
         document.querySelectorAll('.countdown-timers').forEach(group => {
             const primaryTimer = group.querySelector('.timer:first-child');
             if (!primaryTimer) return;
             let curVal = parseInt(primaryTimer.textContent);
             if (isNaN(curVal)) curVal = 3;
-            
+
             if (curVal > 1) {
                 primaryTimer.textContent = `${curVal - 1} min`;
             } else {
