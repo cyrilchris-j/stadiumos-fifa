@@ -2410,6 +2410,23 @@
 }
 
 /* ─── LOADING SKELETON SHIMMER ─── */
+.loading-skeleton-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 999;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    opacity: 1;
+    transition: opacity 0.25s ease-out;
+    pointer-events: none;
+    border-radius: var(--radius-lg);
+}
+.loading-skeleton-overlay.fade-out {
+    opacity: 0;
+}
 .loading-skeleton-container {
     display: flex;
     flex-direction: column;

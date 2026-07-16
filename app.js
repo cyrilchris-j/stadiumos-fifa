@@ -560,6 +560,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initSustainability();
     initThemeToggle();
     initCommandPalette();
+    initFamilyGuardian();
+    initCrowdAI();
+    enhanceTransportTimers();
 
     // Trigger URL deep link check
     initNavigationFromURL();
@@ -636,18 +639,37 @@ function setActiveTab(tabId) {
     const panel = document.getElementById(`panel-${tabId}`);
     const complexTabs = ['command', 'analytics', 'map', 'stadium', 'brain', 'sustainability', 'cities', 'family'];
     if (panel && complexTabs.includes(tabId)) {
-        if (!panel.dataset.originalHtml) {
-            panel.dataset.originalHtml = panel.innerHTML;
+        let skeletonOverlay = panel.querySelector('.loading-skeleton-overlay');
+        if (!skeletonOverlay) {
+            skeletonOverlay = document.createElement('div');
+            skeletonOverlay.className = 'loading-skeleton-overlay';
+            skeletonOverlay.innerHTML = `
+                <div class="loading-skeleton" style="height: 65px; width: 100%;"></div>
+                <div class="loading-skeleton" style="height: 200px; width: 100%;"></div>
+                <div class="loading-skeleton" style="height: 120px; width: 100%;"></div>
+            `;
+            panel.style.position = 'relative';
+            panel.appendChild(skeletonOverlay);
+        } else {
+            skeletonOverlay.classList.remove('fade-out');
+            skeletonOverlay.style.display = 'flex';
         }
-        panel.innerHTML = `
-            <div class="loading-skeleton-container" style="padding:20px; display:flex; flex-direction:column; gap:20px;">
-                <div class="loading-skeleton" style="height: 60px; width: 100%;"></div>
-                <div class="loading-skeleton" style="height: 220px; width: 100%;"></div>
-                <div class="loading-skeleton" style="height: 140px; width: 100%;"></div>
-            </div>
-        `;
+        
+        const otherChildren = Array.from(panel.children).filter(child => child !== skeletonOverlay);
+        otherChildren.forEach(child => {
+            child.style.filter = 'blur(10px)';
+            child.style.transition = 'filter 0.25s ease-out';
+        });
+
         setTimeout(() => {
-            panel.innerHTML = panel.dataset.originalHtml;
+            skeletonOverlay.classList.add('fade-out');
+            otherChildren.forEach(child => {
+                child.style.filter = 'none';
+            });
+            setTimeout(() => {
+                skeletonOverlay.style.display = 'none';
+            }, 250);
+
             // Re-run specific module updates
             if (tabId === 'cities') {
                 renderHostCitiesList();
@@ -1083,22 +1105,30 @@ function speakVoiceReply(phrase) {
 function initNavigationMap() {
     const navForm = document.getElementById('navigationForm');
     const a11yFormToggle = document.getElementById('navA11yToggle');
+    const navSelector = document.getElementById('navStadiumSelector');
 
-    navForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        calculateMapRoute();
-    });
-
-    a11yFormToggle.addEventListener('change', (e) => {
-        appState.a11y.wheelchairPaths = e.target.checked;
-        // Sync accessibility assistant page toggler as well
-        document.getElementById('a11yWheelchairDefaultToggle').checked = e.target.checked;
-        
-        // Re-calculate route dynamically if path is drawn
-        if (document.getElementById('navRouteStats').style.display === 'flex') {
+    if (navForm) {
+        navForm.addEventListener('submit', (e) => {
+            e.preventDefault();
             calculateMapRoute();
-        }
-    });
+        });
+    }
+
+    if (a11yFormToggle) {
+        a11yFormToggle.addEventListener('change', (e) => {
+            appState.a11y.wheelchairPaths = e.target.checked;
+            document.getElementById('a11yWheelchairDefaultToggle').checked = e.target.checked;
+            if (document.getElementById('navRouteStats').style.display === 'flex') {
+                calculateMapRoute();
+            }
+        });
+    }
+
+    if (navSelector) {
+        navSelector.addEventListener('change', (e) => {
+            changeActiveNavStadium(e.target.value);
+        });
+    }
 
     document.getElementById('mapViewL2').addEventListener('click', () => {
         document.getElementById('mapViewL2').classList.add('active');
@@ -1113,49 +1143,128 @@ function initNavigationMap() {
     });
 }
 
+function changeActiveNavStadium(stadiumId) {
+    const detailsSelector = document.getElementById('stadiumDetailsSelector');
+    if (detailsSelector && detailsSelector.value !== stadiumId) {
+        detailsSelector.value = stadiumId;
+        changeActiveStadium(stadiumId);
+    }
+    renderMapMarkers();
+    
+    // Clear route lines on stadium change
+    document.getElementById('mapActivePath').setAttribute('d', '');
+    document.getElementById('mapActiveA11yPath').setAttribute('d', '');
+    document.getElementById('navRouteStats').style.display = 'none';
+    document.getElementById('navDirectionsList').style.display = 'none';
+    
+    pushNotification('transport', 'Venue Map Updated', `Loaded navigation layout coordinates for the active stadium.`, '🗺️');
+}
+
 function calculateMapRoute() {
+    const startSelect = document.getElementById('navStartSelect');
+    const destInput = document.getElementById('navDestInput');
     const statsContainer = document.getElementById('navRouteStats');
     const stepsContainer = document.getElementById('navDirectionsList');
     const pathLineStandard = document.getElementById('mapActivePath');
     const pathLineA11y = document.getElementById('mapActiveA11yPath');
     const stepsList = document.getElementById('navStepsContainer');
 
+    if (!startSelect || !destInput || !statsContainer || !stepsContainer || !stepsList) return;
+
     statsContainer.style.display = 'flex';
     stepsContainer.style.display = 'block';
 
-    if (appState.a11y.wheelchairPaths) {
-        // Accessible Path
-        document.getElementById('navRouteDist').textContent = "480 meters";
-        document.getElementById('navRouteTime').textContent = "~ 6 minutes";
-        stepsList.innerHTML = `
-            <li>Enter Portal Entrance B (Wheelchair-friendly corridor)</li>
-            <li>Proceed to Elevator Portal East (60m)</li>
-            <li>Take elevator L2 to level 2</li>
-            <li>Take exit corridor B-2 ramp, Seat B23 is on your right</li>
-        `;
-        
-        // Draw green SVG line path
-        pathLineStandard.style.display = 'none';
-        pathLineA11y.style.display = 'block';
-        pathLineA11y.setAttribute('d', 'M 250,328 L 130,110 L 250,80 L 370,110 L 380,230');
-    } else {
-        // Standard Stairs Path
-        document.getElementById('navRouteDist').textContent = "340 meters";
-        document.getElementById('navRouteTime').textContent = "~ 4 minutes";
-        stepsList.innerHTML = `
-            <li>Enter Gate B entrance portals</li>
-            <li>Walk straight to level 1 lobby</li>
-            <li>Ascend escalator E4 to Level 2 (100m)</li>
-            <li>Turn left at Corridor B, Seat B23 is 40m along aisle</li>
-        `;
-        
-        // Draw blue SVG line path
-        pathLineA11y.style.display = 'none';
-        pathLineStandard.style.display = 'block';
-        pathLineStandard.setAttribute('d', 'M 250,328 L 130,240 L 130,110 L 380,230');
+    const startVal = startSelect.value;
+    const destText = destInput.value.toLowerCase();
+
+    // Map Coordinates lookup
+    const coordinates = {
+        gate_b: { x: 250, y: 328, name: 'Entrance Gate B (South Portal)' },
+        gate_a: { x: 250, y: 25, name: 'Entrance Gate A (North Portal)' },
+        parking_blue: { x: 130, y: 240, name: 'Parking Lot Blue' }
+    };
+
+    const startNode = coordinates[startVal] || coordinates.gate_b;
+    let endNode = { x: 380, y: 230, name: 'Seat B23 (Section 104)' }; // Default
+    let destType = 'seat';
+
+    if (destText.includes('restroom') || destText.includes('toilet') || destText.includes('washroom')) {
+        endNode = { x: 100, y: 270, name: 'Restroom Section 104' };
+        destType = 'restroom';
+    } else if (destText.includes('food') || destText.includes('eat') || destText.includes('restaurant') || destText.includes('burger')) {
+        endNode = { x: 250, y: 80, name: 'Food Court North' };
+        destType = 'food';
+    } else if (destText.includes('medical') || destText.includes('aid') || destText.includes('first aid')) {
+        endNode = { x: 130, y: 175, name: 'First Aid Medical Hub' };
+        destType = 'medical';
+    } else if (destText.includes('parking')) {
+        endNode = { x: 250, y: 328, name: 'Gate B Exit & Transit Parking' };
+        destType = 'parking';
+    } else if (destText.includes('info') || destText.includes('help') || destText.includes('desk')) {
+        endNode = { x: 300, y: 270, name: 'Information Desk Gate B' };
+        destType = 'info';
+    } else if (destText.includes('gate a')) {
+        endNode = { x: 250, y: 25, name: 'Gate A Portal' };
+        destType = 'gate';
     }
 
-    // Play chime feedback
+    // Position current location marker to start node coordinates
+    const curLocMarker = document.getElementById('mapCurrentLocMarker');
+    if (curLocMarker) {
+        curLocMarker.setAttribute('transform', `translate(${startNode.x}, ${startNode.y})`);
+    }
+
+    // Generate Path SVG String
+    let pathD = '';
+    let distance = 0;
+    let time = 0;
+    let traffic = 'Low Density';
+    let pathColorClass = 'green';
+
+    // Standard vs accessible paths routing simulation
+    if (appState.a11y.wheelchairPaths) {
+        distance = 460;
+        time = 7;
+        traffic = 'Step-Free Priority (Optimal)';
+        
+        // Route path segments wrapping around inner ring elevators
+        pathD = `M ${startNode.x},${startNode.y} L 130,110 L 250,80 L 370,110 L ${endNode.x},${endNode.y}`;
+        
+        pathLineStandard.style.display = 'none';
+        pathLineA11y.style.display = 'block';
+        pathLineA11y.setAttribute('d', pathD);
+        
+        stepsList.innerHTML = `
+            <li>🛫 Start: Depart from <b>${startNode.name}</b></li>
+            <li>♿ <b>Accessibility Mode</b>: Head left along the priority step-free corridor (60m)</li>
+            <li>🛗 Take Elevator West to Level 2 (No-stairs zone)</li>
+            <li>🚶 Proceed along the tactile flooring guide directly to <b>${endNode.name}</b> (90m)</li>
+            <li>📈 Status: <b>${traffic}</b></li>
+        `;
+    } else {
+        distance = 310;
+        time = 4;
+        traffic = 'Medium Congestion (Concourse)';
+        
+        // Standard route segments using escalators and corridors
+        pathD = `M ${startNode.x},${startNode.y} L 130,240 L 130,110 L ${endNode.x},${endNode.y}`;
+        
+        pathLineA11y.style.display = 'none';
+        pathLineStandard.style.display = 'block';
+        pathLineStandard.setAttribute('d', pathD);
+
+        stepsList.innerHTML = `
+            <li>🛫 Start: Depart from <b>${startNode.name}</b></li>
+            <li>🚶 Walk straight into the concourse Level 1 lobby (40m)</li>
+            <li>🪜 Ascend Escalator E4 to Level 2 corridor (80m)</li>
+            <li>🏁 Turn right and walk 50m along Corridor B to <b>${endNode.name}</b></li>
+            <li>📈 Status: <b>${traffic}</b></li>
+        `;
+    }
+
+    document.getElementById('navRouteDist').textContent = `${distance} meters`;
+    document.getElementById('navRouteTime').textContent = `~ ${time} minutes`;
+
     playAlarmChime();
 }
 
@@ -1544,7 +1653,6 @@ function triggerPDFReportPrint() {
 
 // ─── 11. HOST CITIES MODULE ───
 function initHostCities() {
-    // Add chip listeners
     document.querySelectorAll('#panel-cities .filter-chip').forEach(chip => {
         chip.addEventListener('click', (e) => {
             document.querySelectorAll('#panel-cities .filter-chip').forEach(c => c.classList.remove('active'));
@@ -1556,7 +1664,7 @@ function initHostCities() {
 }
 
 function renderHostCitiesList(filter = 'all') {
-    const grid = document.getElementById('citiesCardsGrid');
+    const grid = document.getElementById('hostCitiesGrid');
     if (!grid) return;
     grid.innerHTML = '';
 
@@ -1569,7 +1677,6 @@ function renderHostCitiesList(filter = 'all') {
         const card = document.createElement('div');
         card.className = 'host-city-card glass-card';
         
-        // Generate abstract SVG illustration representing each stadium structure
         let stadiumIllustration = `
             <svg viewBox="0 0 300 160">
                 <defs>
@@ -1591,26 +1698,37 @@ function renderHostCitiesList(filter = 'all') {
                 ${stadiumIllustration}
                 <div class="city-country-badge">${stadium.flag} ${stadium.country}</div>
             </div>
-            <div class="city-card-body">
-                <div class="city-title-row">
+            <div class="city-card-body" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px; height: calc(100% - 160px);">
+                <div class="city-title-row" style="margin:0;">
                     <div>
-                        <h3>${stadium.city}</h3>
-                        <span class="stadium-name">${stadium.name}</span>
+                        <h3 style="margin:0; font-size:16px;">${stadium.city}</h3>
+                        <span class="stadium-name" style="font-size:12px; color:var(--text-secondary); font-weight:600; display:block; margin-top:2px;">${stadium.name}</span>
                     </div>
                 </div>
-                <div class="city-metrics">
+                <div class="city-metrics" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px 12px; margin:4px 0;">
                     <div class="city-metric">
-                        <span>Capacity</span>
-                        <strong>${stadium.capacity}</strong>
+                        <span style="font-size:9.5px; text-transform:uppercase; color:var(--text-tertiary);">👥 Capacity</span>
+                        <strong style="font-size:12px; color:var(--text-primary); margin-top:1px;">${stadium.capacity}</strong>
                     </div>
                     <div class="city-metric">
-                        <span>Schedule</span>
-                        <strong>${stadium.matches}</strong>
+                        <span style="font-size:9.5px; text-transform:uppercase; color:var(--text-tertiary);">⚽ Matches</span>
+                        <strong style="font-size:12px; color:var(--text-primary); margin-top:1px;">${stadium.matches}</strong>
+                    </div>
+                    <div class="city-metric">
+                        <span style="font-size:9.5px; text-transform:uppercase; color:var(--text-tertiary);">🌡️ Weather</span>
+                        <strong style="font-size:12px; color:var(--text-primary); margin-top:1px;">${stadium.weather}</strong>
+                    </div>
+                    <div class="city-metric">
+                        <span style="font-size:9.5px; text-transform:uppercase; color:var(--text-tertiary);">🚇 Transit</span>
+                        <strong style="font-size:11px; color:var(--text-primary); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${stadium.metro}">${stadium.metro.split(' ')[0]} Transit</strong>
                     </div>
                 </div>
-                <div class="city-actions">
-                    <button class="btn btn-primary" onclick="selectAndManageStadium('${stadium.id}')">
-                        ⚙️ Manage Venue
+                <div class="city-actions" style="display:flex; gap:8px; margin-top:auto;">
+                    <button class="btn btn-primary" onclick="selectAndExploreStadium('${stadium.id}')" style="flex:1; font-size:11px; padding:6px 10px; justify-content:center;">
+                        🏟️ Explore
+                    </button>
+                    <button class="btn btn-secondary" onclick="selectAndNavigateToStadium('${stadium.id}')" style="flex:1; font-size:11px; padding:6px 10px; justify-content:center;">
+                        🧭 Navigation
                     </button>
                 </div>
             </div>
@@ -1619,20 +1737,32 @@ function renderHostCitiesList(filter = 'all') {
     });
 }
 
-function selectAndManageStadium(stadiumId) {
+function selectAndExploreStadium(stadiumId) {
     setActiveTab('stadium');
     setTimeout(() => {
-        const selector = document.getElementById('stadiumVenueSelector');
+        const selector = document.getElementById('stadiumDetailsSelector');
         if (selector) {
             selector.value = stadiumId;
             changeActiveStadium(stadiumId);
         }
-    }, 450); // After skeleton finishes
+    }, 450);
+}
+
+function selectAndNavigateToStadium(stadiumId) {
+    setActiveTab('navigation');
+    setTimeout(() => {
+        const selector = document.getElementById('navStadiumSelector');
+        if (selector) {
+            selector.value = stadiumId;
+            // Trigger map node change
+            changeActiveNavStadium(stadiumId);
+        }
+    }, 450);
 }
 
 // ─── 12. VENUE DETAILS MODULE ───
 function initStadiumDetails() {
-    const selector = document.getElementById('stadiumVenueSelector');
+    const selector = document.getElementById('stadiumDetailsSelector');
     if (selector) {
         selector.addEventListener('change', (e) => {
             changeActiveStadium(e.target.value);
@@ -1642,10 +1772,9 @@ function initStadiumDetails() {
     const tktBtn = document.getElementById('generateMockTicketBtn');
     if (tktBtn) {
         tktBtn.addEventListener('click', () => {
-            const selector = document.getElementById('stadiumVenueSelector');
-            const venue = appState.stadiums.find(s => s.id === selector.value) || appState.stadiums[0];
+            const currentSelector = document.getElementById('stadiumDetailsSelector');
+            const venue = appState.stadiums.find(s => s.id === currentSelector.value) || appState.stadiums[0];
             
-            // Populate digital ticket
             document.getElementById('ticketMatchTitle').textContent = "FIFA WORLD CUP 2026";
             document.getElementById('ticketStadiumName').textContent = venue.name;
             document.getElementById('ticketCityName').textContent = `${venue.city}, ${venue.country}`;
@@ -1659,53 +1788,76 @@ function initStadiumDetails() {
 }
 
 function populateStadiumSelector() {
-    const selector = document.getElementById('stadiumVenueSelector');
-    if (!selector) return;
-    selector.innerHTML = '';
-    appState.stadiums.forEach(s => {
-        const opt = document.createElement('option');
-        opt.value = s.id;
-        opt.textContent = `${s.flag} ${s.name} (${s.city})`;
-        selector.appendChild(opt);
-    });
-    // Set matching selection
-    selector.value = 'mexicocity'; // Default Azteca
+    const detailsSelector = document.getElementById('stadiumDetailsSelector');
+    const navSelector = document.getElementById('navStadiumSelector');
+    
+    const optionsHtml = appState.stadiums.map(s => `
+        <option value="${s.id}">${s.flag} ${s.name} (${s.city})</option>
+    `).join('');
+
+    if (detailsSelector) {
+        const currentVal = detailsSelector.value;
+        detailsSelector.innerHTML = optionsHtml;
+        if (currentVal && appState.stadiums.some(s => s.id === currentVal)) {
+            detailsSelector.value = currentVal;
+        } else {
+            detailsSelector.value = 'mexicocity';
+        }
+    }
+    if (navSelector) {
+        const currentVal = navSelector.value;
+        navSelector.innerHTML = optionsHtml;
+        if (currentVal && appState.stadiums.some(s => s.id === currentVal)) {
+            navSelector.value = currentVal;
+        } else {
+            navSelector.value = 'mexicocity';
+        }
+    }
 }
 
 function changeActiveStadium(stadiumId) {
     const venue = appState.stadiums.find(s => s.id === stadiumId);
     if (!venue) return;
 
-    // Set textual details
-    document.getElementById('specCapacity').textContent = venue.capacity;
-    document.getElementById('specWeather').textContent = venue.weather;
-    document.getElementById('specParking').textContent = venue.parking;
-    document.getElementById('specMetro').textContent = venue.metro;
-    document.getElementById('specHotels').textContent = venue.hotels;
-    document.getElementById('specAccessibility').textContent = venue.accessibility;
-    document.getElementById('specRestaurants').textContent = venue.restaurants;
-    document.getElementById('specSecurity').textContent = venue.security;
-    document.getElementById('specMedical').textContent = venue.medical;
-    document.getElementById('specEmergency').textContent = venue.emergency;
-    document.getElementById('specAddress').textContent = venue.address;
-    document.getElementById('stadiumOverviewText').textContent = venue.description;
+    document.getElementById('detailsStadiumName').textContent = venue.name;
+    document.getElementById('detailsStadiumLocation').textContent = `${venue.city}, ${venue.country}`;
+    document.getElementById('detailsCapacity').textContent = venue.capacity;
+    document.getElementById('detailsMatches').textContent = venue.matches;
+    document.getElementById('detailsSecurity').textContent = venue.security;
+    document.getElementById('detailsDesc').textContent = venue.description;
+    
+    document.getElementById('detailsAddress').textContent = venue.address;
+    document.getElementById('detailsMetro').textContent = venue.metro;
+    document.getElementById('detailsParking').textContent = venue.parking;
+    document.getElementById('detailsA11y').textContent = venue.accessibility;
+    document.getElementById('detailsRestaurants').textContent = venue.restaurants;
+    document.getElementById('detailsHotels').textContent = venue.hotels;
+    document.getElementById('detailsMedical').textContent = venue.medical;
+    document.getElementById('detailsEmergency').textContent = venue.emergency;
 
-    // Set matches
-    const tableBody = document.getElementById('upcomingMatchesTableRows');
-    if (tableBody) {
-        tableBody.innerHTML = '';
-        venue.upcomingMatches.forEach(m => {
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td><strong>${m.date}</strong></td>
-                <td><span class="badge badge-success" style="font-size:10px;">${m.teams}</span></td>
-                <td>${m.time}</td>
-            `;
-            tableBody.appendChild(tr);
-        });
+    // Set matches table
+    const table = document.getElementById('detailsMatchesTable');
+    if (table) {
+        table.innerHTML = `
+            <thead>
+                <tr style="border-bottom: 2px solid var(--border-subtle); color: var(--text-secondary); font-size: 11px; text-transform: uppercase;">
+                    <th style="padding: 8px 4px; text-align: left;">Date</th>
+                    <th style="padding: 8px 4px; text-align: left;">Match Description</th>
+                    <th style="padding: 8px 4px; text-align: right;">Time (Local)</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${venue.upcomingMatches.map(m => `
+                    <tr style="border-bottom: 1px solid var(--border-subtle); font-size: 12.5px;">
+                        <td style="padding: 8px 4px;"><strong>${m.date}</strong></td>
+                        <td style="padding: 8px 4px;"><span class="badge-blue" style="font-size:10px; padding: 2px 6px; border-radius: 4px; background: rgba(26,60,143,0.06); color: var(--fifa-blue);">${m.teams}</span></td>
+                        <td style="padding: 8px 4px; text-align: right; color: var(--text-secondary);">${m.time}</td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        `;
     }
 
-    // Re-init 3D canvas render
     init3DStadium();
 }
 
@@ -1863,74 +2015,123 @@ function init3DStadium() {
 
 // ─── 13. DIGITAL VENUE TWIN MAP ───
 function initDigitalMap() {
-    // Setup filter chip links
-    document.querySelectorAll('#legendFilterAll, #legendFilterEntrances, #legendFilterFacilities, #legendFilterSecurity').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            document.querySelectorAll('.legend-btn').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            renderMapMarkers(btn.dataset.filter);
+    const buttons = document.querySelectorAll('#panel-map .legend-btn');
+    buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btn.classList.toggle('active');
+            
+            // Adjust styling to reflect toggled state
+            if (btn.classList.contains('active')) {
+                btn.style.background = 'rgba(26,60,143,0.08)';
+                btn.style.opacity = '1';
+            } else {
+                btn.style.background = 'rgba(15,23,42,0.01)';
+                btn.style.opacity = '0.5';
+            }
+            
+            const activeFilters = [];
+            buttons.forEach(b => {
+                if (b.classList.contains('active')) {
+                    activeFilters.push(b.dataset.mapFilter);
+                }
+            });
+            
+            renderMapMarkers(activeFilters);
         });
     });
-    renderMapMarkers('all');
+    
+    // Initial render with all filters active
+    renderMapMarkers(['transit', 'facility', 'security']);
 }
 
-function renderMapMarkers(filter = 'all') {
-    const svgOverlay = document.getElementById('mapVectorOverlay');
+function renderMapMarkers(activeFilters = ['transit', 'facility', 'security']) {
+    const svgOverlay = document.getElementById('digitalMapMarkersGroup');
     if (!svgOverlay) return;
     
-    // Clear dynamic circles
-    svgOverlay.querySelectorAll('.map-node').forEach(node => node.remove());
+    svgOverlay.innerHTML = '';
 
-    const venue = appState.stadiums.find(s => s.id === 'mexicocity'); // Default to Estadio Azteca maps
-    if (!venue || !venue.layoutData || !venue.layoutData.nodes) return;
+    const currentSelector = document.getElementById('stadiumDetailsSelector');
+    const venueId = currentSelector ? currentSelector.value : 'mexicocity';
+    const venue = appState.stadiums.find(s => s.id === venueId) || appState.stadiums[0];
+    
+    // Fallback nodes if not defined for stadium
+    let nodes = venue.layoutData && venue.layoutData.nodes ? venue.layoutData.nodes : [];
+    if (nodes.length === 0) {
+        const fallbackAzteca = appState.stadiums.find(s => s.id === 'mexicocity');
+        nodes = fallbackAzteca.layoutData.nodes;
+    }
 
-    venue.layoutData.nodes.forEach(node => {
-        if (filter !== 'all' && node.type !== filter) return;
+    nodes.forEach(node => {
+        let filterType = node.type;
+        if (filterType === 'entrance') filterType = 'transit';
+        
+        if (!activeFilters.includes(filterType)) return;
 
-        // Create SVG element node group
         const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
         group.setAttribute('class', 'map-node');
-        group.setAttribute('data-id', node.id);
+        group.setAttribute('style', 'cursor: pointer;');
 
         let circleColor = 'var(--fifa-blue)';
         if (node.type === 'entrance') circleColor = 'var(--emerald)';
         if (node.type === 'security') circleColor = '#EF4444';
         if (node.type === 'facility') circleColor = 'var(--electric-cyan)';
 
-        // Inner circle
-        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        circle.setAttribute('cx', node.x);
-        circle.setAttribute('cy', node.y);
-        circle.setAttribute('r', 8);
-        circle.setAttribute('fill', circleColor);
-        circle.setAttribute('stroke', '#FFFFFF');
-        circle.setAttribute('stroke-width', 2);
-        
-        // Pulse ring
+        // Pulse ring using animated SVG tag
         const pulse = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         pulse.setAttribute('cx', node.x);
         pulse.setAttribute('cy', node.y);
-        pulse.setAttribute('r', 14);
+        pulse.setAttribute('r', 12);
         pulse.setAttribute('fill', 'none');
         pulse.setAttribute('stroke', circleColor);
-        pulse.setAttribute('stroke-width', 1);
-        pulse.setAttribute('opacity', 0.4);
+        pulse.setAttribute('stroke-width', 1.5);
+        pulse.setAttribute('opacity', 0.5);
+        
+        const animR = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+        animR.setAttribute('attributeName', 'r');
+        animR.setAttribute('values', '8;18;8');
+        animR.setAttribute('dur', '2.5s');
+        animR.setAttribute('repeatCount', 'indefinite');
+        pulse.appendChild(animR);
+
+        const animO = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+        animO.setAttribute('attributeName', 'opacity');
+        animO.setAttribute('values', '0.6;0;0.6');
+        animO.setAttribute('dur', '2.5s');
+        animO.setAttribute('repeatCount', 'indefinite');
+        pulse.appendChild(animO);
+
+        // Marker dot
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', node.x);
+        circle.setAttribute('cy', node.y);
+        circle.setAttribute('r', 7);
+        circle.setAttribute('fill', circleColor);
+        circle.setAttribute('stroke', '#FFFFFF');
+        circle.setAttribute('stroke-width', 1.5);
 
         // Icon text
-        const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        text.setAttribute('x', node.x);
-        text.setAttribute('y', node.y - 12);
-        text.setAttribute('text-anchor', 'middle');
-        text.setAttribute('font-family', 'sans-serif');
-        text.setAttribute('font-size', '8px');
-        text.setAttribute('fill', document.body.classList.contains('dark-mode-active') ? '#F8FAFC' : '#1E293B');
-        text.textContent = node.label;
+        const symbolText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        symbolText.setAttribute('x', node.x);
+        symbolText.setAttribute('y', node.y + 3);
+        symbolText.setAttribute('text-anchor', 'middle');
+        symbolText.setAttribute('font-family', 'sans-serif');
+        symbolText.setAttribute('font-size', '8px');
+        symbolText.setAttribute('fill', '#FFFFFF');
+        symbolText.textContent = node.icon || '📍';
 
         group.appendChild(pulse);
         group.appendChild(circle);
-        group.appendChild(text);
+        group.appendChild(symbolText);
 
-        // Add inspector click listener
+        group.addEventListener('mouseenter', () => {
+            circle.setAttribute('r', 9);
+            pulse.setAttribute('stroke-width', 2.5);
+        });
+        group.addEventListener('mouseleave', () => {
+            circle.setAttribute('r', 7);
+            pulse.setAttribute('stroke-width', 1.5);
+        });
+
         group.addEventListener('click', () => {
             displayMapNodeInspector(node);
         });
@@ -1940,113 +2141,222 @@ function renderMapMarkers(filter = 'all') {
 }
 
 function displayMapNodeInspector(node) {
-    const card = document.getElementById('mapDetailInspectorCard');
+    const card = document.getElementById('mapInspectorCard');
     if (!card) return;
 
-    card.innerHTML = `
-        <h4 style="margin:0 0 6px; font-family:var(--font-primary); font-size:14px; display:flex; align-items:center; gap:6px;">
-            <span>${node.icon || '📍'}</span> ${node.label}
-        </h4>
-        <div style="font-size:12px; color:var(--text-secondary); margin-bottom:8px;">
-            Type: <span class="badge" style="background:rgba(15,23,42,0.05); text-transform:capitalize;">${node.type}</span>
-        </div>
-        <p style="font-size:12px; margin:0 0 12px; line-height:1.4;">Coordinates locked at X:${node.x}, Y:${node.y}. Sensor telemetry reporting 100% signal strength. Normal operational density status.</p>
-        <button class="btn btn-primary" style="width:100%; font-size:12px; padding:6px 12px; justify-content:center;" onclick="setActiveTab('navigation')">
-            🧭 Navigate to Seat
-        </button>
-    `;
+    card.style.display = 'block';
+
+    document.getElementById('inspectIcon').textContent = node.icon || '📍';
+    document.getElementById('inspectTitle').textContent = node.label;
+    
+    const statusChip = document.getElementById('inspectStatus');
+    let randStatus = 'Optimal';
+    let randColor = 'var(--emerald)';
+    let randBg = 'rgba(16,185,129,0.1)';
+    
+    if (node.type === 'security') {
+        randStatus = 'Maximum Alert';
+        randColor = '#EF4444';
+        randBg = 'rgba(239,68,68,0.1)';
+    } else if (node.type === 'facility' && node.label.includes('Restroom')) {
+        randStatus = '2m Wait Queue';
+        randColor = 'var(--electric-cyan)';
+        randBg = 'rgba(0,180,216,0.1)';
+    } else if (node.type === 'facility' && node.label.includes('Food')) {
+        randStatus = '4m Wait Queue';
+        randColor = '#F59E0B';
+        randBg = 'rgba(245,158,11,0.1)';
+    }
+
+    statusChip.textContent = randStatus;
+    statusChip.style.color = randColor;
+    statusChip.style.background = randBg;
+
+    document.getElementById('inspectDesc').textContent = `Operating inside stadium coordinates (X: ${node.x}, Y: ${node.y}). Monitored by real-time telemetry sensors and connected to central Command Intelligence.`;
+    
+    const routeBtn = document.getElementById('inspectRouteBtn');
+    if (routeBtn) {
+        routeBtn.onclick = null;
+        routeBtn.onclick = () => {
+            setActiveTab('navigation');
+            setTimeout(() => {
+                const destInput = document.getElementById('navDestInput');
+                if (destInput) {
+                    destInput.value = node.label;
+                    calculateMapRoute();
+                }
+            }, 450);
+        };
+    }
 }
 
 // ─── 14. NEURAL BRAIN CONNECTOME ───
 function initBrainConnectome() {
-    // Attach connectome listener triggers
     initBrainSVG();
 }
 
 function initBrainSVG() {
-    const svg = document.getElementById('brainConnectomeSVG');
-    if (!svg) return;
+    const svg = document.getElementById('brainNetworkSVG');
+    const connectionsGroup = document.getElementById('brainNetworkConnections');
+    const nodesGroup = document.getElementById('brainNetworkNodes');
+    if (!svg || !connectionsGroup || !nodesGroup) return;
 
-    // Clear dynamic entries
-    svg.querySelectorAll('.brain-node, .brain-connection-line').forEach(n => n.remove());
+    connectionsGroup.innerHTML = '';
+    nodesGroup.innerHTML = '';
 
-    const nodes = [
-        { id: 'telemetry', label: 'Live Telemetry', x: 80, y: 70, capacity: '99%', pipe: 'Active' },
-        { id: 'cctv', label: 'CCTV AI Analytics', x: 80, y: 170, capacity: '60 FPS', pipe: 'Scanning' },
-        { id: 'emergency', label: 'Emergency dispatch', x: 80, y: 270, capacity: '0.4s lat', pipe: 'Standby' },
-        { id: 'crowd', label: 'Crowd Sensors', x: 420, y: 70, capacity: '120 nodes', pipe: 'Polling' },
-        { id: 'tickets', label: 'Ticket Turnstiles', x: 420, y: 170, capacity: '42,100/hr', pipe: 'Streaming' },
-        { id: 'grid', label: 'Smart Grid Output', x: 420, y: 270, capacity: '94% eco', pipe: 'Optimized' },
-        { id: 'center', label: 'COMMAND CORE', x: 250, y: 170, capacity: 'Master AI', pipe: 'ONLINE', isCore: true }
+    const center = { label: 'AI Stadium Brain', x: 250, y: 175, isCore: true };
+    const modules = [
+        { id: 'voice', label: 'Voice AI', engine: 'Gemini Pro Speech', reqs: '12 req/s', desc: 'Natural language speech synthesis and multilingual intent parsing.' },
+        { id: 'navigation', label: 'Navigation AI', engine: 'A* Spatial Planner', reqs: '42 req/s', desc: 'Real-time vector seat routing and wheelchair-accessible pathfinding.' },
+        { id: 'vision', label: 'Vision AI', engine: 'TensorFlow Crowd CNN', reqs: '1,240 cams', desc: 'Computer vision scanning for missing dependents and safety incident detection.' },
+        { id: 'crowd', label: 'Crowd AI', engine: 'Egress Predictor LSTM', reqs: '98% accuracy', desc: 'Egress bottle-neck forecasts, gate wait-time estimation, and alternative routing.' },
+        { id: 'emergency', label: 'Emergency AI', engine: 'OS-Rescue Orchestrator', reqs: '0.4s lat', desc: 'SOS coordinates triangulation, fire alerts, and automated marshal dispatch.' },
+        { id: 'transport', label: 'Transport AI', engine: 'Mi Transit Live Feed', reqs: 'Real-time sync', desc: 'Live Metro timers, parking space updates, and shuttle arrival trackers.' },
+        { id: 'translation', label: 'Translation AI', engine: 'Universal Translate', reqs: '6 languages', desc: 'Subsecond translation for Arabic, Tamil, Hindi, French, Spanish, and English.' },
+        { id: 'analytics', label: 'Analytics AI', engine: 'Enterprise BI Engine', reqs: '150 ms query', desc: 'Hourly spectator attendance telemetry and sustainability eco-performance analytics.' },
+        { id: 'prediction', label: 'Prediction AI', engine: 'Match Simulator Pro', reqs: 'Real-time telemetry', desc: 'Possession stats, player coordinates heatmap generation, and expected goals (xG).' }
     ];
 
-    // Draw connection lines
+    const nodes = [center];
+    modules.forEach((mod, i) => {
+        const angle = i * ((2 * Math.PI) / 9);
+        const x = 250 + 115 * Math.cos(angle);
+        const y = 175 + 115 * Math.sin(angle);
+        nodes.push({ ...mod, x, y, isCore: false });
+    });
+
+    // Draw connecting lines with animated dashes representing flowing signals
     nodes.forEach(node => {
         if (node.isCore) return;
         const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        line.setAttribute('class', 'brain-connection-line');
-        line.setAttribute('x1', node.x);
-        line.setAttribute('y1', node.y);
-        line.setAttribute('x2', 250);
-        line.setAttribute('y2', 170);
-        line.setAttribute('stroke', 'rgba(0, 180, 216, 0.4)');
+        line.setAttribute('x1', 250);
+        line.setAttribute('y1', 175);
+        line.setAttribute('x2', node.x);
+        line.setAttribute('y2', node.y);
+        line.setAttribute('stroke', 'rgba(26, 60, 143, 0.4)');
         line.setAttribute('stroke-width', '1.5');
-        svg.appendChild(line);
+        line.setAttribute('stroke-dasharray', '5 5');
+        
+        const animate = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+        animate.setAttribute('attributeName', 'stroke-dashoffset');
+        animate.setAttribute('values', '0;-20');
+        animate.setAttribute('dur', '1.5s');
+        animate.setAttribute('repeatCount', 'indefinite');
+        line.appendChild(animate);
+        
+        connectionsGroup.appendChild(line);
     });
 
     // Draw nodes
     nodes.forEach(node => {
         const group = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-        group.setAttribute('class', `brain-node ${node.isCore ? 'center-node' : ''}`);
 
         const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         circle.setAttribute('cx', node.x);
         circle.setAttribute('cy', node.y);
-        circle.setAttribute('r', node.isCore ? 28 : 14);
-        circle.setAttribute('fill', node.isCore ? 'var(--fifa-blue)' : 'rgba(255,255,255,0.9)');
-        circle.setAttribute('stroke', node.isCore ? 'var(--electric-cyan)' : 'var(--fifa-blue)');
+        circle.setAttribute('r', node.isCore ? 30 : 15);
+        circle.setAttribute('fill', node.isCore ? 'var(--fifa-blue)' : 'var(--bg-white)');
+        circle.setAttribute('stroke', node.isCore ? 'var(--electric-cyan)' : 'var(--border-subtle)');
         circle.setAttribute('stroke-width', 2);
-
-        // Core glow
+        
         if (node.isCore) {
-            const glow = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-            glow.setAttribute('cx', node.x);
-            glow.setAttribute('cy', node.y);
-            glow.setAttribute('r', 36);
-            glow.setAttribute('fill', 'none');
-            glow.setAttribute('stroke', 'var(--electric-cyan)');
-            glow.setAttribute('stroke-width', 1);
-            glow.setAttribute('opacity', 0.5);
-            group.appendChild(glow);
+            circle.setAttribute('filter', 'url(#brainGlow)');
+            
+            const animateGlow = document.createElementNS('http://www.w3.org/2000/svg', 'animate');
+            animateGlow.setAttribute('attributeName', 'stroke-width');
+            animateGlow.setAttribute('values', '2;4;2');
+            animateGlow.setAttribute('dur', '3s');
+            animateGlow.setAttribute('repeatCount', 'indefinite');
+            circle.appendChild(animateGlow);
         }
 
         const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         text.setAttribute('x', node.x);
-        text.setAttribute('y', node.y + (node.isCore ? 6 : 4));
+        text.setAttribute('y', node.y + (node.isCore ? 4 : 3));
         text.setAttribute('text-anchor', 'middle');
-        text.setAttribute('font-family', 'sans-serif');
+        text.setAttribute('font-family', 'var(--font-primary)');
         text.setAttribute('font-weight', '700');
-        text.setAttribute('font-size', node.isCore ? '8px' : '9px');
+        text.setAttribute('font-size', node.isCore ? '9px' : '9px');
         text.setAttribute('fill', node.isCore ? '#FFFFFF' : 'var(--text-primary)');
-        text.textContent = node.isCore ? 'CORE' : node.label.substring(0, 1);
+        
+        // Simple label representing the module (first letter or initials)
+        text.textContent = node.isCore ? 'BRAIN' : node.label.split(' ')[0][0];
 
         group.appendChild(circle);
         group.appendChild(text);
 
-        group.addEventListener('click', () => {
-            document.getElementById('brainInspectorTitle').textContent = node.label;
-            document.getElementById('brainInspectorCapacity').textContent = node.capacity;
-            document.getElementById('brainInspectorPipe').textContent = node.pipe;
+        // Hover effect
+        group.addEventListener('mouseenter', () => {
+            circle.setAttribute('stroke', 'var(--electric-cyan)');
+            circle.setAttribute('stroke-width', node.isCore ? 4 : 2.5);
+        });
+        group.addEventListener('mouseleave', () => {
+            circle.setAttribute('stroke', node.isCore ? 'var(--electric-cyan)' : 'var(--border-subtle)');
+            circle.setAttribute('stroke-width', 2);
         });
 
-        svg.appendChild(group);
+        // Click handler to inspect details
+        group.addEventListener('click', () => {
+            displayBrainNodeInspector(node);
+        });
+
+        nodesGroup.appendChild(group);
     });
+}
+
+function displayBrainNodeInspector(node) {
+    const title = document.getElementById('brainNodeTitle');
+    const desc = document.getElementById('brainNodeDesc');
+    const metricsDiv = document.getElementById('brainNodeMetrics');
+    const reqCount = document.getElementById('brainNodeReqCount');
+    const engine = document.getElementById('brainNodeEngine');
+
+    if (!title || !desc || !metricsDiv || !reqCount || !engine) return;
+
+    if (node.isCore) {
+        title.textContent = "AI Stadium Brain (Central Core)";
+        desc.textContent = "Central cognitive coordinator routing real-time telemetry inputs and distributing instructions across peripheral AI layers. Running Gemini 3.5 Flash Model pipelines.";
+        metricsDiv.style.display = 'block';
+        reqCount.textContent = "9 Active Systems";
+        engine.textContent = "Gemini 3.5 Flash Core";
+    } else {
+        title.textContent = `${node.label} Module`;
+        desc.textContent = node.desc;
+        metricsDiv.style.display = 'block';
+        reqCount.textContent = node.reqs;
+        engine.textContent = node.engine;
+    }
 }
 
 // ─── 15. DYNAMIC SOCCER PITCH HEATMAP ───
 let heatmapInterval = null;
+let commentaryInterval = null;
+
 function initMatchCompanion() {
     initPitchHeatmap();
+
+    // Player selector for heatmap
+    const playerSelect = document.getElementById('matchPlayerSelect');
+    if (playerSelect) {
+        playerSelect.addEventListener('change', () => {
+            initPitchHeatmap();
+        });
+    }
+
+    // Commentary toggle for voice
+    const commentaryToggle = document.getElementById('matchCommentaryToggle');
+    if (commentaryToggle) {
+        commentaryToggle.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                startLiveCommentary();
+            } else {
+                stopLiveCommentary();
+            }
+        });
+    }
+
+    // Start auto-commentary ticker
+    startLiveCommentary();
 }
 
 function initPitchHeatmap() {
@@ -2057,12 +2367,27 @@ function initPitchHeatmap() {
     canvas.width = canvas.parentElement.clientWidth || 300;
     canvas.height = canvas.parentElement.clientHeight || 180;
 
-    let spots = [
-        { x: 70, y: 90, val: 0.8 },
-        { x: 150, y: 70, val: 0.95 },
-        { x: 230, y: 120, val: 0.6 },
-        { x: 210, y: 60, val: 0.75 }
-    ];
+    const playerSelect = document.getElementById('matchPlayerSelect');
+    const selectedPlayer = playerSelect ? playerSelect.value : 'messi';
+
+    // Different heatmap profiles per player
+    const playerHeatmaps = {
+        messi: [
+            { x: 220, y: 90, val: 0.95 },
+            { x: 180, y: 60, val: 0.8 },
+            { x: 240, y: 70, val: 0.7 },
+            { x: 150, y: 110, val: 0.55 }
+        ],
+        mbappe: [
+            { x: 80, y: 50, val: 0.9 },
+            { x: 60, y: 90, val: 0.85 },
+            { x: 120, y: 70, val: 0.65 },
+            { x: 100, y: 130, val: 0.5 }
+        ]
+    };
+
+    let spots = playerHeatmaps[selectedPlayer] || playerHeatmaps.messi;
+    const teamColor = selectedPlayer === 'messi' ? '75, 130, 255' : '239, 68, 68';
 
     function drawHeatmap() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -2082,9 +2407,9 @@ function initPitchHeatmap() {
         // Ripple overlay spots using radial gradients
         spots.forEach(spot => {
             const radGrad = ctx.createRadialGradient(spot.x, spot.y, 2, spot.x, spot.y, 35);
-            radGrad.addColorStop(0, `rgba(239, 68, 68, ${spot.val})`);
-            radGrad.addColorStop(0.3, `rgba(239, 68, 68, ${spot.val * 0.4})`);
-            radGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            radGrad.addColorStop(0, `rgba(${teamColor}, ${spot.val})`);
+            radGrad.addColorStop(0.3, `rgba(${teamColor}, ${spot.val * 0.4})`);
+            radGrad.addColorStop(1, `rgba(${teamColor}, 0)`);
             
             ctx.fillStyle = radGrad;
             ctx.beginPath();
@@ -2101,6 +2426,54 @@ function initPitchHeatmap() {
     
     if (heatmapInterval) cancelAnimationFrame(heatmapInterval);
     drawHeatmap();
+}
+
+function startLiveCommentary() {
+    const stream = document.getElementById('matchCommentaryStream');
+    if (!stream) return;
+
+    const commentaryData = [
+        { min: 39, text: "Ángel Di María breaks past Koundé on the right flank — dangerous position developing!" },
+        { min: 40, text: "France scrambling to reorganise. Griezmann drops deep to collect the ball under pressure." },
+        { min: 41, text: "Argentina pressing high. The energy in the stadium is absolutely electric tonight." },
+        { min: 42, text: "Foul committed by Upamecano. Free kick to Argentina from 25 yards. Messi standing over it." },
+        { min: 43, text: "Messi curls the free kick just over the bar. So close! The crowd gasps." },
+        { min: 44, text: "France building from the back now. Tchouaméni sprays it wide left to Hernández." },
+        { min: 45, text: "⏱️ The referee signals two minutes of added time before the break." }
+    ];
+
+    let commentIdx = 0;
+
+    if (commentaryInterval) clearInterval(commentaryInterval);
+    commentaryInterval = setInterval(() => {
+        if (appState.activeTab !== 'match') return;
+        if (commentIdx >= commentaryData.length) commentIdx = 0;
+
+        const entry = commentaryData[commentIdx];
+        const div = document.createElement('div');
+        div.className = 'comment-item';
+        div.style.cssText = 'background:rgba(26,60,143,0.03); border-left:3px solid var(--fifa-blue); padding:8px 12px; border-radius:0 6px 6px 0; opacity:0; transition:opacity 0.4s ease;';
+        div.innerHTML = `🎙️ <b>[${entry.min}']</b> ${entry.text}`;
+        stream.appendChild(div);
+        
+        requestAnimationFrame(() => div.style.opacity = '1');
+        stream.scrollTop = stream.scrollHeight;
+
+        // Speak if voice toggle is active
+        const toggle = document.getElementById('matchCommentaryToggle');
+        if (toggle && toggle.checked) {
+            speakVoiceReply(entry.text);
+        }
+
+        commentIdx++;
+    }, 8000);
+}
+
+function stopLiveCommentary() {
+    if (commentaryInterval) {
+        clearInterval(commentaryInterval);
+        commentaryInterval = null;
+    }
 }
 
 // ─── 16. SURVEILLANCE COMPUTER VISION INCIDENT SCANNER ───
@@ -2372,4 +2745,167 @@ function startRadarSweep() {
     if (sweep) {
         sweep.style.animation = 'radarSweep 4s linear infinite';
     }
+}
+
+// ─── 20. FAMILY GUARDIAN MODULE ───
+let childPulseInterval = null;
+
+function initFamilyGuardian() {
+    // Start radar sweep animation
+    startRadarSweep();
+
+    // Family SOS Button
+    const familySOSBtn = document.getElementById('familyAlertSOSBtn');
+    if (familySOSBtn) {
+        familySOSBtn.addEventListener('click', () => {
+            pushNotification('security', '🚨 Family SOS Broadcast', 'Emergency alert broadcasted to all linked family members. Nearby security marshals notified.', '🚨');
+            pushIncident('Family SOS', 'Family group emergency alert triggered from spectator device.', 'high');
+            familySOSBtn.textContent = '✓ Alert Sent';
+            familySOSBtn.style.background = 'var(--emerald)';
+            familySOSBtn.style.borderColor = 'var(--emerald)';
+            setTimeout(() => {
+                familySOSBtn.textContent = '🚨 Broadcast SOS to Family';
+                familySOSBtn.style.background = '#EF4444';
+                familySOSBtn.style.borderColor = '#EF4444';
+            }, 4000);
+        });
+    }
+
+    // Missing person scan button
+    const scanBtn = document.getElementById('simulateMissingScanBtn');
+    if (scanBtn) {
+        scanBtn.addEventListener('click', () => {
+            runMissingScan();
+        });
+    }
+
+    // Animate child marker pulse
+    const childPoint = document.getElementById('childRadarPoint');
+    if (childPoint) {
+        let baseR = 5;
+        let growing = true;
+        childPulseInterval = setInterval(() => {
+            if (appState.activeTab !== 'family') return;
+            if (growing) {
+                baseR += 0.3;
+                if (baseR >= 8) growing = false;
+            } else {
+                baseR -= 0.3;
+                if (baseR <= 5) growing = true;
+            }
+            childPoint.setAttribute('r', baseR);
+        }, 80);
+    }
+}
+
+function runMissingScan() {
+    const resultDiv = document.getElementById('missingScanResult');
+    const scanBtn = document.getElementById('simulateMissingScanBtn');
+    if (!resultDiv || !scanBtn) return;
+
+    scanBtn.disabled = true;
+    scanBtn.textContent = '⏳ Scanning 1,240 camera feeds…';
+
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = `
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+            <div class="scanning-dot" style="width:10px; height:10px; border-radius:50%; background:var(--electric-cyan); animation:pulse 1s infinite;"></div>
+            <span style="font-size:12px; color:var(--text-secondary);">AI Vision scanning in progress…</span>
+        </div>
+        <div style="font-size:11px; color:var(--text-tertiary);">Processing sector feeds: 0 / 1,240</div>
+    `;
+
+    let scanCount = 0;
+    const scanInterval = setInterval(() => {
+        scanCount += Math.floor(Math.random() * 80) + 40;
+        if (scanCount >= 1240) {
+            scanCount = 1240;
+            clearInterval(scanInterval);
+
+            resultDiv.innerHTML = `
+                <div style="border-left:3px solid var(--emerald); padding-left:12px;">
+                    <h4 style="margin:0 0 6px; font-size:13px; color:var(--emerald); font-family:var(--font-primary);">✓ Dependent Located</h4>
+                    <p style="font-size:12px; margin:0 0 8px; line-height:1.4; color:var(--text-secondary);">
+                        <b>Emma</b> detected at <b>Section 112, Row F, Seat 8</b> via Camera Feed CAM-0847 (East Concourse Level 2). 
+                        Confidence: <b>97.4%</b> facial recognition match.
+                    </p>
+                    <p style="font-size:11px; margin:0; color:var(--text-tertiary);">Timestamp: ${new Date().toLocaleTimeString()} | Feed: CAM-0847 | Sector: East-L2</p>
+                </div>
+            `;
+
+            scanBtn.disabled = false;
+            scanBtn.textContent = '🔍 Run Surveillance Scanner';
+
+            pushNotification('security', 'Dependent Located', 'AI Vision located Emma at Section 112 via Camera CAM-0847 with 97.4% confidence.', '📸');
+        } else {
+            resultDiv.querySelector('div:last-child').textContent = `Processing sector feeds: ${scanCount} / 1,240`;
+        }
+    }, 200);
+}
+
+// ─── 21. LIVE CROWD AI MODULE ───
+let crowdAnimInterval = null;
+
+function initCrowdAI() {
+    // Animate gate load bars
+    animateGateLoads();
+
+    // Fluctuate crowd prediction SVG data points
+    crowdAnimInterval = setInterval(() => {
+        if (appState.activeTab !== 'crowd') return;
+        animateGateLoads();
+    }, 5000);
+}
+
+function animateGateLoads() {
+    const gateRows = document.querySelectorAll('#panel-crowd .gate-status-row');
+    if (!gateRows.length) return;
+
+    const gateData = [
+        { load: 85 + Math.floor(Math.random() * 10), status: 'Overloaded', color: '#EF4444', wait: Math.floor(Math.random() * 6) + 14 },
+        { load: 20 + Math.floor(Math.random() * 15), status: 'Optimal', color: 'var(--emerald)', wait: Math.floor(Math.random() * 3) + 1 },
+        { load: 45 + Math.floor(Math.random() * 20), status: 'Moderate', color: '#F59E0B', wait: Math.floor(Math.random() * 5) + 5 }
+    ];
+
+    gateRows.forEach((row, idx) => {
+        const data = gateData[idx];
+        if (!data) return;
+
+        const fillBar = row.querySelector('.progress-bar-fill');
+        const badge = row.querySelector('.load-badge');
+        const timeSpan = row.querySelector('.wait-time-indicator .time');
+
+        if (fillBar) {
+            fillBar.style.width = `${data.load}%`;
+            fillBar.style.background = data.color;
+            fillBar.style.transition = 'width 1s ease';
+        }
+        if (badge) badge.textContent = data.status;
+        if (timeSpan) timeSpan.textContent = `${data.wait} mins wait`;
+    });
+}
+
+// ─── 22. ENHANCED SMART TRANSPORT ───
+function enhanceTransportTimers() {
+    // Replace the 60-second interval with a faster-ticking countdown
+    if (transportTimerInterval) clearInterval(transportTimerInterval);
+    
+    transportTimerInterval = setInterval(() => {
+        if (appState.activeTab !== 'transport') return;
+        
+        document.querySelectorAll('.countdown-timers').forEach(group => {
+            const primaryTimer = group.querySelector('.timer:first-child');
+            if (!primaryTimer) return;
+            let curVal = parseInt(primaryTimer.textContent);
+            if (isNaN(curVal)) curVal = 3;
+            
+            if (curVal > 1) {
+                primaryTimer.textContent = `${curVal - 1} min`;
+            } else {
+                // Reset to random interval between 2-6 minutes
+                primaryTimer.textContent = `${Math.floor(Math.random() * 4) + 2} min`;
+                pushNotification('transport', 'Metro Departed', 'Train has departed the station. Next arrival countdown started.', '🚇');
+            }
+        });
+    }, 10000); // Tick every 10 seconds for more visible effect
 }
