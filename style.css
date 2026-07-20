@@ -1497,7 +1497,7 @@ body {
     }
 
     .nav-links {
-        display: none;
+        display: flex;
         flex-direction: column;
         position: fixed;
         top: 0;
@@ -1521,7 +1521,6 @@ body {
     }
 
     .nav-links.mobile-open {
-        display: flex;
         opacity: 1;
         transform: translateY(0);
         visibility: visible;

@@ -19,6 +19,9 @@
     </div>
 
     <div class="app-wrapper">
+        <!-- Sidebar Backdrop for Mobile -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+        
         <!-- ═══════════════════════════════ SIDEBAR ═══════════════════════════════ -->
         <aside class="app-sidebar" id="appSidebar">
             <div class="sidebar-header">
@@ -169,10 +172,10 @@
                         <span></span><span></span><span></span>
                     </button>
                     <h1 class="header-title" id="headerTitle">Host Cities</h1>
-                    <div class="header-search-bar" id="headerSearchBoxTrigger" style="display: flex; align-items: center; background: rgba(15, 23, 42, 0.04); border-radius: 8px; padding: 6px 12px; margin-left: 20px; font-size: 13px; color: var(--text-secondary); cursor: pointer; border: 1px solid var(--border-subtle); gap: 8px; user-select: none;">
+                    <div class="header-search-bar" id="headerSearchBoxTrigger">
                         <span>🔍</span>
-                        <span>Search Stadium OS...</span>
-                        <span style="font-size: 10px; background: rgba(15, 23, 42, 0.08); padding: 2px 4px; border-radius: 4px; font-weight: bold;">⌘K</span>
+                        <span class="search-text">Search Stadium OS...</span>
+                        <span class="search-shortcut">⌘K</span>
                     </div>
                 </div>
                 
@@ -1252,7 +1255,7 @@
 
                 <!-- ════════════════ 13. DIGITAL STADIUM MAP ════════════════ -->
                 <section class="tab-panel" id="panel-map">
-                    <div class="digital-map-layout" style="display:grid; grid-template-columns: 280px 1fr; gap:24px;">
+                    <div class="digital-map-layout">
                         <div class="map-controls-card glass-card">
                             <h3 style="margin-top:0; font-family:var(--font-primary);">Stadium Directory Map</h3>
                             <p class="card-subtitle" style="font-size:12px; color:var(--text-secondary); margin:4px 0 16px;">Hover on markers to view wait times, occupancy, and route configurations.</p>
@@ -1319,7 +1322,7 @@
 
                 <!-- ════════════════ 14. AI STADIUM BRAIN ════════════════ -->
                 <section class="tab-panel" id="panel-brain">
-                    <div class="brain-layout-grid" style="display:grid; grid-template-columns: 1fr 340px; gap:24px;">
+                    <div class="brain-layout-grid">
                         <div class="brain-visual-card glass-card">
                             <h3 style="margin-top:0; font-family:var(--font-primary);">Core AI Stadium Brain Connectome</h3>
                             <p class="card-subtitle" style="font-size:12px; color:var(--text-secondary); margin:4px 0 16px;">Real-time animated architecture network visualizing cognitive telemetry pipelines.</p>
@@ -1378,7 +1381,7 @@
 
                 <!-- ════════════════ 15. FAMILY GUARDIAN ════════════════ -->
                 <section class="tab-panel" id="panel-family">
-                    <div class="family-layout-grid" style="display:grid; grid-template-columns: 280px 1fr; gap:24px;">
+                    <div class="family-layout-grid">
                         <div class="family-left-col" style="display:flex; flex-direction:column; gap:20px;">
                             <div class="family-qr-card glass-card" style="text-align:center;">
                                 <h3 style="margin-top:0; font-family:var(--font-primary);">SafeLink Family QR</h3>
@@ -1458,7 +1461,7 @@
 
                 <!-- ════════════════ 16. AI MATCH COMPANION ════════════════ -->
                 <section class="tab-panel" id="panel-match">
-                    <div class="match-companion-grid" style="display:grid; grid-template-columns: 1fr 340px; gap:24px;">
+                    <div class="match-companion-grid">
                         <div class="match-left-col" style="display:flex; flex-direction:column; gap:20px;">
                             <div class="match-stats-card glass-card" style="padding:20px;">
                                 <div class="teams-score-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:16px; margin-bottom:16px;">
@@ -1533,7 +1536,7 @@
 
                 <!-- ════════════════ 17. AI INCIDENT REPORTER ════════════════ -->
                 <section class="tab-panel" id="panel-reporter">
-                    <div class="incident-reporter-layout" style="display:grid; grid-template-columns: 1fr 360px; gap:24px;">
+                    <div class="incident-reporter-layout">
                         <div class="reporter-upload-card glass-card" style="display:flex; flex-direction:column; justify-content:space-between;">
                             <div>
                                 <h3 style="margin-top:0; font-family:var(--font-primary);">Surveillance Image Incident Detector</h3>
@@ -1575,8 +1578,8 @@
 
                 <!-- ════════════════ 18. AI SUSTAINABILITY ════════════════ -->
                 <section class="tab-panel" id="panel-sustainability">
-                    <div class="sustainability-layout-grid" style="display:grid; grid-template-rows: auto 1fr; gap:24px;">
-                        <div class="eco-metrics-row" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:20px;">
+                    <div class="sustainability-layout-grid">
+                        <div class="eco-metrics-row">
                             <div class="kpi-card glass-card" style="border-left:4px solid var(--emerald);">
                                 <span class="label">Sustainability Rank</span>
                                 <div class="value-row">
@@ -1600,7 +1603,7 @@
                             </div>
                         </div>
 
-                        <div class="sustainability-body-grid" style="display:grid; grid-template-columns: 1fr 340px; gap:24px;">
+                        <div class="sustainability-body-grid">
                             <div class="eco-chart-card glass-card">
                                 <h3 style="margin-top:0; font-family:var(--font-primary);">Renewable Generation Telemetry</h3>
                                 <p class="card-subtitle" style="font-size:12px; color:var(--text-secondary); margin:4px 0 16px;">Solar panel array output vs stadium HVAC grid load.</p>

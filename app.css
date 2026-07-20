@@ -791,6 +791,40 @@
     line-height: 1.5;
 }
 
+/* ─── COMPONENT LAYOUTS ─── */
+.digital-map-layout,
+.family-layout-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 24px;
+}
+
+.brain-layout-grid,
+.match-companion-grid,
+.sustainability-body-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+}
+
+.incident-reporter-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+}
+
+.sustainability-layout-grid {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 24px;
+}
+
+.eco-metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
 /* ─── RESPONSIVENESS OVERRIDES ─── */
 @media (max-width: 1200px) {
     .panel-voice-grid {
@@ -804,6 +838,12 @@
     .emergency-center-grid,
     .a11y-grid-layout,
     .transport-layout-grid,
+    .digital-map-layout,
+    .family-layout-grid,
+    .brain-layout-grid,
+    .match-companion-grid,
+    .sustainability-body-grid,
+    .incident-reporter-layout,
     .profile-layout-grid {
         grid-template-columns: 1fr;
     }

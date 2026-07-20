@@ -720,6 +720,13 @@ function initMobileNav() {
             sidebar.classList.remove('mobile-open');
         });
     });
+
+    const backdrop = document.getElementById('sidebarBackdrop');
+    if (backdrop) {
+        backdrop.addEventListener('click', () => {
+            sidebar.classList.remove('mobile-open');
+        });
+    }
 }
 
 // ─── 2. NOTIFICATIONS CENTER ───
