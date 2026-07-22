@@ -1180,6 +1180,174 @@ body.dark-mode-active .zone-chip:hover {
     transform: translateY(0);
 }
 
+/* ─── 4. CROWD INTELLIGENCE ─── */
+.crowd-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.prediction-insights {
+    margin-top: 16px;
+}
+
+.insight-box {
+    padding: 20px 24px;
+    background: rgba(255, 255, 255, 0.5);
+    border-left: 4px solid var(--fifa-blue);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+body.dark-mode-active .insight-box {
+    background: rgba(15, 23, 42, 0.4);
+}
+
+.insight-box .title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.insight-box p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.crowd-alternatives-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.gate-status-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.gate-status-row {
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 2fr 3fr 2fr;
+    align-items: center;
+    gap: 20px;
+    transition: all var(--transition-base);
+}
+
+body.dark-mode-active .gate-status-row {
+    background: rgba(30, 41, 59, 0.4);
+}
+
+.gate-status-row:hover {
+    background: white;
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+body.dark-mode-active .gate-status-row:hover {
+    background: rgba(51, 65, 85, 0.6);
+}
+
+.gate-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gate-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.load-badge {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 10px;
+    border-radius: 10px;
+    width: fit-content;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.gate-status-row.red .load-badge {
+    background: rgba(239, 68, 68, 0.15);
+    color: #DC2626;
+}
+
+.gate-status-row.yellow .load-badge {
+    background: rgba(245, 158, 11, 0.15);
+    color: #D97706;
+}
+
+.gate-status-row.green .load-badge {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+}
+
+.progress-bar-wrap {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+body.dark-mode-active .progress-bar-wrap {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.wait-time-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    text-align: right;
+}
+
+.wait-time-indicator .time {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.action-redirect-alert {
+    font-size: 12px;
+    font-weight: 600;
+    color: #EF4444;
+}
+
+.redirect-action-btn {
+    background: var(--fifa-blue);
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.redirect-action-btn:hover {
+    background: #005f94;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,119,182,0.2);
+}
+
 /* ─── 5. EMERGENCY RESPONSE ─── */
 .emergency-center-grid {
     grid-template-columns: 1fr 360px;
