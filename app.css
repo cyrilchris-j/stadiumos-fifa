@@ -947,16 +947,99 @@ body.dark-mode-active .switch-slider {
 
 /* ─── 3. AI COMMAND CENTER ─── */
 .kpi-cards-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 24px;
+    margin-bottom: 24px;
 }
 
 .kpi-card {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
     box-shadow: var(--shadow-sm);
 }
 
 .kpi-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.2);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.4);
+}
+
+.kpi-card .label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+
+.kpi-card .value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    min-height: 32px;
+}
+
+.kpi-card .value {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-family: var(--font-primary);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.kpi-card .subtext {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #64748B;
+}
+
+.kpi-card .kpi-indicator {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: 600;
+    width: fit-content;
+    margin-top: auto;
+}
+
+.kpi-card .kpi-indicator.green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #059669;
+}
+
+.kpi-card .kpi-indicator.orange {
+    background: rgba(245, 158, 11, 0.15);
+    color: #D97706;
+}
+
+.kpi-card .kpi-indicator.blue {
+    background: rgba(0, 119, 182, 0.15);
+    color: var(--fifa-blue);
+}
+
+/* Shimmer Loading Skeleton */
+.shimmer-skeleton {
+    background: linear-gradient(90deg, rgba(226, 232, 240, 0.5) 25%, rgba(241, 245, 249, 0.9) 50%, rgba(226, 232, 240, 0.5) 75%);
+    background-size: 200% 100%;
+    animation: shimmerLoading 1.5s infinite linear;
+    border-radius: 6px;
+}
+
+body.dark-mode-active .shimmer-skeleton {
+    background: linear-gradient(90deg, rgba(30, 41, 59, 0.6) 25%, rgba(51, 65, 85, 0.8) 50%, rgba(30, 41, 59, 0.6) 75%);
+    background-size: 200% 100%;
+}
+
+@keyframes shimmerLoading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
 .command-body-grid {
