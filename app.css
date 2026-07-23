@@ -2394,3 +2394,175 @@ body.dark-mode-active .status-item {
     50% { transform: scale(1.2); opacity: 0.5; }
     100% { transform: scale(1); opacity: 1; }
 }
+
+/* ════════════════ PREMIUM ENTERPRISE ANALYTICS REDESIGN ════════════════ */
+.analytics-layout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.analytics-chart-card,
+.analytics-metrics-table {
+    padding: 24px;
+}
+
+.card-header-with-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.analytics-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.export-data-btn {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.export-data-btn:hover {
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.export-data-btn:active {
+    transform: translateY(0);
+}
+
+/* High Fidelity Interactive Chart Styling */
+.chart-viewport svg {
+    overflow: visible;
+}
+
+.chart-viewport path {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0px 6px 12px rgba(26, 60, 143, 0.2));
+}
+
+.chart-viewport path[stroke="var(--fifa-blue)"] {
+    stroke: url(#ingressGradient);
+    filter: drop-shadow(0px 8px 16px rgba(0, 119, 182, 0.35));
+}
+
+.chart-viewport path[stroke="var(--emerald)"] {
+    stroke: url(#egressGradient);
+    filter: drop-shadow(0px 8px 16px rgba(16, 185, 129, 0.35));
+}
+
+/* Table styling */
+.table-scroll-container {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+    margin-top: 16px;
+}
+
+.analytics-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13.5px;
+}
+
+.analytics-data-table th {
+    background: rgba(26, 60, 143, 0.05);
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 14px 16px;
+    border-bottom: 1.5px solid rgba(255, 255, 255, 0.3);
+    font-family: var(--font-primary);
+    letter-spacing: 0.01em;
+}
+
+.analytics-data-table td {
+    padding: 14px 16px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.2s ease;
+}
+
+.analytics-data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.analytics-data-table tr {
+    transition: all 0.2s ease;
+}
+
+.analytics-data-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.analytics-data-table tbody tr:hover td {
+    color: var(--text-primary);
+    transform: translateX(2px);
+}
+
+/* Status Chips Redesign */
+.status-chip {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.status-chip.green {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10B981;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.status-chip.orange {
+    background: rgba(245, 158, 11, 0.12);
+    color: #F59E0B;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    position: relative;
+}
+
+.status-chip.orange::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #F59E0B;
+    display: inline-block;
+    animation: status-ping 1.5s infinite;
+}
+
+@keyframes status-ping {
+    0% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+    70% { transform: scale(1.1); opacity: 0.5; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+    100% { transform: scale(1); opacity: 1; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+}

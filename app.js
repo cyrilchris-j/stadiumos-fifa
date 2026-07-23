@@ -1601,6 +1601,16 @@ function initAnalytics() {
     document.getElementById('analyticsExportPDFBtn').addEventListener('click', () => {
         triggerPDFReportPrint();
     });
+
+    // Simulate real-time API chart load
+    setTimeout(() => {
+        const skeleton = document.querySelector('.ui-analytics-skeleton');
+        const content = document.querySelector('.ui-analytics-content');
+        if (skeleton && content) {
+            skeleton.style.display = 'none';
+            content.style.display = 'block';
+        }
+    }, 800);
 }
 
 function exportTableToCSV(filename) {
