@@ -2605,43 +2605,7 @@ function initSustainability() {
 
 // ─── 18. PREMIUM THEME SWITCHER (DARK MODE) ───
 function initThemeToggle() {
-    const toggleBtn = document.getElementById('themeToggleBtn');
-    if (!toggleBtn) return;
-
-    toggleBtn.addEventListener('click', () => {
-        document.body.classList.toggle('dark-mode-active');
-        const isActive = document.body.classList.contains('dark-mode-active');
-
-        // Update SVG icon representation
-        if (isActive) {
-            toggleBtn.innerHTML = `
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-            `;
-            pushNotification('profile', 'Dark Console Enabled', 'Premium dark interface activated.', '🌙');
-        } else {
-            toggleBtn.innerHTML = `
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-            `;
-            pushNotification('profile', 'Light Console Enabled', 'Premium light interface activated.', '☀️');
-        }
-
-        // Re-render components to match colors
-        if (appState.activeTab === 'stadium') init3DStadium();
-        if (appState.activeTab === 'map') renderMapMarkers();
-        if (appState.activeTab === 'brain') initBrainSVG();
-    });
+    // Theme toggle removed per user request
 }
 
 // ─── 19. GLOBAL COMMAND PALETTE (⌘K / Ctrl+K) ───
@@ -2700,7 +2664,6 @@ function filterCommandPaletteItems(query) {
         { label: 'Activate Voice Copilot', desc: 'Speech assistant listening terminal', tab: 'voice', icon: '🎙️' },
         { label: 'Indoor Seat Navigation route', desc: 'Calculated directions steps breakdown', tab: 'navigation', icon: '🧭' },
         { label: 'Evacuate Stadium (SOS Control)', desc: 'Smart emergency countdown trigger', tab: 'emergency', icon: '🚨' },
-        { label: 'Enable Dark Mode / Console', desc: 'Switch variable styling layers', action: 'toggle-theme', icon: '🌙' },
         { label: 'Open Accessibility Assist', desc: 'Large font filters & screen readers', tab: 'accessibility', icon: '♿' },
         { label: 'Check Metro Train Times', desc: 'Smart transportation countdown logs', tab: 'transport', icon: '🚇' },
         { label: 'AI Incident Surveillance', desc: 'Run computer vision scanner patterns', tab: 'reporter', icon: '📸' }
@@ -2734,9 +2697,6 @@ function filterCommandPaletteItems(query) {
             toggleCommandPalette(false);
             if (item.tab) {
                 setActiveTab(item.tab);
-            } else if (item.action === 'toggle-theme') {
-                const themeBtn = document.getElementById('themeToggleBtn');
-                if (themeBtn) themeBtn.click();
             }
         });
 
