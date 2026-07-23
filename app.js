@@ -1307,15 +1307,15 @@ function resolveIncident(id) {
     // Repopulate Incident Log
     const incidentContainer = document.getElementById('ccIncidentListContainer');
     incidentContainer.innerHTML = appState.incidents.map(inc => `
-        <div class="incident-item priority-${inc.priority} glass-card">
+        <div class="incident-item priority-${inc.priority} premium-glass-card modern-incident-item">
             <div class="incident-meta">
-                <span class="tag">${inc.type}</span>
+                <span class="tag tag-${inc.priority}">${inc.type}</span>
                 <span class="time">${inc.time}</span>
             </div>
             <p class="desc">${inc.desc}</p>
             <div class="actions">
                 <span class="status-indicator">${inc.status}</span>
-                <button class="resolve-btn" onclick="resolveIncident(${inc.id})">Clear</button>
+                <button class="resolve-btn modern-resolve-btn" onclick="resolveIncident(${inc.id})">Clear</button>
             </div>
         </div>
     `).join('');

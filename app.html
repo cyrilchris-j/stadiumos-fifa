@@ -513,14 +513,14 @@
                             <div class="cc-sidebar-widgets">
                                 
                                 <!-- Active Incidents tracker -->
-                                <div class="cc-incident-card glass-card">
+                                <div class="cc-incident-card premium-glass-card">
                                     <div class="header-row">
                                         <h3>Active Medical & Security Alerts</h3>
-                                        <span class="counter-badge badge-orange" id="incidentBadgeCount">2</span>
+                                        <span class="counter-badge badge-orange modern-pulse" id="incidentBadgeCount">2</span>
                                     </div>
                                     <div class="incident-list" id="ccIncidentListContainer">
                                         <!-- Incident shimmers -->
-                                        <div class="incident-item glass-card ui-cc-incident-skeleton" style="border-left-color: #EF4444;">
+                                        <div class="incident-item premium-glass-card modern-incident-item ui-cc-incident-skeleton" style="border-left-color: #EF4444;">
                                             <div class="shimmer-skeleton" style="width: 60px; height: 12px; margin-bottom: 8px;">&nbsp;</div>
                                             <div class="shimmer-skeleton" style="width: 100%; height: 28px;">&nbsp;</div>
                                         </div>
@@ -528,19 +528,22 @@
                                 </div>
 
                                 <!-- Evacuation Broadcast panel -->
-                                <div class="cc-emergency-broadcast glass-card">
-                                    <h3 style="color:#EF4444">Emergency Broadcast Control</h3>
+                                <div class="cc-emergency-broadcast premium-glass-card">
+                                    <h3 style="color:#EF4444; display: flex; align-items: center; gap: 8px;">
+                                        <span class="pulse-indicator"></span>
+                                        Emergency Broadcast Control
+                                    </h3>
                                     <p class="card-subtitle">Broadcast critical instructions to all screens in specific zones.</p>
                                     
                                     <div class="zone-selector-grid">
-                                        <button class="zone-chip active">All Zones</button>
-                                        <button class="zone-chip">North Stand</button>
-                                        <button class="zone-chip">South Stand</button>
-                                        <button class="zone-chip">Concourse</button>
+                                        <button class="modern-zone-chip active">All Zones</button>
+                                        <button class="modern-zone-chip">North Stand</button>
+                                        <button class="modern-zone-chip">South Stand</button>
+                                        <button class="modern-zone-chip">Concourse</button>
                                     </div>
                                     
-                                    <button class="broadcast-trigger-btn" id="commandCenterBroadcastBtn">
-                                        📢 Trigger Evacuation Broadcast
+                                    <button class="modern-broadcast-btn" id="commandCenterBroadcastBtn">
+                                        <span class="broadcast-icon">📢</span> Trigger Evacuation Broadcast
                                     </button>
                                 </div>
                             </div>
