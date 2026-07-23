@@ -809,87 +809,95 @@
                     <div class="transport-layout-grid">
                         
                         <!-- Metro Schedule Widget -->
-                        <div class="metro-schedule-card glass-card">
+                        <div class="metro-schedule-card premium-glass-card">
                             <div class="card-title-row">
                                 <h3>🚇 Lusail Metro Station Live</h3>
-                                <span class="badge badge-green">Normal Service</span>
+                                <span class="badge badge-green modern-pulse">Normal Service</span>
                             </div>
                             <p class="card-subtitle">Live departure schedules for metro lines back to Doha Center</p>
                             
                             <!-- Shimmer layouts shown before load -->
                             <div class="metro-departure-list ui-metro-skeleton">
-                                <div class="metro-item glass-card shimmer-skeleton" style="height:56px; margin-bottom: 10px;">&nbsp;</div>
-                                <div class="metro-item glass-card shimmer-skeleton" style="height:56px;">&nbsp;</div>
+                                <div class="modern-metro-item premium-glass-card shimmer-skeleton" style="height:70px; margin-bottom: 12px;">&nbsp;</div>
+                                <div class="modern-metro-item premium-glass-card shimmer-skeleton" style="height:70px;">&nbsp;</div>
                             </div>
                             
                             <div class="metro-departure-list ui-metro-content" style="display:none;">
-                                <div class="metro-item glass-card">
-                                    <div class="line-tag red">Red Line</div>
+                                <div class="modern-metro-item premium-glass-card border-red">
+                                    <div class="line-tag modern-line-tag bg-red">Red Line</div>
                                     <span class="direction">to Msheireb (Doha Downtown)</span>
                                     <div class="countdown-timers">
-                                        <span class="timer">3 min</span>
-                                        <span class="timer">11 min</span>
+                                        <span class="modern-timer pulse-text">3 min</span>
+                                        <span class="modern-timer text-muted">11 min</span>
                                     </div>
                                 </div>
-                                <div class="metro-item glass-card">
-                                    <div class="line-tag red">Red Line</div>
+                                <div class="modern-metro-item premium-glass-card border-red">
+                                    <div class="line-tag modern-line-tag bg-red">Red Line</div>
                                     <span class="direction">to Hamad Intl Airport (DOH)</span>
                                     <div class="countdown-timers">
-                                        <span class="timer">6 min</span>
-                                        <span class="timer">18 min</span>
+                                        <span class="modern-timer">6 min</span>
+                                        <span class="modern-timer text-muted">18 min</span>
                                     </div>
                                 </div>
-                                <div class="metro-item glass-card">
-                                    <div class="line-tag gold">Gold Loop</div>
+                                <div class="modern-metro-item premium-glass-card border-gold">
+                                    <div class="line-tag modern-line-tag bg-gold">Gold Loop</div>
                                     <span class="direction">to Lusail Marina & Crescent</span>
                                     <div class="countdown-timers">
-                                        <span class="timer">2 min</span>
-                                        <span class="timer">8 min</span>
+                                        <span class="modern-timer pulse-text">2 min</span>
+                                        <span class="modern-timer text-muted">8 min</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <!-- Parking availability -->
-                        <div class="parking-slots-card glass-card">
+                        <div class="parking-slots-card premium-glass-card">
                             <h3>🚙 Parking Lot Availability</h3>
                             <p class="card-subtitle">Real-time space occupancy across stadium zones</p>
                             
                             <div class="parking-list">
-                                <div class="parking-item">
+                                <div class="modern-parking-item">
                                     <div class="header">
-                                        <span>Parking Lot Blue (South Portal)</span>
-                                        <span>85% Occupied</span>
+                                        <span class="parking-name">Parking Lot Blue (South Portal)</span>
+                                        <span class="parking-stat red">85% Occupied</span>
                                     </div>
-                                    <div class="progress-bar-wrap">
-                                        <div class="progress-bar-fill" style="width: 85%; background:#EF4444;"></div>
+                                    <div class="modern-progress-wrap">
+                                        <div class="modern-progress-fill fill-red" style="width: 85%;"></div>
                                     </div>
                                 </div>
-                                <div class="parking-item">
+                                <div class="modern-parking-item">
                                     <div class="header">
-                                        <span>Parking Lot Green (East Portal)</span>
-                                        <span>98% Occupied</span>
+                                        <span class="parking-name">Parking Lot Green (East Portal)</span>
+                                        <span class="parking-stat red">98% Occupied</span>
                                     </div>
-                                    <div class="progress-bar-wrap">
-                                        <div class="progress-bar-fill" style="width: 98%; background:#EF4444;"></div>
+                                    <div class="modern-progress-wrap">
+                                        <div class="modern-progress-fill fill-red pulse-bar" style="width: 98%;"></div>
                                     </div>
                                 </div>
-                                <div class="parking-item">
+                                <div class="modern-parking-item">
                                     <div class="header">
-                                        <span>Parking Lot Yellow (North Portal)</span>
-                                        <span>40% Occupied</span>
+                                        <span class="parking-name">Parking Lot Yellow (North Portal)</span>
+                                        <span class="parking-stat green">40% Occupied</span>
                                     </div>
-                                    <div class="progress-bar-wrap">
-                                        <div class="progress-bar-fill" style="width: 40%; background:var(--emerald);"></div>
+                                    <div class="modern-progress-wrap">
+                                        <div class="modern-progress-fill fill-green" style="width: 40%;"></div>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="transit-times-calculator glass-card">
-                                <h4>⏱️ Travel Time Forecast</h4>
-                                <div class="travel-grid">
-                                    <div>🚕 Uber / Ride Share: <b>12m wait</b></div>
-                                    <div>🚌 Free Stadium Shuttle: <b>5m departure</b></div>
+                            <div class="transit-times-calculator modern-transit-box">
+                                <h4 class="transit-title"><span class="icon">⏱️</span> Travel Time Forecast</h4>
+                                <div class="modern-travel-grid">
+                                    <div class="travel-option">
+                                        <span class="icon">🚕</span>
+                                        <span class="label">Uber / Ride Share</span>
+                                        <span class="value wait-medium">12m wait</span>
+                                    </div>
+                                    <div class="travel-option">
+                                        <span class="icon">🚌</span>
+                                        <span class="label">Free Stadium Shuttle</span>
+                                        <span class="value wait-short">5m departure</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
