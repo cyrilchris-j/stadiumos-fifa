@@ -1545,19 +1545,29 @@
                             </div>
                         </div>
 
-                        <div class="reporter-visual-card glass-card" id="reporterVisualCard" style="display:none;">
+                        <div class="reporter-visual-card glass-card" id="reporterVisualCard" style="display:flex; flex-direction:column;">
                             <h3 style="margin-top:0; font-family:var(--font-primary);">Computer Vision Bounding Box</h3>
-                            <div class="detection-image-wrapper" style="width:100%; border-radius:10px; overflow:hidden; border:1px solid var(--border-subtle); position:relative; aspect-ratio:4/3; background:#0A0F1C;">
-                                <canvas id="incidentDetectionCanvas" class="detection-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                            
+                            <!-- Placeholder state before upload -->
+                            <div id="reporterVisualPlaceholder" style="display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; min-height: 250px; text-align:center; color:var(--text-tertiary);">
+                                <div style="font-size:40px; margin-bottom:12px; opacity:0.5;">👀</div>
+                                <p style="font-size:13px; max-width:80%; margin:0 auto;">Awaiting surveillance feed or test pattern input to run computer vision analysis.</p>
                             </div>
-                            <div class="detection-report-metrics" style="margin-top:16px; display:flex; flex-direction:column; gap:8px; font-size:13px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px;">
-                                <div class="metric-row" style="display:flex; justify-content:space-between;"><span>Detected Class:</span><strong id="detectClass">Water Leakage</strong></div>
-                                <div class="metric-row" style="display:flex; justify-content:space-between;"><span>AI Priority Score:</span><strong id="detectPriority" style="color:#EF4444">8.4 / 10</strong></div>
-                                <div class="metric-row" style="display:flex; justify-content:space-between;"><span style="max-width:40%;">Actions:</span><strong id="detectAction" style="max-width:60%; text-align:right;">Dispatched Plumber</strong></div>
+
+                            <!-- Active detection state -->
+                            <div id="reporterVisualResults" style="display:none;">
+                                <div class="detection-image-wrapper" style="width:100%; border-radius:10px; overflow:hidden; border:1px solid var(--border-subtle); position:relative; aspect-ratio:4/3; background:#0A0F1C;">
+                                    <canvas id="incidentDetectionCanvas" class="detection-canvas" style="width:100%; height:100%; display:block;"></canvas>
+                                </div>
+                                <div class="detection-report-metrics" style="margin-top:16px; display:flex; flex-direction:column; gap:8px; font-size:13px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px;">
+                                    <div class="metric-row" style="display:flex; justify-content:space-between;"><span>Detected Class:</span><strong id="detectClass">Water Leakage</strong></div>
+                                    <div class="metric-row" style="display:flex; justify-content:space-between;"><span>AI Priority Score:</span><strong id="detectPriority" style="color:#EF4444">8.4 / 10</strong></div>
+                                    <div class="metric-row" style="display:flex; justify-content:space-between;"><span style="max-width:40%;">Actions:</span><strong id="detectAction" style="max-width:60%; text-align:right;">Dispatched Plumber</strong></div>
+                                </div>
+                                <button class="btn btn-primary" id="reporterSubmitAlertBtn" style="width:100%; justify-content:center; margin-top:16px;">
+                                    📢 Dispatch Ticket to Command Center
+                                </button>
                             </div>
-                            <button class="btn btn-primary" id="reporterSubmitAlertBtn" style="width:100%; justify-content:center; margin-top:16px;">
-                                📢 Dispatch Ticket to Command Center
-                            </button>
                         </div>
                     </div>
                 </section>

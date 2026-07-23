@@ -1294,6 +1294,9 @@ function initCommandCenter() {
         pushNotification('security', 'CRITICAL EVACUATION ALARM ISSUED', 'Operator broadcast emergency evacuation. Direct spectators to Exit Gates A & C.', '🚨');
         alert("🚨 EVACUATION ALARM BROADCASTED: Urgent alert has been dispatched to all digital signage boards and user profiles.");
     });
+    
+    // Render initial incidents
+    resolveIncident(-1);
 }
 
 function resolveIncident(id) {
@@ -2523,8 +2526,9 @@ function initIncidentReporter() {
 }
 
 function triggerSurveillanceScanner(patternId) {
-    const visualCard = document.getElementById('reporterVisualCard');
-    visualCard.style.display = 'block';
+    document.getElementById('reporterVisualPlaceholder').style.display = 'none';
+    const visualResults = document.getElementById('reporterVisualResults');
+    visualResults.style.display = 'block';
 
     const canvas = document.getElementById('incidentDetectionCanvas');
     const ctx = canvas.getContext('2d');
