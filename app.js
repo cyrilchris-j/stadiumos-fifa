@@ -783,8 +783,8 @@ function renderNotifications(filter = 'all') {
     }
 
     container.innerHTML = filtered.map((notif, index) => `
-        <div class="notif-feed-item ${notif.read ? '' : 'unread'}" data-id="${notif.id}">
-            <div class="icon">${notif.icon}</div>
+        <div class="modern-notif-item ${notif.read ? '' : 'unread'}" data-id="${notif.id}">
+            <div class="notif-icon-box">${notif.icon}</div>
             <div class="content-body">
                 <div class="title">${notif.title}</div>
                 <div class="desc">${notif.desc}</div>
