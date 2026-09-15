@@ -10,7 +10,7 @@
 
 ---
 
-## 🌍 Overview
+## 🌍 Overview.
 
 **StadiumOS** is an AI-powered Smart Stadium Operating System designed for the **FIFA World Cup 2026**.
 
