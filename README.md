@@ -1,4 +1,4 @@
-# 🏟️ StadiumOS – The AI Operating System for FIFA World Cup 2026
+#  StadiumOS – The AI Operating System for FIFA World Cup 2026
 
 > Reimagining the future of global sporting events through Generative AI.
 
@@ -10,7 +10,7 @@
 
 ---
 
-## 🌍 Overview.
+##  Overview.
 
 **StadiumOS** is an AI-powered Smart Stadium Operating System designed for the **FIFA World Cup 2026**.
 
@@ -20,7 +20,7 @@ Rather than being a simple chatbot, StadiumOS acts as the digital brain of an en
 
 ---
 
-## 🎯 Problem Statement
+##  Problem Statement
 
 Managing millions of visitors across multiple international stadiums presents significant challenges:
 
@@ -39,7 +39,7 @@ Traditional stadium applications solve only individual problems.
 
 ---
 
-# ✨ Key Features
+#  Key Features
 
 ## 🤖 AI Voice Copilot
 
